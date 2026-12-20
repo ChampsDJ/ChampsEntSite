@@ -5,67 +5,87 @@ entertainment business. Live at https://www.champsentertainment.com
 
 ## Tech stack
 
-Plain HTML, CSS, and vanilla JS. No build step, no framework, no package
-manager. Every page is a static `.html` file that can be opened or deployed
-as-is. Hosted on GitHub Pages (see `CNAME`).
+Static site built with [Eleventy (11ty)](https://www.11ty.dev/) v3: plain
+HTML, CSS and vanilla JS, with templates so the shared header, nav, footer
+and `<head>` live in one place. No frontend framework. GitHub Actions
+builds the site on every push to `main` and deploys it to GitHub Pages
+(`.github/workflows/deploy.yml`). The custom domain is in `src/static/CNAME`.
+
+```
+npm install      # once
+npm start        # local preview with live reload → http://localhost:8080
+npm run build    # production build → _site/
+```
 
 ## Project structure
 
 ```
 /
-├── index.html              Homepage
-├── about.html               
-├── contact.html             Booking inquiry form
-├── faq.html
-├── weddings.html            Wedding packages & pricing
-├── events.html              School dances, corporate, community/festival
-│                              events (renamed from parties.html, Sept 2026)
-├── recordings.html          Recording & livestreaming services
-├── rentals.html             Equipment rental services
-├── gallery.html             Event Highlights — wedding/corporate/community
-│                              video (renamed from a club/rave-heavy "Video
-│                              Sets" page, Sept 2026)
-├── reviews.html
-├── thankyou.html            Post-contact-form confirmation (noindex)
-├── 404.html                 Custom error page (noindex)
-├── media.html, services.html, parties.html, music.html, presskit.html
-│                              Redirect stubs (see below) — kept for old
-│                              inbound/bookmarked links, not real pages
-├── css/
-│   └── styles.css           Single site-wide stylesheet (see below)
-├── js/
-│   └── site.js              Shared behavior: nav menu, submenu, FAQ
-│                              accordion, reduced-motion, footer year
-├── blog/
-│   ├── index.html            Blog landing page (post cards)
-│   └── *.html                 Individual blog posts
-├── Images/                   All site images (not tracked in some
-│                              working copies — see note below)
-├── videos/                    Hero background videos
-├── files/                    Downloadable assets (e.g. press kit PDF)
-├── robots.txt
-├── sitemap.xml
-└── CNAME                     GitHub Pages custom domain config
+├── src/                       Everything that gets rendered
+│   ├── _data/site.json          Business info (name, phone, email, address),
+│   │                              nav + footer links, social links
+│   ├── _includes/
+│   │   ├── layouts/base.njk      Page shell: <head>, hero, nav, footer
+│   │   ├── layouts/post.njk      Blog post: base + Article schema + date line
+│   │   └── partials/             topbar (nav), footer, LocalBusiness schema
+│   ├── index.html, about.html, weddings.html, events.html, recordings.html,
+│   │   rentals.html, gallery.html (Event Highlights), reviews.html,
+│   │   faq.html, contact.html, thankyou.html, 404.html
+│   │                            Each is front matter + the page's own content
+│   ├── blog/
+│   │   ├── index.njk             Blog landing page, generated from the posts
+│   │   └── *.html                One file per post
+│   ├── sitemap.njk             Generates sitemap.xml
+│   └── static/                 Copied to the site root untouched: CNAME,
+│                                 robots.txt, and redirect stubs for old URLs
+│                                 (media, music, parties, presskit, services)
+├── css/styles.css             Single site-wide stylesheet (see below)
+├── js/site.js                 Shared behavior: nav menu, submenu, FAQ
+│                                accordion, reduced-motion, footer year
+├── Images/  videos/  files/   Assets, copied to the site as-is
+├── eleventy.config.js         Build config (passthrough copies, filters,
+│                                posts + sitemap collections)
+└── .github/workflows/deploy.yml
 ```
+
+`_site/` (build output) and `node_modules/` are git-ignored.
 
 ## How pages are built
 
-There is no templating system. Every page is a full, self-contained HTML
-file with its own `<head>` (meta tags, schema.org JSON-LD, title,
-description) and repeats the same header/nav/footer markup. This means:
+Every page in `src/` is **front matter + content**. The layout supplies
+the rest: the `<head>` (meta, Open Graph, canonical, schema), the hero
+with the nav, the footer and the script tag. Example:
 
-- **Adding or changing a nav link requires editing every page individually.**
-  There are currently 18 HTML files with the site nav (11 core pages, `faq.html`
-  and `404.html` as special cases with slightly different markup, plus the
-  blog landing page and 5 posts). `music.html`, `presskit.html`, and
-  `parties.html` are redirect stubs, not real pages, and don't carry nav.
-- **Adding a new page** is easiest by copying an existing page closest in
-  structure (e.g. copy `weddings.html` for a new service page, or an
-  existing blog post for a new post) and editing the `<head>` tags, hero
-  text, and body content.
-- All shared visual styling lives in `css/styles.css`. Do not add
-  page-specific `<style>` blocks in the `<head>`, that's the old pattern
-  this site was cleaned up from (see "History" below).
+```yaml
+---
+layout: "layouts/base.njk"
+title: "Weddings | Pittsburgh, PA Wedding DJ Packages & Pricing"
+description: "…"                 # meta + og + twitter description
+permalink: "/weddings.html"      # URLs keep their .html names
+navActive: "weddings"            # key from site.json nav to highlight
+hero:
+  type: "image"                  # or "video" (src + poster)
+  src: "/Images/wedding_reception_cocktail_hour.jpg"
+  alt: "…"
+heroTitle: "Weddings"
+heroSubtitle: "…"                # optional
+sitemap: { order: 3, lastmod: "2026-02-15", changefreq: "monthly", priority: "0.9" }
+---
+<div class="container"> …page content… </div>
+```
+
+Other options: `noindex`, `canonical: false`, `ogImage`, `ogType`,
+`richSchema` (homepage only). See the comment at the top of
+`src/_includes/layouts/base.njk`.
+
+- **Change the nav, footer, phone, email or social links:** edit
+  `src/_data/site.json` once and every page updates.
+- **Add a page:** copy the closest existing page in `src/`, change the
+  front matter and content. Add a `sitemap:` block if it should be indexed.
+- Use root-relative paths (`/Images/…`) in layouts. Page content can keep
+  relative links, since every page keeps its original URL.
+- All shared styling lives in `css/styles.css`. Don't add `<style>` blocks
+  or inline `style=""` attributes.
 
 ## CSS architecture (`css/styles.css`)
 
@@ -126,45 +146,40 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 
 ## The blog
 
-- `blog/index.html` is the landing page: a card grid pulling from
-  `.blog-card` / `.blog-grid` styles in the main stylesheet. Each entire
-  card is a click target (an `<a class="blog-card">` wrapping a
-  thumbnail image, the date, title, and excerpt), with "Read More →"
-  shown as a plain-text visual cue inside it rather than a separate
-  link. The thumbnail (`.blog-card-thumb`) reuses that post's own hero
-  image at a smaller, cropped size — no separate thumbnail assets to
-  manage.
-- Each post is a standalone HTML file in `blog/`, following the same
-  header/nav/footer pattern as the rest of the site (with `../` relative
-  paths since it's one directory deep), plus an `Article` schema.org
-  block in addition to the site's `LocalBusiness` schema.
-- **To publish a new post:** uncomment its card in `blog/index.html`
-  (posts beyond the first two are currently HTML-commented out pending
-  rollout), set the real publish date in both the visible "Published"
-  line and the `datePublished` field in the post's `Article` schema,
-  and update that URL's `lastmod` in `sitemap.xml` (all 5 post URLs are
-  already listed there regardless of live status — see note below).
-- Posts currently written but not yet live: `wedding-dj-vs-spotify-playlist.html`,
-  `questions-to-ask-before-booking-a-dj.html`,
-  `best-pittsburgh-wedding-venues.html`.
-- `sitemap.xml` intentionally lists all 5 post URLs even before a post
-  goes live on the landing page — since the files already exist, this
-  just gives Google a head start on crawling/indexing before the post
-  is linked from anywhere on the site.
+- `src/blog/index.njk` builds the landing page from every post, newest
+  first. Each card is one big link (thumbnail, date, title, excerpt, and a
+  "Read More →" cue).
+- Each post is a file in `src/blog/` using `layout: "layouts/post.njk"`,
+  which adds the `Article` schema and the "Published {date} · {n} min read"
+  line.
+- **To publish a new post:** copy an existing post and set:
+  - `title`, `description`, `permalink`
+  - `date` (YYYY-MM-DD; drives sort order, the visible date and the schema)
+  - `readTime` (minutes)
+  - `hero`
+  - `card` (title, excerpt, thumb, thumbAlt for the landing page)
+  - a `sitemap:` block
+
+  That's it: the landing page, the sitemap and the schema all update on
+  the next build.
+- To keep a post written but unpublished, add `draft: true` to its front
+  matter.
 
 ## SEO conventions
 
-- Every page has a unique `<title>` and meta description (no duplicates
-  across pages).
-- Every page has exactly one `<h1>` (the hero title) and uses `<h2>`/`<h3>`
-  for section headings below it.
-- Every real (indexable) page has a self-referencing `<link
-  rel="canonical">`.
-- `404.html` and `thankyou.html` carry `<meta name="robots"
-  content="noindex">` (thank-you and error pages shouldn't be indexed).
-- `sitemap.xml` should be kept in sync manually whenever a page is added,
-  removed, or unpublished/republished (there's no automated generation).
-- `robots.txt` allows all crawling and points to the sitemap.
+- Every page has a unique `title` and `description` in its front matter.
+- Every page has exactly one `<h1>` (the hero title, from `heroTitle`) and
+  uses `<h2>`/`<h3>` below it.
+- The layout gives every indexable page a self-referencing canonical and a
+  matching `og:url`. The blog landing page's canonical is `/blog/`.
+- `404.html` and `thankyou.html` set `noindex` in their front matter (the
+  404 also sets `canonical: false`).
+- `sitemap.xml` is generated from each page's `sitemap:` front matter.
+  Posts use their publish date as `lastmod` unless one is given, and the
+  blog index uses the newest post's date. Bump a page's `lastmod` when its
+  content changes meaningfully.
+- `robots.txt` (in `src/static/`) allows all crawling and points to the
+  sitemap.
 
 ## Image assets
 
@@ -190,6 +205,10 @@ emoji-bulleted text, the color/type/spacing system was formalized, and
 the site moved from all-caps everywhere to a deliberate casing rule.
 See **Branding Kit** below for the resulting design reference, and
 **Website Redesign Project** for what's still open.
+
+In December 2026 the site moved from hand-copied HTML pages to Eleventy,
+with no visual or content changes (verified page by page against the old
+version). See **How pages are built**.
 
 ## Branding Kit
 
@@ -229,7 +248,7 @@ of a jarring color swap.
 ### Typography
 
 Two typefaces, both loaded from Google Fonts (see the single `<link>`
-in every page's `<head>`):
+in the base layout's `<head>`):
 
 - **Bricolage Grotesque** (weights 600–800) — the display face. Used
   for `h1`, `h2`, `h3`, and short punchy UI moments (pricing card
@@ -366,7 +385,7 @@ still undecided.
 ### Outstanding notes and open questions
 
 - **2027 reminder:** when a new press kit PDF is generated,
-  `presskit.html`'s redirect target (and the direct link from
+  `src/static/presskit.html`'s redirect target (and the direct link from
   champsdj.com's Book section) both need updating to the new
   filename/URL.
 

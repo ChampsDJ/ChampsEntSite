@@ -1,0 +1,26 @@
+	<footer class="site-footer">
+		<div class="footer-left">
+			<a href="/" class="brand">
+				<img class="footer-logo" src="{{ site.logo }}" alt="Champs Entertainment Logo">
+			</a>
+			<div class="footer-contact">
+				<div><a href="{{ site.phoneHref }}">{{ site.phone }}</a></div>
+				<div><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+			</div>
+		</div>
+
+		<div class="footer-right">
+			<div class="footer-links">
+				{%- for link in site.footerLinks %}
+				<a href="{{ link.url }}">{{ link.label }}</a>
+				{%- endfor %}
+			</div>
+
+			<div class="footer-social">
+				{%- for s in site.social %}
+				<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="{{ s.name }}" aria-label="Champs on {{ s.name }}"><i class="{{ s.icon }}" aria-hidden="true"></i></a>
+				{%- endfor %}
+			</div>
+		</div>
+		<div class="footer-copy">&copy; <span class="js-year">{{ "now" | year }}</span> {{ site.name }}. All rights reserved.</div>
+	</footer>

@@ -1,0 +1,27 @@
+{#-
+  Blog post layout. Extra front matter (see src/blog/*.html):
+    date        publish date (YYYY-MM-DD), drives the "Published" line, schema and sort order
+    readTime    minutes, shown next to the date
+    headline    Article schema headline (defaults to title)
+    card        { title, excerpt, thumb, thumbAlt } for the blog landing page
+-#}
+{% extends "layouts/base.njk" %}
+
+{% block extraSchema %}
+	<script type="application/ld+json">{{ {
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": headline or title,
+		"author": { "@type": "Organization", "name": site.legalName },
+		"publisher": { "@type": "Organization", "name": site.legalName },
+		"datePublished": page.date | isoDate,
+		"description": description
+	} | dump(2) | safe }}</script>
+{%- endblock %}
+
+{% block main %}
+	<div class="after-hero">
+		<p>Published {{ page.date | readableDate }} · {{ readTime }} min read</p>
+	</div>
+{{ content | safe }}
+{%- endblock %}

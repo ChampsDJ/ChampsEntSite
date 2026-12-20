@@ -1,0 +1,27 @@
+{#- LocalBusiness structured data. The homepage (richSchema: true) gets the full version. -#}
+{%- set biz = {
+	"@context": "https://schema.org",
+	"@type": "LocalBusiness",
+	"name": site.legalName,
+	"image": site.url + site.favicon,
+	"url": site.url,
+	"address": {
+		"@type": "PostalAddress",
+		"addressLocality": site.address.locality,
+		"addressRegion": site.address.region,
+		"postalCode": site.address.postalCode,
+		"addressCountry": site.address.country
+	},
+	"description": site.description,
+	"telephone": site.phoneSchema
+} -%}
+{%- if richSchema -%}
+{%- set biz = biz | merge({
+	"email": site.email,
+	"logo": site.url + site.logo,
+	"priceRange": "$$",
+	"areaServed": { "@type": "City", "name": "Pittsburgh, PA" },
+	"sameAs": site.sameAs
+}) -%}
+{%- endif -%}
+<script type="application/ld+json">{{ biz | dump(2) | safe }}</script>

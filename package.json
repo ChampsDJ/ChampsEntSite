@@ -1,0 +1,13 @@
+{
+  "name": "champs-entertainment-site",
+  "private": true,
+  "type": "module",
+  "description": "champsentertainment.com, built with Eleventy",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=8080"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

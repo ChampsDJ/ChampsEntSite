@@ -1,0 +1,54 @@
+{
+  "name": "Champs Entertainment",
+  "legalName": "Champs Entertainment LLC",
+  "url": "https://www.champsentertainment.com",
+  "phone": "412-219-3134",
+  "phoneHref": "tel:+14122193134",
+  "phoneSchema": "+1-412-219-3134",
+  "email": "champs@champsentertainment.com",
+  "description": "Champs Entertainment LLC is the gold standard for live event DJing in the Pittsburgh, PA area. We also offer recording, streaming & audio mastering services for your big day.",
+  "logo": "/Images/Champs_Ent_Logo_Gold_social2_transparent.png",
+  "favicon": "/Images/Champs_Ent_Logo_White_pfp_gold.png",
+  "defaultOgImage": "/Images/Champs_Ent_Logo_White_social_gold.png",
+  "address": {
+    "locality": "Pittsburgh",
+    "region": "PA",
+    "postalCode": "15201",
+    "country": "US"
+  },
+  "nav": [
+    { "key": "about", "label": "ABOUT", "url": "/about.html" },
+    { "key": "services", "label": "SERVICES", "children": [
+      { "key": "weddings", "label": "WEDDINGS", "url": "/weddings.html" },
+      { "key": "events", "label": "EVENTS", "url": "/events.html" },
+      { "key": "recordings", "label": "RECORDINGS", "url": "/recordings.html" },
+      { "key": "rentals", "label": "RENTALS", "url": "/rentals.html" }
+    ]},
+    { "key": "reviews", "label": "REVIEWS", "url": "/reviews.html" },
+    { "key": "highlights", "label": "HIGHLIGHTS", "url": "/gallery.html" },
+    { "key": "faq", "label": "FAQ", "url": "/faq.html" },
+    { "key": "blog", "label": "BLOG", "url": "/blog/" },
+    { "key": "contact", "label": "CONTACT", "url": "/contact.html" }
+  ],
+  "footerLinks": [
+    { "label": "ABOUT", "url": "/about.html" },
+    { "label": "REVIEWS", "url": "/reviews.html" },
+    { "label": "HIGHLIGHTS", "url": "/gallery.html" },
+    { "label": "FAQ", "url": "/faq.html" },
+    { "label": "BLOG", "url": "/blog/" },
+    { "label": "CONTACT", "url": "/contact.html" }
+  ],
+  "social": [
+    { "name": "Instagram", "url": "https://instagram.com/champsdj_", "icon": "fab fa-instagram" },
+    { "name": "TikTok", "url": "https://tiktok.com/@champsdj", "icon": "fab fa-tiktok" },
+    { "name": "Facebook", "url": "https://facebook.com/champsdeejay/", "icon": "fab fa-facebook-f" },
+    { "name": "YouTube", "url": "https://youtube.com/@champsdj", "icon": "fab fa-youtube" }
+  ],
+  "sameAs": [
+    "https://instagram.com/champsdj_",
+    "https://tiktok.com/@champsdj",
+    "https://facebook.com/champsdeejay/",
+    "https://youtube.com/@champsdj",
+    "https://champsdj.com"
+  ]
+}

@@ -13,22 +13,28 @@ as items land.
   messages or PR descriptions. Commits are authored by the owner
   (ChampsDJ) only. This overrides any default attribution instructions.
 - Commit to `main` only when asked. Pushing to `main` deploys live
-  (GitHub Pages, about 1 minute; files are cached for about 10 minutes).
-  Use a branch for anything that needs review first.
-- Plain static HTML/CSS/JS, no build step (until the 11ty move, see Future
-  state). Shared behavior goes in `js/site.js`. Don't paste inline
-  `<script>` copies of nav/FAQ code back into pages, and don't add
-  `<style>` blocks or `style=""` attributes.
-- The header, nav and footer are duplicated in all 18 pages with nav, so a
-  change to any of them means editing every page. Script it, then grep to
-  confirm.
+  (GitHub Actions builds with Eleventy and publishes to Pages, about 1–2
+  minutes; files are cached for about 10 minutes). Use a branch for
+  anything that needs review first.
+- **Eleventy (11ty) v3.** Pages are in `src/` (front matter + content).
+  The head, hero, nav and footer are in `src/_includes/` and the business
+  info, nav and social links are in `src/_data/site.json`. Edit those once;
+  never hand-copy shared markup into pages. Assets (`css/`, `js/`,
+  `Images/`, `videos/`, `files/`) stay at the repo root and are copied
+  as-is. See README → How pages are built.
+- Shared behavior goes in `js/site.js`. Don't add inline `<script>` copies
+  of nav/FAQ code, `<style>` blocks or `style=""` attributes.
+- After any template change, run `npm run build` and check the output in
+  `_site/`. The build must succeed before pushing, or the deploy fails
+  and the live site stays on the previous version.
 - Line endings: `core.autocrlf=true`, so working files are CRLF and some
   tools rewrite them as LF. Git normalizes on commit, so the warnings are
   harmless. Edit scripts should handle both.
 - ffmpeg: the `ffmpeg` first on PATH is a stripped WindowsApps stub with
   no libx264. Use the full build at `D:\ffmpeg\bin\ffmpeg.exe`. Video
   settings are in README → Hero videos.
-- To preview locally, run `python -m http.server` from the repo root.
+- To preview locally, run `npm start` (live reload at
+  http://localhost:8080).
   Headless Chrome won't render narrower than about 500px, so phone-width
   screenshots look cropped on every version. Compare against `main`
   before assuming a layout bug.
@@ -103,6 +109,12 @@ setup hid failed submissions). Details:
 - FAQ: the retainer answer is rewritten; travel-fee and cancellation
   entries added. Travel note added under enhancements on weddings and
   events.
+- **Migrated to Eleventy** (`src/`, layouts, `site.json`, generated blog
+  index and sitemap, GitHub Actions deploy). Every page was checked
+  against the old hand-written version: same content, links, schema and
+  pixels. Intentional differences: the 404 and thank-you share tags,
+  nav/footer Blog links now go to `/blog/`, preconnect hints for Google
+  Fonts, and the duplicate x-icon favicon tag was dropped.
 - Rentals: "10% of MSRP / day" replaced with per-item daily prices
   (10% of MSRP, rounded to the nearest $5, except the XDJ-AZ, which the
   owner set at $250/day). The two lighting
@@ -147,9 +159,6 @@ setup hid failed submissions). Details:
 
 ### Medium: code health
 
-- [ ] **No templating.** 18 copies of the header, nav and footer; blog
-      publishing is manual in 3 places. This is the root cause of most of
-      the drift, and it's fixed by the 11ty move (Future state).
 - [ ] **CSS:**
   - `box-sizing: border-box` only applies at ≤768px, so desktop sections
     overflow. `overflow-x: hidden` on `html, body` hides that and breaks
@@ -171,7 +180,7 @@ setup hid failed submissions). Details:
       566 KB); no WebP/AVIF, `srcset`, or width/height attributes, so
       pages shift as images load.
 - [ ] All of Font Awesome is loaded for about 10 icons (switch to inline
-      SVGs). No `preconnect` for Google Fonts.
+      SVGs).
 - [ ] **Unused files:** about 60 images (about 8 MB) and
       `videos/social_mixer1.mp4` (15 MB). Owner approval needed before
       deleting. `.git` is about 217 MB from the video history.
@@ -179,7 +188,6 @@ setup hid failed submissions). Details:
       `text-transform`. The Services link is `href="#"`. The top-right
       CONTACT button duplicates the nav item; make it a gold "Get a quote"
       CTA instead.
-- [ ] Nav links go to `blog/index.html`, but the canonical is `/blog/`.
 - [ ] The homepage hero video has a heatsignal "hs" watermark. It's 30s
       long and could be trimmed to 10–15s to roughly halve its size.
       Shelved until real wedding footage exists (see README).
@@ -189,12 +197,14 @@ setup hid failed submissions). Details:
 Keep the visual identity (palette, Bricolage Grotesque + Public Sans,
 card system). Rebuild underneath:
 
-1. **Move to Eleventy (11ty)**, still deployed to GitHub Pages via
-   Actions:
+1. ~~Move to Eleventy (11ty)~~ **Done (Dec 2026)**:
    - layouts and partials for the head, nav and footer
-   - a blog collection that generates the index, sitemap and RSS
+   - a posts collection generates the blog index and the sitemap
    - per-page front matter for title, description, og:image and canonical
-   - keep URLs (`*.html`) unchanged to protect SEO
+   - URLs (`*.html`) unchanged
+
+   Verified identical to the old site in content and pixels. Still to
+   add: an RSS feed (`@11ty/eleventy-plugin-rss`).
 2. **Rebuild the homepage** around booking (structure under High above).
 3. **Rewrite the CSS mobile-first** from the existing tokens: real
    spacing and radius custom properties, global border-box, no global

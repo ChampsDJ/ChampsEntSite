@@ -1,0 +1,80 @@
+{#-
+  Site-wide page shell: <head>, hero header with nav, footer.
+  Page front matter it reads:
+    title, description          required
+    permalink                   the page's URL (e.g. /about.html)
+    navActive                   key from site.nav to highlight (about, weddings, blog...)
+    hero.type                   "image" or "video"
+    hero.src / hero.alt         image path, or video path (+ hero.poster)
+    heroTitle / heroSubtitle    hero text (HTML allowed)
+    ogType                      default "website"
+    ogImage                     default site.defaultOgImage
+    noindex                     true (or a robots string like "noindex, follow") to keep a page out of search
+    canonical                   false to omit the canonical tag
+    richSchema                  true on the homepage for the full LocalBusiness schema
+-#}
+{%- set canonicalUrl = site.url + (page.url | replace("/index.html", "/")) -%}
+{%- set ogImageUrl = site.url + (ogImage or site.defaultOgImage) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	{% include "partials/schema-business.njk" %}
+	{%- block extraSchema %}{% endblock %}
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="{{ description }}">
+	<meta property="og:title" content="{{ title }}">
+	<meta property="og:description" content="{{ description }}">
+	<meta property="og:image" content="{{ ogImageUrl }}">
+	<meta property="og:url" content="{{ canonicalUrl }}">
+	<meta property="og:type" content="{{ ogType or 'website' }}">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="{{ title }}">
+	<meta name="twitter:description" content="{{ description }}">
+	<meta name="twitter:image" content="{{ ogImageUrl }}">
+	{%- if noindex %}
+	<meta name="robots" content="{{ noindex if noindex is string else 'noindex' }}">
+	{%- endif %}
+	<title>{{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ site.favicon }}">
+	<link rel="apple-touch-icon" sizes="180x180" href="{{ site.favicon }}">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	{%- if canonical !== false %}
+	<link rel="canonical" href="{{ canonicalUrl }}">
+	{%- endif %}
+	<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+	<header class="hero">
+		{%- if hero.type == "video" %}
+		<video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="{{ hero.poster }}" aria-hidden="true">
+			<source src="{{ hero.src }}" type="video/mp4">
+		</video>
+		{%- else %}
+		<img class="hero-video" src="{{ hero.src }}" alt="{{ hero.alt }}">
+		{%- endif %}
+
+		<div class="hero-overlay">
+			{% include "partials/topbar.njk" %}
+
+			<div class="hero-text">
+				<h1 class="hero-title">{{ heroTitle | safe }}</h1>
+				{%- if heroSubtitle %}
+				<p class="hero-subtitle">{{ heroSubtitle | safe }}</p>
+				{%- endif %}
+			</div>
+		</div>
+	</header>
+
+	<main id="main">
+{% block main %}{{ content | safe }}{% endblock %}
+	</main>
+
+	{% include "partials/footer.njk" %}
+	<script src="/js/site.js" defer></script>
+</body>
+</html>

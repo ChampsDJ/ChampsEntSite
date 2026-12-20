@@ -1,0 +1,32 @@
+			<div class="topbar">
+				<div class="topbar-left">
+					<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+
+					<nav class="navbar" id="site-nav" aria-label="Main">
+						{%- for item in site.nav %}
+						{%- if item.children %}
+						<div class="nav-item has-submenu">
+							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">{{ item.label }}</a>
+							<div class="submenu">
+								{%- for child in item.children %}
+								<a href="{{ child.url }}"{% if navActive == child.key %} class="active"{% endif %}>{{ child.label }}</a>
+								{%- endfor %}
+							</div>
+						</div>
+						{%- else %}
+						<a href="{{ item.url }}"{% if navActive == item.key %} class="active"{% endif %}>{{ item.label }}</a>
+						{%- endif %}
+						{%- endfor %}
+					</nav>
+				</div>
+
+				<div class="topbar-center">
+					<a href="/" class="brand">
+						<img class="brand-logo" src="{{ site.logo }}" alt="Champs Entertainment Logo">
+					</a>
+				</div>
+
+				<div class="topbar-right">
+					<a class="contact-btn" href="/contact.html">CONTACT</a>
+				</div>
+			</div>
