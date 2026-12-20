@@ -52,19 +52,20 @@
 	<link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
+	<a class="skip-link" href="#main">Skip to content</a>
 	<header class="hero">
 		<img class="hero-video" src="../Images/champs_pioneer_gear.jpg" alt="Champs Entertainment professional DJ equipment">
 
 		<div class="hero-overlay">
 			<div class="topbar">
 				<div class="topbar-left">
-					<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+					<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
 
-					<nav class="navbar">
+					<nav class="navbar" id="site-nav" aria-label="Main">
 						<a href="../about.html">ABOUT</a>
 
 						<div class="nav-item has-submenu">
-							<a href="#" class="services-link" onclick="toggleSubmenu(event)">SERVICES</a>
+							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">SERVICES</a>
 								<div class="submenu">
 									<a href="../weddings.html">WEDDINGS</a>
 									<a href="../events.html">EVENTS</a>
@@ -100,6 +101,8 @@
 			</div>
 		</div>
 	</header>
+
+	<main id="main">
 
 	<div class="after-hero">
 		<p>Published September 2026 · 6 min read</p>
@@ -143,19 +146,8 @@
 	</div>
 
 
-	<script>
-		function toggleMenu() {
-			var navbar = document.querySelector(".navbar");
-			navbar.classList.toggle("show");
-		}
-	</script>
-	<script>
-		function toggleSubmenu(e) {
-			e.preventDefault();
-			const parent = e.target.closest('.has-submenu');
-			parent.classList.toggle('open');
-		}
-	</script>
+
+	</main>
 
 	<footer class="site-footer">
 		<div class="footer-left">
@@ -179,13 +171,14 @@
 			</div>
 
 			<div class="footer-social">
-				<a href="https://instagram.com/champsdj_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-				<a href="https://tiktok.com/@champsdj" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-				<a href="https://facebook.com/champsdeejay/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-				<a href="https://youtube.com/@champsdj" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+				<a href="https://instagram.com/champsdj_" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Champs on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+				<a href="https://tiktok.com/@champsdj" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="Champs on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+				<a href="https://facebook.com/champsdeejay/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Champs on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+				<a href="https://youtube.com/@champsdj" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Champs on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
 			</div>
 		</div>
-		<div class="footer-copy">&copy; 2026 Champs Entertainment. All rights reserved.</div>
+		<div class="footer-copy">&copy; <span class="js-year">2026</span> Champs Entertainment. All rights reserved.</div>
 	</footer>
+	<script src="../js/site.js" defer></script>
 </body>
 </html>

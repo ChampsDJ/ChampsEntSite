@@ -25,7 +25,7 @@
 	<meta property="og:title" content="Champs Entertainment">
 	<meta property="og:description" content="The gold standard for live event DJing in the Pittsburgh, PA area. We also offer recording, streaming & audio mastering services for your big day.">
 	<meta property="og:image" content="https://www.champsentertainment.com/Images/Champs_Ent_Logo_White_social_gold.png">
-	<meta property="og:url" content="https://www.champsentertainment.com">
+	<meta property="og:url" content="https://www.champsentertainment.com/thankyou.html">
 	<meta property="og:type" content="website">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Champs Entertainment">
@@ -44,6 +44,7 @@
 
 </head>
 <body>
+	<a class="skip-link" href="#main">Skip to content</a>
     <header class="hero">
 	
 		<img class="hero-video" src="Images/contact_bg.jpg" alt="Champs Entertainment DJ setup ready for a Pittsburgh event">
@@ -51,13 +52,13 @@
 		<div class="hero-overlay">
 			<div class="topbar">
 				<div class="topbar-left">
-					<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+					<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
 
-					<nav class="navbar">
+					<nav class="navbar" id="site-nav" aria-label="Main">
 						<a href="about.html">ABOUT</a>
 
 						<div class="nav-item has-submenu">
-							<a href="#" class="services-link" onclick="toggleSubmenu(event)">SERVICES</a>
+							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">SERVICES</a>
 								<div class="submenu">
 									<a href="weddings.html">WEDDINGS</a>
 									<a href="events.html">EVENTS</a>
@@ -92,29 +93,19 @@
 			</div>
 		</div>
 	</header>
+
+	<main id="main">
     
     <div class="container">
-		<p>Thank you for contacting Champs Entertainment!</br>We have received your request and will follow up soon.</p>
-		<p>We appreciate you considering us for your event!</br>Have a good day!</p>
+		<p>Thank you for contacting Champs Entertainment!<br>We have received your request and will follow up soon.</p>
+		<p>We appreciate you considering us for your event!<br>Have a good day!</p>
 		<p>If you need to get in touch with us immediately, feel free to text or call us at the number below or email us at the address below!</p>	
 	</div>
 
 	
-	<script>
-		function toggleMenu() {
-			var navbar = document.querySelector(".navbar");
-			navbar.classList.toggle("show"); // Toggle the 'show' class to control visibility
-		}
-	</script>
-	<script>
-		function toggleSubmenu(e) {
-			e.preventDefault();
-
-			const parent = e.target.closest('.has-submenu');
-			parent.classList.toggle('open');
-		}
-	</script>
 	
+	</main>
+
 	<footer class="site-footer">
 		<div class="footer-left">
 			<a href="index.html" class="brand">
@@ -137,13 +128,14 @@
 			</div>
 
 			<div class="footer-social">
-				<a href="https://instagram.com/champsdj_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-				<a href="https://tiktok.com/@champsdj" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-				<a href="https://facebook.com/champsdeejay/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-				<a href="https://youtube.com/@champsdj" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+				<a href="https://instagram.com/champsdj_" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Champs on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+				<a href="https://tiktok.com/@champsdj" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="Champs on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+				<a href="https://facebook.com/champsdeejay/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Champs on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+				<a href="https://youtube.com/@champsdj" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Champs on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
 			</div>
 		</div>
-		<div class="footer-copy">&copy; 2026 Champs Entertainment. All rights reserved.</div>
+		<div class="footer-copy">&copy; <span class="js-year">2026</span> Champs Entertainment. All rights reserved.</div>
 	</footer>
+	<script src="js/site.js" defer></script>
 </body>
 </html>

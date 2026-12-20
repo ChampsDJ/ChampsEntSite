@@ -25,7 +25,7 @@
 	<meta property="og:title" content="FAQ | Pittsburgh, PA DJ & Event Services">
 	<meta property="og:description" content="Answers to common questions about booking Champs Entertainment, Pittsburgh's go-to DJ for weddings, parties, livestreaming, and equipment rentals.">
 	<meta property="og:image" content="https://www.champsentertainment.com/Images/Champs_Ent_Logo_White_social_gold.png">
-	<meta property="og:url" content="https://www.champsentertainment.com">
+	<meta property="og:url" content="https://www.champsentertainment.com/faq.html">
 	<meta property="og:type" content="website">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="FAQ | Pittsburgh, PA DJ & Event Services">
@@ -43,19 +43,20 @@
 
 </head>
 <body>
+	<a class="skip-link" href="#main">Skip to content</a>
 	<header class="hero">
 		<img class="hero-video" src="Images/thisisredlivingwall_bg.jpg" alt="Champs performing live at THIS IS RED in front of the venue's living wall, Munhall, PA">
 
 		<div class="hero-overlay">
 			<div class="topbar">
 				<div class="topbar-left">
-					<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+					<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
 
-					<nav class="navbar">
+					<nav class="navbar" id="site-nav" aria-label="Main">
 						<a href="about.html">ABOUT</a>
 
 						<div class="nav-item has-submenu">
-							<a href="#" class="services-link" onclick="toggleSubmenu(event)">SERVICES</a>
+							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">SERVICES</a>
 								<div class="submenu">
 									<a href="weddings.html">WEDDINGS</a>
 									<a href="events.html">EVENTS</a>
@@ -91,13 +92,15 @@
 			</div>
 		</div>
 	</header>
+
+	<main id="main">
     
 
 	<div class="container">
 		<div class="faq-list">
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>What genres of music do you play?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -109,7 +112,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>Can we give you songs we want played?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -121,7 +124,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>Do you take requests from guests?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -133,7 +136,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>Can you mix different styles for a diverse crowd?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -145,7 +148,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>Do you provide sound and lighting?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -157,7 +160,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>How do you handle announcements and event flow?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -169,7 +172,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>How early do you arrive?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -181,7 +184,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>What happens if equipment fails?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -193,7 +196,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>Can you stay longer if the party is going strong?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -205,7 +208,7 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>What do you wear?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -217,7 +220,19 @@
 			</div>
 
 			<div class="faq-item">
-				<button class="faq-question" onclick="toggleFaq(this)">
+				<button type="button" class="faq-question" aria-expanded="false">
+					<span>Are you insured?</span>
+					<i class="fas fa-chevron-down faq-caret"></i>
+				</button>
+				<div class="faq-answer">
+					<div class="faq-answer-inner">
+						<p>Yes. Champs Entertainment carries liability insurance, and we can provide proof of coverage to your venue on request. Many Pittsburgh venues require it, so just let us know if yours does.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<button type="button" class="faq-question" aria-expanded="false">
 					<span>What secures our date?</span>
 					<i class="fas fa-chevron-down faq-caret"></i>
 				</button>
@@ -231,27 +246,9 @@
 		</div>
 	</div>
 
-	<script>
-		function toggleMenu() {
-			var navbar = document.querySelector(".navbar");
-			navbar.classList.toggle("show"); // Toggle the 'show' class to control visibility
-		}
-	</script>
-	<script>
-		function toggleSubmenu(e) {
-			e.preventDefault();
-
-			const parent = e.target.closest('.has-submenu');
-			parent.classList.toggle('open');
-		}
-	</script>
-	<script>
-		function toggleFaq(btn) {
-			const item = btn.closest('.faq-item');
-			item.classList.toggle('open');
-		}
-	</script>
 	
+	</main>
+
 	<footer class="site-footer">
 		<div class="footer-left">
 			<a href="index.html" class="brand">
@@ -274,13 +271,14 @@
 			</div>
 
 			<div class="footer-social">
-				<a href="https://instagram.com/champsdj_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-				<a href="https://tiktok.com/@champsdj" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-				<a href="https://facebook.com/champsdeejay/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-				<a href="https://youtube.com/@champsdj" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+				<a href="https://instagram.com/champsdj_" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Champs on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+				<a href="https://tiktok.com/@champsdj" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="Champs on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+				<a href="https://facebook.com/champsdeejay/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Champs on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+				<a href="https://youtube.com/@champsdj" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Champs on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
 			</div>
 		</div>
-		<div class="footer-copy">&copy; 2026 Champs Entertainment. All rights reserved.</div>
+		<div class="footer-copy">&copy; <span class="js-year">2026</span> Champs Entertainment. All rights reserved.</div>
 	</footer>
+	<script src="js/site.js" defer></script>
 </body>
 </html>

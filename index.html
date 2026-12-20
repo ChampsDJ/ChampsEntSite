@@ -16,7 +16,18 @@
 		"addressCountry": "US"
 	  },
 	  "description": "Champs Entertainment LLC is the gold standard for live event DJing in the Pittsburgh, PA area. We also offer recording, streaming & audio mastering services for your big day.",
-	  "telephone": "+1-412-219-3134"
+	  "telephone": "+1-412-219-3134",
+	  "email": "champs@champsentertainment.com",
+	  "logo": "https://www.champsentertainment.com/Images/Champs_Ent_Logo_Gold_social2_transparent.png",
+	  "priceRange": "$$",
+	  "areaServed": { "@type": "City", "name": "Pittsburgh, PA" },
+	  "sameAs": [
+		"https://instagram.com/champsdj_",
+		"https://tiktok.com/@champsdj",
+		"https://facebook.com/champsdeejay/",
+		"https://youtube.com/@champsdj",
+		"https://champsdj.com"
+	  ]
 	}
 	</script>
     <meta charset="UTF-8">
@@ -25,7 +36,7 @@
 	<meta property="og:title" content="Champs Entertainment | Pittsburgh, PA DJ, Wedding & Event Services">
 	<meta property="og:description" content="The gold standard for live event DJing in the Pittsburgh, PA area. We also offer recording, streaming & audio mastering services for your big day.">
 	<meta property="og:image" content="https://www.champsentertainment.com/Images/Champs_Ent_Logo_White_social_gold.png">
-	<meta property="og:url" content="https://www.champsentertainment.com">
+	<meta property="og:url" content="https://www.champsentertainment.com/">
 	<meta property="og:type" content="website">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Champs Entertainment | Pittsburgh, PA DJ, Wedding & Event Services">
@@ -42,21 +53,22 @@
 
 </head>
 <body>
+	<a class="skip-link" href="#main">Skip to content</a>
 	<header class="hero">
-		<video class="hero-video" autoplay loop muted playsinline>
+		<video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="Images/livevideoset1_poster.jpg" aria-hidden="true">
 			<source src="videos/livevideoset1.mp4" type="video/mp4">
 		</video>
 
 		<div class="hero-overlay">
 			<div class="topbar">
 				<div class="topbar-left">
-					<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+					<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
 
-					<nav class="navbar">
+					<nav class="navbar" id="site-nav" aria-label="Main">
 						<a href="about.html">ABOUT</a>
 
 						<div class="nav-item has-submenu">
-							<a href="#" class="services-link" onclick="toggleSubmenu(event)">SERVICES</a>
+							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">SERVICES</a>
 								<div class="submenu">
 									<a href="weddings.html">WEDDINGS</a>
 									<a href="events.html">EVENTS</a>
@@ -94,6 +106,8 @@
 		</div>
 	</header>
 
+	<main id="main">
+
 		<div class="after-hero">
 			<p>Please keep scrolling to find out how I can help you tell your story with an incredible celebration!</p>
 		</div>
@@ -114,8 +128,8 @@
 		</div>
 			
 			<p>Can I let you in on a secret? When you hire someone to soundtrack your event, you're not just booking entertainment, you're designing the feeling of the most important day of your life. I understand that.</p>
-			<p>When potential clients reach out to me, they usually start by asking about music, which makes sense, music is what people tend to think about when thinking about a DJ.
-			<p>But, what you're really investing is goes far beyond a playlist. You're investing in how your day <i>flows</i>, how it <i>feels</i> when guests arrive, how <i>smoothly</i> moments transition, & how <i>confident</i> you feel knowing someone is guiding everything behind the scenes.</p>
+			<p>When potential clients reach out to me, they usually start by asking about music, which makes sense, music is what people tend to think about when thinking about a DJ.</p>
+			<p>But, what you're really investing in goes far beyond a playlist. You're investing in how your day <i>flows</i>, how it <i>feels</i> when guests arrive, how <i>smoothly</i> moments transition, & how <i>confident</i> you feel knowing someone is guiding everything behind the scenes.</p>
 			<p>My role isn't just to play songs, it's to create an entertainment experience that supports every moment of your wedding or event. From the first guest walking into the room, until the last song of the night, we will keep the vibes and energy high.</p>
 		</div>
 	</section>
@@ -138,7 +152,7 @@
 			<li>Using lighting to enhance the space, not distract from it.</li>
 			<li>Keeping your timeline moving without it ever feeling rushed.</li>
 		</ul>
-		<p>When this is all done right, no one notices <i>how</i> it’s happening. They just feel like everything flows effortlessly. This is what we strive for at my company.</p>
+		<p>When this is all done right, no one notices <i>how</i> it’s happening. They just feel like everything flows effortlessly. That's what we strive for at Champs Entertainment.</p>
 	</div>
 	
 	<section class="alt-section alt-dark">
@@ -160,7 +174,7 @@
 				<li>What you want to avoid just as much as what you want included?</li>
 			</ul>
 			<p>Our conversations will feel less like boring meetings and more like exciting planning sessions because that’s exactly what they are. By the time your big day arrives, the hard work has already been done, and it is time to enjoy yourself.</p>
-			<p>Another thing that I will do on-site is ensure that all of your other vendors are on the same page as us by communicating clearly and sharing our timeline with them so that everyone is on the same page.</p>
+			<p>Another thing that I will do on-site is make sure all of your other vendors are on the same page by communicating clearly and sharing our timeline with them.</p>
 		</div>
 	</section>
 	
@@ -187,21 +201,9 @@
 	</section>
 	
 	
-	<script>
-		function toggleMenu() {
-			var navbar = document.querySelector(".navbar");
-			navbar.classList.toggle("show"); // Toggle the 'show' class to control visibility
-		}
-	</script>
-	<script>
-		function toggleSubmenu(e) {
-			e.preventDefault();
-
-			const parent = e.target.closest('.has-submenu');
-			parent.classList.toggle('open');
-		}
-	</script>
 	
+	</main>
+
 	<footer class="site-footer">
 		<div class="footer-left">
 			<a href="index.html" class="brand">
@@ -224,13 +226,14 @@
 			</div>
 
 			<div class="footer-social">
-				<a href="https://instagram.com/champsdj_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-				<a href="https://tiktok.com/@champsdj" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-				<a href="https://facebook.com/champsdeejay/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-				<a href="https://youtube.com/@champsdj" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+				<a href="https://instagram.com/champsdj_" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Champs on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+				<a href="https://tiktok.com/@champsdj" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="Champs on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+				<a href="https://facebook.com/champsdeejay/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Champs on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+				<a href="https://youtube.com/@champsdj" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Champs on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
 			</div>
 		</div>
-		<div class="footer-copy">&copy; 2026 Champs Entertainment. All rights reserved.</div>
+		<div class="footer-copy">&copy; <span class="js-year">2026</span> Champs Entertainment. All rights reserved.</div>
 	</footer>
+	<script src="js/site.js" defer></script>
 </body>
 </html>
