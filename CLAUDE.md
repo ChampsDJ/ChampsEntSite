@@ -38,6 +38,18 @@ as items land.
 
 ## Verified facts (don't re-flag)
 
+- Booking terms (from the owner's contract, Dec 2026), now in the FAQ:
+  - **Retainer:** 50% non-refundable, due within 7 calendar days of
+    signing; the date isn't guaranteed until it clears.
+  - **Travel:** included within 20 miles of downtown Pittsburgh;
+    $75 flat for 21–50 mi, $150 flat for 51–100 mi, custom quote for
+    100+ mi.
+  - **Cancellation:** in writing; the retainer is never refundable;
+    more than 60 days out, nothing further owed; 30–60 days, 50% of
+    the remaining balance; under 30 days, full balance. Payments can
+    move to a new date subject to availability. If the DJ can't
+    perform and no replacement is found, full refund including the
+    retainer.
 - Champs Entertainment **carries liability insurance**. Stated on
   weddings, events and the FAQ.
 - "Coast-to-coast" is accurate: Pittsburgh base, has played Denver, Las
@@ -84,6 +96,17 @@ setup hid failed submissions). Details:
   areaServed and sameAs.
 - About 250 lines of dead CSS removed (press kit, carousel, media tabs,
   Turnstile, etc.).
+- All 5 blog posts are live (the 3 hidden ones published with dates of
+  Oct 9, Nov 12 and Dec 3, 2026, newest first on the blog page). The
+  venues and questions posts got their own hero images (The Clement,
+  the booth setup).
+- FAQ: the retainer answer is rewritten; travel-fee and cancellation
+  entries added. Travel note added under enhancements on weddings and
+  events.
+- Rentals: "10% of MSRP / day" replaced with per-item daily prices
+  (still 10% of MSRP, rounded to the nearest $5). The two lighting
+  packages are "Quoted per event" because they list no specific
+  fixtures.
 
 ## Backlog
 
@@ -99,13 +122,10 @@ setup hid failed submissions). Details:
 - [ ] **Pricing tiers overlap or leave gaps** (weddings): Party Starter
       $1,200–2,000, People's Choice $2,000–2,800, then a gap before Total
       Package at $3,000+.
-- [ ] **Rentals priced as "10% of MSRP / day"**, which makes customers do
-      research. List real per-item or per-package prices.
-- [ ] **Publish the 3 finished, hidden blog posts** (commented out in
-      `blog/index.html`): wedding-dj-vs-spotify-playlist,
-      questions-to-ask-before-booking-a-dj, best-pittsburgh-wedding-venues.
-      They're already in `sitemap.xml`. Set real dates in the visible
-      line and in `datePublished`.
+- [ ] **Rentals:** confirm the per-item prices with the owner, especially
+      the XDJ-AZ at $415/day (based on the $4,139 list MSRP). List the
+      fixtures in the basic and advanced lighting packages so they can
+      be priced. Confirm the Harbinger mixer model (priced as the LV8).
 - [ ] **Brand positioning:** 1 of the 2 live posts is a rave recap
       (FURNACE), and the About hero photo is a rave crowd. Consider moving
       rave and club content to champsdj.com.
@@ -115,8 +135,8 @@ setup hid failed submissions). Details:
       click-to-load facades.
 - [ ] **FAQ:** the genre answer leads with house, trance, techno, dubstep
       and D&B. Lead with Top 40, throwbacks, Motown and country for wedding
-      clients. Missing questions: deposit amount, travel fees, how far
-      ahead to book, cancellation policy, ceremony coverage.
+      clients. Still missing: how far ahead to book, ceremony coverage.
+      (Retainer, travel and cancellation were added Dec 2026.)
 - [ ] **Reviews:** only 3, only 1 from a wedding, name formats
       inconsistent. Get more and show them on the homepage and weddings
       page too.
@@ -183,7 +203,6 @@ card system). Rebuild underneath:
 ## Open questions for the owner
 
 - Which unused images and videos are safe to delete?
-- Publish the 3 hidden posts now? Move the FURNACE post and rave content
-  to champsdj.com?
-- Real rental prices to replace "10% of MSRP"?
-- Deposit amount, travel fee policy and cancellation terms for the FAQ.
+- Move the FURNACE post and rave content to champsdj.com?
+- Rentals: OK with the XDJ-AZ at $415/day? Which fixtures are in the
+  lighting packages? Which Harbinger mixer model?

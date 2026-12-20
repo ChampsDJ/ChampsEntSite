@@ -731,6 +731,13 @@ section {
 	font-weight: 700;
 }
 
+.rental-price {
+	display: block;
+	margin-top: 2px;
+	color: var(--gold);
+	font-weight: 700;
+}
+
 .pricing-card-cta {
 	display: inline-block;
 	text-align: center;
@@ -951,6 +958,18 @@ main > .highlight-card:first-child {
 
 .faq-item.open .faq-answer-inner {
 	padding: 4px 22px 20px;
+}
+
+.faq-answer ul {
+	margin: 8px 0 12px;
+	padding-left: 22px;
+	font-size: 16px;
+	line-height: 1.6;
+	text-align: left;
+}
+
+.faq-answer p + p {
+	margin-top: 10px;
 }
 
 .faq-answer p {
