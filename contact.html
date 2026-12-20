@@ -159,11 +159,38 @@
 			var button = document.getElementById("submit-button");
 			var status = document.getElementById("form-status");
 
+			// Build a scannable email subject, e.g. "Wedding inquiry – Jane Doe – Jun 12, 2027".
+			// Rentals and recording requests are labeled by service instead of event type.
+			function buildSubject() {
+				var reason = form.elements["contact_reason"].value;
+				var eventType = form.elements["event_type"].value;
+				var kind =
+					reason === "Equipment Rental" ? "Equipment rental" :
+					reason === "Record/Stream Our Event" ? "Recording/livestream" :
+					({
+						"Wedding/Reception": "Wedding",
+						"School Dance": "School dance",
+						"Birthday/Anniversary/Private Party": "Private party",
+						"Corporate Event": "Corporate event",
+						"Community/Festival/Fundraiser": "Community event",
+						"Bar or Club": "Bar/club"
+					})[eventType] || "New";
+
+				var parts = [kind + " inquiry", form.elements["name"].value.trim()];
+				var d = form.elements["event_date"].value.split("-"); // YYYY-MM-DD; parsed by hand to avoid timezone shifts
+				if (d.length === 3) {
+					parts.push(new Date(+d[0], +d[1] - 1, +d[2])
+						.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
+				}
+				return parts.filter(Boolean).join(" – ");
+			}
+
 			form.addEventListener("submit", async function (e) {
 				e.preventDefault();
 				button.disabled = true;
 				button.textContent = "Sending…";
 				status.hidden = true;
+				form.elements["subject"].value = buildSubject();
 
 				try {
 					var response = await fetch(form.action, {
