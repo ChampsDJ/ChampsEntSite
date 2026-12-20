@@ -104,7 +104,8 @@ setup hid failed submissions). Details:
   entries added. Travel note added under enhancements on weddings and
   events.
 - Rentals: "10% of MSRP / day" replaced with per-item daily prices
-  (still 10% of MSRP, rounded to the nearest $5). The two lighting
+  (10% of MSRP, rounded to the nearest $5, except the XDJ-AZ, which the
+  owner set at $250/day). The two lighting
   packages are "Quoted per event" because they list no specific
   fixtures.
 
@@ -122,10 +123,10 @@ setup hid failed submissions). Details:
 - [ ] **Pricing tiers overlap or leave gaps** (weddings): Party Starter
       $1,200–2,000, People's Choice $2,000–2,800, then a gap before Total
       Package at $3,000+.
-- [ ] **Rentals:** confirm the per-item prices with the owner, especially
-      the XDJ-AZ at $415/day (based on the $4,139 list MSRP). List the
-      fixtures in the basic and advanced lighting packages so they can
-      be priced. Confirm the Harbinger mixer model (priced as the LV8).
+- [ ] **Rentals:** list the fixtures in the basic and advanced lighting
+      packages so they can be priced. Confirm the Harbinger mixer model
+      (priced as the LV8). The XDJ-AZ is set by the owner at $250/day,
+      an exception to the 10%-of-MSRP rule.
 - [ ] **Brand positioning:** 1 of the 2 live posts is a rave recap
       (FURNACE), and the About hero photo is a rave crowd. Consider moving
       rave and club content to champsdj.com.
@@ -204,5 +205,5 @@ card system). Rebuild underneath:
 
 - Which unused images and videos are safe to delete?
 - Move the FURNACE post and rave content to champsdj.com?
-- Rentals: OK with the XDJ-AZ at $415/day? Which fixtures are in the
-  lighting packages? Which Harbinger mixer model?
+- Rentals: which fixtures are in the lighting packages? Which Harbinger
+  mixer model?
