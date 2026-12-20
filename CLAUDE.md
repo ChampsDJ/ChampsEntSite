@@ -123,10 +123,10 @@ setup hid failed submissions). Details:
 - [ ] **Pricing tiers overlap or leave gaps** (weddings): Party Starter
       $1,200–2,000, People's Choice $2,000–2,800, then a gap before Total
       Package at $3,000+.
-- [ ] **Rentals:** list the fixtures in the basic and advanced lighting
-      packages so they can be priced. Confirm the Harbinger mixer model
-      (priced as the LV8). The XDJ-AZ is set by the owner at $250/day,
-      an exception to the 10%-of-MSRP rule.
+- Rentals notes: the mixer is a Harbinger LV8. The XDJ-AZ is set by the
+  owner at $250/day, an exception to the 10%-of-MSRP rule. The lighting
+  packages stay "Quoted per event" on purpose: no fixtures are owned yet.
+  Don't change that wording.
 - [ ] **Brand positioning:** 1 of the 2 live posts is a rave recap
       (FURNACE), and the About hero photo is a rave crowd. Consider moving
       rave and club content to champsdj.com.
@@ -205,5 +205,3 @@ card system). Rebuild underneath:
 
 - Which unused images and videos are safe to delete?
 - Move the FURNACE post and rave content to champsdj.com?
-- Rentals: which fixtures are in the lighting packages? Which Harbinger
-  mixer model?
