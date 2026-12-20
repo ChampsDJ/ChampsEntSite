@@ -33,6 +33,9 @@ as-is. Hosted on GitHub Pages (see `CNAME`).
 │                              inbound/bookmarked links, not real pages
 ├── css/
 │   └── styles.css           Single site-wide stylesheet (see below)
+├── js/
+│   └── site.js              Shared behavior: nav menu, submenu, FAQ
+│                              accordion, reduced-motion, footer year
 ├── blog/
 │   ├── index.html            Blog landing page (post cards)
 │   └── *.html                 Individual blog posts
@@ -89,9 +92,37 @@ One stylesheet, organized top to bottom as:
     (`769px`–`1100px`) that collapses the nav into a hamburger earlier
     than a typical mobile breakpoint
 
-The nav has a hamburger menu (`.menu-toggle`) toggled by
-`toggleMenu()`/`toggleSubmenu()`, defined inline at the bottom of every
-page's `<body>`.
+The nav has a hamburger menu (`.menu-toggle`, a real `<button>`). All
+shared behavior (menu, Services submenu, FAQ accordion, pausing hero
+videos for reduced-motion users, the footer copyright year) lives in
+`js/site.js`, loaded with `defer` on every page. Don't paste inline
+`<script>` copies back into pages.
+
+## Contact form
+
+`contact.html` posts to [Web3Forms](https://web3forms.com), which emails
+each inquiry straight to the inbox the access key was created for. No
+backend or Google Apps Script involved.
+
+- The access key lives in the hidden `access_key` input. It is public by
+  design (it can only send to that one inbox), so it's fine in the repo.
+- Spam protection is a hidden `botcheck` honeypot checkbox; Web3Forms
+  drops any submission where it's ticked.
+- The script reads Web3Forms' JSON response. Only a confirmed success
+  redirects to `thankyou.html`; anything else shows an error with the
+  phone number and email as a fallback, so a failed send is never hidden.
+
+## Hero videos
+
+Background videos are muted loops, so they're encoded without audio at
+720p/30fps (H.264, `-crf 28`–`32`, `+faststart`), with a poster frame in
+`Images/<name>_poster.jpg`. Keep new ones in the same range (a few MB at
+most). With the full ffmpeg build:
+
+```
+ffmpeg -i in.mp4 -an -vf "scale=-2:720,fps=30" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart videos/out.mp4
+ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
+```
 
 ## The blog
 
@@ -224,9 +255,7 @@ nav links, buttons, eyebrow/label text (e.g. a pricing card's "MOST
 POPULAR" badge). At headline size, all-caps just shouts and is
 measurably slower to read (capital letters remove the
 ascender/descender shape cues your brain uses for fast word
-recognition). *(Site-wide headline casing conversion, including FAQ
-question text, is still pending — see Website Redesign Project
-below.)*
+recognition).
 
 **Type scale:**
 
