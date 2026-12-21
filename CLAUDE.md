@@ -40,7 +40,8 @@ as items land.
   before assuming a layout bug.
 - Check with the owner before deleting images or other assets. Some may
   be used off-site (for example, `Champs_Ent_Logo_GOLD_SIG.png` looks
-  like an email signature).
+  like an email signature). A local keep-or-delete review page (thumbnails +
+  "Copy my choices") worked well for this in Dec 2026.
 
 ## Verified facts (don't re-flag)
 
@@ -79,131 +80,99 @@ setup hid failed submissions). Details:
 - Free tier is about 250 submissions a month. 11ty has no form handling,
   so keep Web3Forms after any migration.
 
+## Owner decisions (don't change without asking)
+
+- **Pricing:** weddings: Party Starter $1,200–$2,000, People's Choice
+  $2,000–$3,000, Total Package $3,000–$4,000+ (no gaps). Events from
+  $600 (custom quotes). Recordings from $195/hr. Rentals from $10/day.
+- **Rentals:** per-item daily prices are 10% of MSRP, rounded to the
+  nearest $5; the XDJ-AZ is $250/day (owner's exception). The mixer is a
+  Harbinger LV8. Both lighting packages stay "Quoted per event": no
+  fixtures are owned yet. Don't change that wording.
+- **Brand positioning:** keep the FURNACE post and the About rave-crowd
+  hero for now; the owner prefers them to having less content. Revisit
+  once there are wedding photos.
+- **Hero video:** keep the club footage (with the heatsignal "hs"
+  watermark) until real wedding footage exists. No stock footage.
+- **Genres:** Top 40, throwbacks, Motown and soul, hip-hop/R&B, rock and
+  country are all confirmed. Ceremony-only bookings: yes.
+- **Reviews:** first name + last initial for people ("Edie G."), full
+  name for organizations.
+- **Kept on purpose:** originals of photos the site uses (sources for
+  `Images/web/` and `Images/og/`) and every logo file.
+
 ## Status: done (Dec 2026)
 
-- Hero videos re-encoded to 720p/30fps, no audio, with posters (homepage
-  23.7 MB → 4.6 MB). Paused for prefers-reduced-motion.
-- Shared `js/site.js` (menu, submenu, FAQ, reduced motion, footer year).
-- Accessibility basics:
-  - menu toggle is a `<button>` with `aria-expanded`
-  - skip link and `<main>` landmark
-  - social icon labels and a star-rating label
-  - `rel=noopener` on external links
-  - lazy-loaded iframes and below-the-fold images
-- `og:url` fixed on every page (all pointed at the homepage).
-- About page: 28 U+201A fake commas fixed. Invalid `</br>` removed
-  sitewide.
-- 404 uses site-relative paths, one stylesheet, no canonical.
-- Homepage typos and unclosed `<p>` fixed. Booking banner says 2027 &
-  2028.
-- Cost guide range fixed ($400–$4,000+). Rentals stray paragraph moved
-  inside its container.
-- Homepage LocalBusiness schema now has email, logo, priceRange,
-  areaServed and sameAs.
-- About 250 lines of dead CSS removed (press kit, carousel, media tabs,
-  Turnstile, etc.).
-- All 5 blog posts are live (the 3 hidden ones published with dates of
-  Oct 9, Nov 12 and Dec 3, 2026, newest first on the blog page). The
-  venues and questions posts got their own hero images (The Clement,
-  the booth setup).
-- FAQ: the retainer answer is rewritten; travel-fee and cancellation
-  entries added. Travel note added under enhancements on weddings and
-  events.
-- **Migrated to Eleventy** (`src/`, layouts, `site.json`, generated blog
-  index and sitemap, GitHub Actions deploy). Every page was checked
-  against the old hand-written version: same content, links, schema and
-  pixels. Intentional differences: the 404 and thank-you share tags,
-  nav/footer Blog links now go to `/blog/`, preconnect hints for Google
-  Fonts, and the duplicate x-icon favicon tag was dropped.
-- Rentals: "10% of MSRP / day" replaced with per-item daily prices
-  (10% of MSRP, rounded to the nearest $5, except the XDJ-AZ, which the
-  owner set at $250/day). The two lighting
-  packages are "Quoted per event" because they list no specific
-  fixtures.
-- **CSS rewritten mobile-first** (Dec 2026): tokens for spacing, radius,
-  widths; global `border-box`; no `!important`; no global `a`/`img`/
-  `button`/`form` leaks; one menu panel for phones and tablets. Checked
-  element by element against the old CSS: same layout except the fixed
-  bugs (sections 36px wider than the screen, FAQ 20px button-margin gap,
-  Highlights paragraph indent, letterboxed YouTube embeds, form wider
-  than its card on phones). No horizontal overflow at 320–1600px.
-- **Homepage rebuilt around booking:** hero with "Check your date" /
-  "See packages" buttons → trust strip → services with starting prices →
-  reviews → "More than a playlist" (condensed from the old homepage copy;
-  celebrity quotes dropped) → photos → how booking works → FAQ teaser →
-  booking CTA. Homepage voice is now "we".
-- **Consolidated:** the Reviews page folded into the homepage
-  (`/reviews.html` redirects to `/#reviews`, nav and footer point there).
-  The "Why choose / We are booking" blocks repeated on 4 service pages
-  became one shared `partials/booking-cta.njk` (Recordings and Rentals
-  show only the insurance line, since the travel and retainer terms are
-  the wedding/event contract). Reviews live in `_data/reviews.json`, FAQ
-  in `_data/faq.js` (FAQ page, homepage teaser and FAQPage schema).
-- FAQ genre answer now leads with Top 40, throwbacks, Motown and soul,
-  hip-hop/R&B, rock and country (owner confirmed he plays all of these).
-  New FAQ entries: how far ahead to book (ASAP, dates lock early) and
-  ceremony-only coverage (yes). VegFair: played 2025 and 2026.
-- Highlights: Fake Wedding first, coffee-shop sets last, new Pittsburgh
-  VegFair entry (photos), all YouTube embeds are click-to-load
-  (`{% youtube %}` shortcode). Weddings page shows the wedding review.
-- Weddings and Recordings "how to book" copy corrected: the date is
-  locked once the contract is signed **and** the retainer clears.
-- Wedding pricing gap closed: People's Choice is now $2,000–$3,000
-  (weddings page and cost-guide post), meeting Total Package at $3,000.
-- Share images: every page has its own 1200×630 `Images/og/*.jpg`
-  (homepage and weddings use the wedding reception photo; About uses the
-  private-party shot instead of the rave crowd). 404/thank-you keep the logo.
-- Speed: photos served as WebP from `Images/web/` (2.9 MB → 1.0 MB; the
-  originals are untouched); the build adds width/height to every local
-  image; Font Awesome CDN replaced by inline SVGs (`{% icon %}`).
-- Blog Atom feed at `/blog/feed.xml` (full text, built by
-  `src/blog/feed.njk` with `@11ty/eleventy-plugin-rss`; every page links it).
-- Phone hero photos: square center crops (`Images/web/*-phone.webp`, about
-  45% smaller) served via `<picture>` on screens narrower than 7:10.
-- Homepage hero video trimmed to the first 13s, re-encoded from the
-  original 1080p60 source (4.5 MB → 2.5 MB), new poster.
-- Unused files cleaned up (Dec 2026): the owner reviewed all 80 unused
-  files and deleted 56 (old headshots, most of the Clement shoot, old page
-  images, `social_mixer1.mp4`, leftover copies). Kept on purpose: originals
-  of photos the site uses (sources for `Images/web/` and `Images/og/`)
-  and all logo files (some are used off-site).
-- SEO pass (Dec 2026): every title is 60 characters or less and every
-  description 160 or less; the homepage title leads with "Pittsburgh
-  Wedding & Event DJ". The old-site redirect pages (services, parties,
-  media, music, presskit) have a title, an absolute canonical and
-  noindex. Search Console's "not indexed" list (Dec 20) is all expected:
-  http/non-www and /index.html redirects, the old Cloudflare
-  `/cdn-cgi/l/email-protection` 404, and presskit.html. Don't re-flag.
-- Sitemap `lastmod` is automatic from git history (`lastmod` filter in
-  `eleventy.config.js`, `sitemap.tracks` for shared data); no hand-typed
-  dates. Review names made consistent (first name + last initial).
-- Nav: labels stored in normal case and uppercased by CSS; Services links
-  to `/#services` (tap still opens the submenu on phones/tablets); the
-  top-right button is a gold "Get a quote".
+**Platform**
+- Migrated to Eleventy (`src/`, layouts, `site.json`, GitHub Actions
+  deploy). Every page was checked against the old hand-written version.
+- CSS rewritten mobile-first: tokens, global `border-box`, no
+  `!important`, no global element leaks, one menu panel for phones and
+  tablets. Checked element by element against the old CSS; no horizontal
+  overflow at 320–1600px.
+- Shared `js/site.js`: menu, submenu, FAQ, click-to-load YouTube,
+  reduced motion, footer year.
+- Data files: reviews in `_data/reviews.json`, FAQ in `_data/faq.js`
+  (FAQ page, homepage teaser and FAQPage schema).
 
+**Pages and content**
+- Homepage rebuilt around booking: hero with "Check your date" / "See
+  packages" → trust strip → services with starting prices → reviews →
+  "More than a playlist" → photos → how booking works → FAQ teaser →
+  booking CTA. Voice is "we".
+- Reviews page folded into the homepage (`/reviews.html` redirects to
+  `/#reviews`). One shared `partials/booking-cta.njk` closes the
+  homepage and service pages (Recordings and Rentals show only the
+  insurance line).
+- Booking terms, travel fees and cancellation policy are in the FAQ
+  (plus how far ahead to book and ceremony-only coverage). "How to book"
+  copy: the date locks once the contract is signed **and** the retainer
+  clears.
+- All 5 blog posts are live. Highlights: Fake Wedding first, VegFair
+  (2025 and 2026), coffee-shop sets last; YouTube embeds load on click.
+- Nav: gold "Get a quote" button; Services links to `/#services` (a tap
+  opens the submenu on phones and tablets); labels uppercased by CSS.
+- Contact form on Web3Forms (see above).
+
+**Speed**
+- Photos are WebP in `Images/web/` (2.9 MB → 1.0 MB); hero photos have
+  square `*-phone.webp` crops for phones (about 45% smaller).
+- The build adds width/height to every local image.
+- Font Awesome CDN replaced by inline SVGs (`{% icon %}`).
+- Hero videos are 720p/30fps with no audio; the homepage video is
+  trimmed to 13s (2.5 MB). Paused for prefers-reduced-motion.
+- Unused files cleaned up: the owner reviewed 80 and deleted 56.
+
+**SEO**
+- Every page has its own share image (`Images/og/*.jpg`), a title of 60
+  characters or less and a description of 160 or less. The homepage
+  title leads with "Pittsburgh Wedding & Event DJ".
+- Sitemap `lastmod` is automatic from git history (the `lastmod` filter
+  in `eleventy.config.js`; `sitemap.tracks` for shared data). The deploy
+  checks out full history for it.
+- Blog Atom feed at `/blog/feed.xml`, linked from every page.
+- Old-site redirect pages (services, parties, media, music, presskit,
+  reviews) have a title, an absolute canonical and noindex.
+- Search Console "not indexed" list (Dec 20) is all expected:
+  `http`/non-`www`/`/index.html` redirects, the redirect pages, the old
+  Cloudflare `/cdn-cgi/l/email-protection` 404, and presskit.html. Don't
+  re-flag. The owner was asked to request reindexing of the main pages
+  and resubmit the sitemap (Dec 20).
 
 ## Backlog
 
-### High: content and SEO (biggest impact on bookings)
+### High: content (biggest impact on bookings)
 
-- [ ] **Real wedding photos and video.** The homepage photo grid has one
-      wedding photo; the rest are The Clement, VegFair and gear. The hero
-      video is still club footage with a heatsignal "hs" watermark
-      (shelved until real wedding footage exists, see README).
-- Rentals notes: the mixer is a Harbinger LV8. The XDJ-AZ is set by the
-  owner at $250/day, an exception to the 10%-of-MSRP rule. The lighting
-  packages stay "Quoted per event" on purpose: no fixtures are owned yet.
-  Don't change that wording.
-- **Brand positioning (decided Dec 2026):** keep the FURNACE post and the
-  About rave-crowd hero for now. The owner prefers them to having less
-  content. Revisit once there are wedding photos.
-- [ ] **Highlights** still has no actual wedding entry (Fake Wedding is a
-      mixer). Add one once there's footage.
-- [ ] **Reviews:** only 3, only 1 from a wedding. Get more; add them to
-      `_data/reviews.json`. Name format: first name + last initial for
-      people ("Edie G."), full name for organizations.
+- [ ] **Zach and Edie's wedding videos** (the owner is editing them):
+      pull stills of the dance floor from the video frames (few photos
+      were taken), use them in the homepage photo grid and a new
+      Highlights wedding entry, and cut a 10–15s muted hero loop to
+      replace the club footage. Consider a wedding share image too.
+- [ ] **Reviews:** only 3, only 1 from a wedding. Get more; add them to `_data/reviews.json`.
+- [ ] Check Search Console → Performance in early 2027 for "Pittsburgh
+      wedding DJ" queries after the title changes.
 
-### Medium: code health
+### Low: code health
 
 - `.git` is about 217 MB from old video history. Shrinking it needs a
   history rewrite and force push; only if the owner asks.
@@ -216,8 +185,10 @@ card system). Done so far:
 1. ~~Move to Eleventy (11ty)~~ **Done (Dec 2026)**.
 2. ~~Rebuild the homepage around booking~~ **Done (Dec 2026)**.
 3. ~~Rewrite the CSS mobile-first~~ **Done (Dec 2026)**.
-4. Content backlog: real wedding photos/video, more reviews (see
-   Backlog).
+4. Content: real wedding photos/video and more reviews (see Backlog).
+5. **Client planning portal** (music selections + wedding-day timeline,
+   replacing the Google Forms). Design doc: `PORTAL.md`, a living doc:
+   update it and its iteration log as decisions land.
 
 ## Open questions for the owner
 

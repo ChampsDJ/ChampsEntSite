@@ -40,8 +40,9 @@ npm run build    # production build → _site/
 │   │                            Each is front matter + the page's own content
 │   ├── blog/
 │   │   ├── index.njk             Blog landing page, generated from the posts
+│   │   ├── feed.njk              Atom feed → /blog/feed.xml
 │   │   └── *.html                One file per post
-│   ├── sitemap.njk             Generates sitemap.xml
+│   ├── sitemap.njk             Generates sitemap.xml (dates come from git)
 │   └── static/                 Copied to the site root untouched: CNAME,
 │                                 robots.txt, and redirect stubs for old URLs
 │                                 (media, music, parties, presskit, reviews,
@@ -50,14 +51,25 @@ npm run build    # production build → _site/
 ├── js/site.js                 Shared behavior: nav menu, submenu, FAQ
 │                                accordion, click-to-load YouTube,
 │                                reduced-motion, footer year
-├── Images/  videos/  files/   Assets, copied to the site as-is
-├── eleventy.config.js         Build config (passthrough copies, filters,
-│                                `youtube` shortcode, posts + sitemap
-│                                collections)
+├── Images/                    Originals (full-quality sources) and logos
+│   ├── web/                     WebP copies the pages use (+ *-phone.webp
+│   │                              square hero crops for phones)
+│   └── og/                      1200×630 share images, one per page
+├── videos/  files/            Hero videos, press kit PDF
+├── eleventy.config.js         Build config: passthrough copies, filters,
+│                                `youtube` + `icon` shortcodes, image
+│                                width/height step, sitemap `lastmod`,
+│                                phone hero lookup, posts + sitemap
+│                                collections, RSS plugin
 └── .github/workflows/deploy.yml
 ```
 
-`_site/` (build output) and `node_modules/` are git-ignored.
+Also at the root: `CLAUDE.md` (status, decisions, backlog) and
+`PORTAL.md` (design doc for the planned client planning portal).
+
+`_site/` (build output) and `node_modules/` are git-ignored. Build
+dependencies (all dev-only): Eleventy, `@11ty/eleventy-plugin-rss`,
+`@fortawesome/fontawesome-free` (icon SVGs) and `image-size`.
 
 ## How pages are built
 
@@ -68,23 +80,26 @@ with the nav, the footer and the script tag. Example:
 ```yaml
 ---
 layout: "layouts/base.njk"
-title: "Weddings | Pittsburgh, PA Wedding DJ Packages & Pricing"
-description: "…"                 # meta + og + twitter description
+title: "Wedding DJ | Pittsburgh, PA | Champs Entertainment"   # 60 characters max
+description: "…"                 # meta + og + twitter description, 160 max
+ogImage: "/Images/og/weddings.jpg"   # share image (falls back to the logo)
 permalink: "/weddings.html"      # URLs keep their .html names
 navActive: "weddings"            # key from site.json nav to highlight
 hero:
   type: "image"                  # or "video" (src + poster)
-  src: "/Images/wedding_reception_cocktail_hour.jpg"
+  src: "/Images/web/wedding_reception_cocktail_hour.webp"
   alt: "…"
 heroTitle: "Weddings"
 heroSubtitle: "…"                # optional
-sitemap: { order: 3, changefreq: "monthly", priority: "0.9" }
+sitemap:                         # include to list the page in sitemap.xml
+  order: 3
+  tracks: ["src/_data/reviews.json"]   # shared data this page shows (optional)
 ---
 <div class="container"> …page content… </div>
 ```
 
 Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
-`noindex`, `canonical: false`, `ogImage`, `ogType`, `richSchema`
+`noindex`, `canonical: false`, `ogType`, `richSchema`
 (homepage only). See the comment at the top of
 `src/_includes/layouts/base.njk`.
 
@@ -199,13 +214,24 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 
 ## SEO conventions
 
-- Every page has a unique `title` and `description` in its front matter.
+- Every page has a unique `title` (60 characters or less, so Google
+  doesn't cut it off; lead with what people search, e.g. "Pittsburgh
+  Wedding DJ", and end with "| Champs Entertainment" where it fits) and
+  `description` (160 or less) in its front matter, plus its own
+  `ogImage`.
 - Every page has exactly one `<h1>` (the hero title, from `heroTitle`) and
   uses `<h2>`/`<h3>` below it.
 - The layout gives every indexable page a self-referencing canonical and a
   matching `og:url`. The blog landing page's canonical is `/blog/`.
 - `404.html` and `thankyou.html` set `noindex` in their front matter (the
   404 also sets `canonical: false`).
+- The redirect stubs for old URLs in `src/static/` are plain HTML: an
+  instant meta refresh, an absolute canonical to the new page, `noindex,
+  follow`, a title and a visible "moved" link. Copy one for any URL that
+  moves.
+- Google Search Console's "not indexed" list is expected to contain only
+  those redirects, the `http://`/non-`www`/`/index.html` variants, and
+  `/cdn-cgi/l/email-protection` (a leftover from an old Cloudflare setup).
 - `sitemap.xml` is generated from each page's `sitemap:` front matter.
   `lastmod` is automatic: the date of the last git commit that changed
   the page (today, for uncommitted edits in a local build). A page built
@@ -218,11 +244,19 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 
 ## Image assets
 
-Filenames are descriptive on purpose (e.g.
-`wedding_reception_cocktail_hour.jpg`, `champs_basic_setup.jpg`) since
-alt text and content were written to match. If you add new images, keep
-that convention, it makes writing accurate alt text and future content
-much easier.
+- `Images/` holds the full-quality originals and the logos. Pages don't
+  use the originals directly; keep them as sources for new web copies.
+  Some logos are used off-site (email signature, social profiles), so
+  check with the owner before deleting any.
+- `Images/web/` holds the WebP copies pages use; hero photos also have a
+  square `*-phone.webp` crop. `Images/og/` holds the share images.
+- Video posters (`Images/*_poster.jpg`) stay JPG.
+- Filenames are descriptive on purpose (e.g.
+  `wedding_reception_cocktail_hour.jpg`, `champs_basic_setup.jpg`) since
+  alt text and content were written to match. Keep that convention.
+- Unused files were reviewed and cleaned up in December 2026. To check
+  again, look for files in `Images/`, `videos/` and `files/` that nothing
+  in `_site/` refers to.
 
 ## History
 
@@ -249,6 +283,13 @@ was rewritten mobile-first, the homepage was rebuilt around booking
 teaser), the Reviews page folded into the homepage (`/reviews.html`
 redirects to `/#reviews`), and the "Why choose / We are booking" blocks
 repeated on every service page became one shared closing section.
+
+Also in December 2026: per-page share images; WebP photos with phone
+crops and automatic image dimensions; Font Awesome replaced by inline
+SVGs; a gold "Get a quote" button in the top bar; the blog feed; the
+homepage video trimmed to 13 seconds; sitemap dates generated from git;
+56 unused images and videos removed (owner-approved); and an SEO pass on
+titles, descriptions and the old redirect pages.
 
 ## Branding Kit
 
@@ -426,7 +467,11 @@ still undecided.
 
 - [ ] **Hero video swap (wedding footage instead of club footage) —
       SHELVED for now**, pending real photo/video being available from an
-      actual wedding he's played. Decision made: keep current club
+      actual wedding he's played. **Next source:** Zach and Edie's wedding
+      videos, once the owner has edited them (an active dance floor). Few
+      still photos were taken there, so pull stills from the video frames
+      for the homepage photo grid and a Highlights wedding entry, and cut
+      a 10–15s muted loop for the hero (see Hero videos). Decision made: keep current club
       footage as placeholder in the meantime rather than substitute
       generic stock wedding footage — recognizable stock footage risks
       undercutting the "this is a real professional" trust the rest of
@@ -441,7 +486,7 @@ still undecided.
 ### Outstanding notes and open questions
 
 - **2027 reminder:** when a new press kit PDF is generated,
-  `src/static/presskit.html`'s redirect target (and the direct link from
-  champsdj.com's Book section) both need updating to the new
-  filename/URL.
+  `src/static/presskit.html`'s redirect target and canonical (and the
+  direct link from champsdj.com's Book section) all need updating to the
+  new filename/URL.
 
