@@ -6,7 +6,8 @@ timeline, and the DJ turns those answers into track lists and a full
 run-of-show. Update this file as decisions are made; add a line to the
 **Iteration log** at the bottom each time.
 
-**Status:** idea / discovery. Nothing is built. This is iteration 1.
+**Status:** discovery. Decided to build it ourselves. Nothing is built
+yet. Current iteration: 2.
 
 ## Why
 
@@ -80,12 +81,13 @@ different things.
 - Private notes the couple doesn't see.
 - The one-button export described above.
 
-## Build vs. buy (undecided)
+## Build vs. buy: decided, build (iteration 2)
 
-Off-the-shelf tools already exist for this, such as **Vibo** (music
-planning for DJs) and **DJ Event Planner** (forms, timelines, clients).
-Features and prices aren't verified yet. The DJ company the owner just
-worked with very likely uses one of these or something similar.
+**Vibo** (music planning for DJs) is exactly the app the owner had in
+mind; he used it at a DJ conference. It is well outside his price range,
+so we build our own, with Vibo as the reference for the music side.
+Other tools (e.g. DJ Event Planner) weren't evaluated. The comparison
+below is kept for the record.
 
 | | Buy (off-the-shelf) | Build (custom) |
 |---|---|---|
@@ -95,10 +97,55 @@ worked with very likely uses one of these or something similar.
 | Fit | Their workflow | Exactly the owner's workflow |
 | Upkeep | Theirs | Some ours: it holds clients' personal details, so it needs real logins and a database. That's more involved than the static website. |
 
-**Recommendation (iteration 1):** first find out what the other DJ uses.
-If it fits, use it. If it doesn't, we'll know exactly what to build.
+### Technical direction (iteration 2, proposed)
 
-### If we build: technical notes
+**Owner background:** no app development experience; real SQL Server
+experience. Has Google Workspace (Drive). Claude writes the code; the
+owner should be able to read the database and run his own queries.
+
+**Rejected: SQL Server hosted on the owner's desktop.**
+- It must be online 24/7 (couples fill things in late at night or
+  while he's at a gig); Windows updates, outages and ISP hiccups would
+  take the portal down.
+- The bigger issue is security: the home network would have to accept
+  connections from the internet, and bots scan for exposed SQL Servers
+  constantly. He'd be the security team for clients' personal data, on
+  his everyday PC.
+- It solves only the easy part. Logins, password resets and "couple A
+  can never see couple B" would all be custom work.
+
+**Proposed: Supabase** (hosted PostgreSQL with built-in auth).
+- Real SQL: SQL Server knowledge carries over (tables, joins, queries;
+  some syntax differences).
+- Built-in auth, including magic-link email for couples.
+- Row-level security: access rules enforced in the database itself
+  ("a couple reads only their own event"), so an app bug can't leak one
+  couple's data to another. This is the key safety feature.
+- Hosted: backups, patching and uptime are handled by Supabase.
+- Free tier likely covers this business, with limits (free projects
+  pause after a period of inactivity; backups are better on paid plans).
+  Check current terms before launch; the paid plan is far below Vibo's
+  price.
+
+**Alternatives considered:**
+- *Azure SQL Database:* closest to SQL Server and has a free offer, but
+  auth and access rules would be separate work (the hardest, riskiest
+  part).
+- *Google Workspace (Sheets/Forms/AppSheet):* already paid for, but it
+  looks like Google's product, not Champs' (the same problem as today),
+  and handles song search and timeline math poorly.
+- *Firebase:* solid, but not SQL, so the owner's experience doesn't
+  transfer.
+
+**Google Drive's role:** storing finished run-of-show PDFs and/or an
+extra backup copy, not the live database.
+
+**Proposed shape:** a web app at e.g. `plan.champsentertainment.com`
+using the website's look, hosted on a free static/app host (Netlify,
+Vercel or GitHub Pages) → Supabase for data and logins → Spotify search
+for real tracks. Exact frontend tools to be decided.
+
+### General technical notes
 
 - The current website is static (Eleventy on GitHub Pages), with no
   logins or database. The portal would be a separate app, probably on a
@@ -110,7 +157,7 @@ If it fits, use it. If it doesn't, we'll know exactly what to build.
 - Privacy: names, phone numbers, emails and vendor details are personal
   data. Keep only what's needed, and decide how long to keep it after
   the wedding.
-- Exact stack: to be decided after discovery.
+- Exact stack: Supabase proposed (above); frontend to be decided.
 
 ## Inputs needed (next step)
 
@@ -127,8 +174,9 @@ building anything.
 
 ## Open questions
 
-- What does the other DJ company use, and what did the owner like about
-  it?
+- What does the other DJ company use for timelines, and what did the
+  owner like about it?
+- Supabase confirmed as the database? (Proposed in iteration 2.)
 - Which DJ software receives the track lists (rekordbox, something
   else)? In what format?
 - Does the couple fill in one form, or several over time (e.g. music
@@ -145,3 +193,8 @@ building anything.
   timeline halves, the DJ view, build vs. buy, and the inputs needed.
   Waiting on the Google Forms, a sample timeline, and what the other DJ
   uses.
+- **Iteration 2 (Dec 2026):** decided to build: Vibo is the reference
+  but too expensive. Desktop-hosted SQL Server rejected (uptime and
+  security). Proposed Supabase (hosted PostgreSQL + auth + row-level
+  security); Google Drive for PDFs/backups only. Still waiting on the
+  forms and a sample timeline.
