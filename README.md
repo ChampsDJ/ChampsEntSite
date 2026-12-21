@@ -385,7 +385,7 @@ All defined in `css/styles.css`, all built on the tokens above:
   services with icon, starting price and link.
 - **Steps** (`.steps`) — numbered "How booking works" list.
 - **Photo grid** (`.photo-grid`, `.photo-grid-2`) — cropped 4:3 event
-  photos with captions. Web-sized copies live in `Images/home/`.
+  photos with captions. Web-sized copies live in `Images/web/` (`home-*.webp`).
 - **Trust list** (`.trust-list`, `.trust-strip`) — short facts with gold
   icons (under the homepage hero and in the booking CTA).
 - **Review card** (`.review-card` / `.review-grid`) — large gold star

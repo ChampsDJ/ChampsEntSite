@@ -162,6 +162,11 @@ setup hid failed submissions). Details:
   45% smaller) served via `<picture>` on screens narrower than 7:10.
 - Homepage hero video trimmed to the first 13s, re-encoded from the
   original 1080p60 source (4.5 MB → 2.5 MB), new poster.
+- Unused files cleaned up (Dec 2026): the owner reviewed all 80 unused
+  files and deleted 56 (old headshots, most of the Clement shoot, old page
+  images, `social_mixer1.mp4`, leftover copies). Kept on purpose: originals
+  of photos the site uses (sources for `Images/web/` and `Images/og/`)
+  and all logo files (some are used off-site).
 - Sitemap `lastmod` is automatic from git history (`lastmod` filter in
   `eleventy.config.js`, `sitemap.tracks` for shared data); no hand-typed
   dates. Review names made consistent (first name + last initial).
@@ -193,10 +198,8 @@ setup hid failed submissions). Details:
 
 ### Medium: code health
 
-- [ ] **Unused files:** about 60 images (about 8 MB) and
-      `videos/social_mixer1.mp4` (15 MB). Owner approval needed before
-      deleting. `.git` is about 217 MB from the video history. New
-      web-sized copies are in `Images/home/`.
+- `.git` is about 217 MB from old video history. Shrinking it needs a
+  history rewrite and force push; only if the owner asks.
 
 ## Future state (agreed direction)
 
@@ -211,4 +214,4 @@ card system). Done so far:
 
 ## Open questions for the owner
 
-- Which unused images and videos are safe to delete?
+- None right now.
