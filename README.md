@@ -64,9 +64,9 @@ npm run build    # production build → _site/
 └── .github/workflows/deploy.yml
 ```
 
-Also at the root: `CLAUDE.md` (status, decisions, backlog) and
-`PORTAL.md` (design doc for Champs Planner, the client planning portal;
-see below).
+Also at the root: `CLAUDE.md` (status, decisions, backlog). The design
+doc for Champs Planner, the client planning portal, lives in the app's
+own repo (see below).
 
 `_site/` (build output) and `node_modules/` are git-ignored. Build
 dependencies (all dev-only): Eleventy, `@11ty/eleventy-plugin-rss`,
@@ -190,8 +190,9 @@ track lists. It replaces the Google Forms.
 - **Code:** private repo ChampsDJ/champs-planner (local copy
   F:\Apps\champs-planner). React + Vite, with Supabase for the database
   and logins.
-- **Design doc and progress:** `PORTAL.md` in this repo. It's public, so
-  it holds structure and decisions only, never client data.
+- **Design doc and progress:** `PORTAL.md` in the app repo. It started
+  here and moved there in Dec 2026 once it became the app's source of
+  truth; its earlier history is in this repo's git log.
 - **How the two connect:** the website is where couples find and book
   Champs (contact form → contract); the planner is where booked couples
   plan the day. The planner uses the same brand (colors, fonts, logo).

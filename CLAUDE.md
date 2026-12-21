@@ -186,9 +186,11 @@ card system). Done so far:
 2. ~~Rebuild the homepage around booking~~ **Done (Dec 2026)**.
 3. ~~Rewrite the CSS mobile-first~~ **Done (Dec 2026)**.
 4. Content: real wedding photos/video and more reviews (see Backlog).
-5. **Client planning portal** (music selections + wedding-day timeline,
-   replacing the Google Forms). Design doc: `PORTAL.md`, a living doc:
-   update it and its iteration log as decisions land.
+5. **Client planning portal: Champs Planner** (music selections +
+   wedding-day timeline, replacing the Google Forms). In progress in its
+   own private repo, ChampsDJ/champs-planner (F:\Apps\champs-planner),
+   which holds the design doc `PORTAL.md`. Work on the planner happens
+   there, not here.
 
 ## Open questions for the owner
 
