@@ -3,6 +3,7 @@
 // Build: `npm run build` → _site/   Preview: `npm start` → http://localhost:8080
 
 import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { imageSize } from "image-size";
@@ -81,6 +82,35 @@ export default function (eleventyConfig) {
 	eleventyConfig.addFilter("phoneHero", (src) => {
 		const phone = String(src || "").replace(/\.webp$/, "-phone.webp");
 		return phone !== src && existsSync("." + phone) ? phone : "";
+	});
+
+	// Sitemap <lastmod>, worked out at build time so it never goes stale: the
+	// newest of (a) the last git commit that touched the page's file or any
+	// file listed in its `sitemap.tracks` (shared data it is built from), and
+	// (b) for the blog index (`sitemap.latestPost`), every post. A file with
+	// uncommitted edits counts as changed today. The deploy workflow checks out
+	// full history (fetch-depth: 0) so git can see every commit.
+	const today = new Date().toISOString().slice(0, 10);
+	const fileDates = new Map();
+	const fileDate = (file) => {
+		const f = file.replace(/^\.\//, "");
+		if (!fileDates.has(f)) {
+			let date = "";
+			try {
+				const dirty = execFileSync("git", ["status", "--porcelain", "--", f], { encoding: "utf8" }).trim();
+				date = dirty ? today : execFileSync("git", ["log", "-1", "--format=%cs", "--", f], { encoding: "utf8" }).trim();
+			} catch {
+				// git missing: fall through to the page date
+			}
+			fileDates.set(f, date);
+		}
+		return fileDates.get(f);
+	};
+	eleventyConfig.addFilter("lastmod", (p, posts = []) => {
+		const files = [p.inputPath, ...(p.data.sitemap.tracks || [])];
+		if (p.data.sitemap.latestPost) files.push(...posts.map((post) => post.inputPath));
+		const dates = files.map(fileDate).filter(Boolean);
+		return dates.length ? dates.sort().at(-1) : p.date.toISOString().slice(0, 10);
 	});
 
 	// Blog posts, newest first

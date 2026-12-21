@@ -162,6 +162,9 @@ setup hid failed submissions). Details:
   45% smaller) served via `<picture>` on screens narrower than 7:10.
 - Homepage hero video trimmed to the first 13s, re-encoded from the
   original 1080p60 source (4.5 MB → 2.5 MB), new poster.
+- Sitemap `lastmod` is automatic from git history (`lastmod` filter in
+  `eleventy.config.js`, `sitemap.tracks` for shared data); no hand-typed
+  dates. Review names made consistent (first name + last initial).
 - Nav: labels stored in normal case and uppercased by CSS; Services links
   to `/#services` (tap still opens the submenu on phones/tablets); the
   top-right button is a gold "Get a quote".
@@ -184,10 +187,9 @@ setup hid failed submissions). Details:
   content. Revisit once there are wedding photos.
 - [ ] **Highlights** still has no actual wedding entry (Fake Wedding is a
       mixer). Add one once there's footage.
-- [ ] **Reviews:** only 3, only 1 from a wedding, name formats
-      inconsistent. Get more; add them to `_data/reviews.json`.
-- [ ] `sitemap.xml` lastmod dates: pages changed in Dec 2026 are updated;
-      about, contact, gallery-era pages still say 2026-02-15.
+- [ ] **Reviews:** only 3, only 1 from a wedding. Get more; add them to
+      `_data/reviews.json`. Name format: first name + last initial for
+      people ("Edie G."), full name for organizations.
 
 ### Medium: code health
 

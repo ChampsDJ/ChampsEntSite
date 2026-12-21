@@ -78,7 +78,7 @@ hero:
   alt: "…"
 heroTitle: "Weddings"
 heroSubtitle: "…"                # optional
-sitemap: { order: 3, lastmod: "2026-02-15", changefreq: "monthly", priority: "0.9" }
+sitemap: { order: 3, changefreq: "monthly", priority: "0.9" }
 ---
 <div class="container"> …page content… </div>
 ```
@@ -207,9 +207,12 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 - `404.html` and `thankyou.html` set `noindex` in their front matter (the
   404 also sets `canonical: false`).
 - `sitemap.xml` is generated from each page's `sitemap:` front matter.
-  Posts use their publish date as `lastmod` unless one is given, and the
-  blog index uses the newest post's date. Bump a page's `lastmod` when its
-  content changes meaningfully.
+  `lastmod` is automatic: the date of the last git commit that changed
+  the page (today, for uncommitted edits in a local build). A page built
+  from shared data lists those files in `sitemap.tracks` (the homepage
+  tracks `faq.js` and `reviews.json`), and the blog index follows its
+  newest-changed post. Never type a `lastmod` by hand. The deploy checks
+  out full git history (`fetch-depth: 0`) for this.
 - `robots.txt` (in `src/static/`) allows all crawling and points to the
   sitemap.
 

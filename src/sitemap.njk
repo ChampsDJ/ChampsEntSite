@@ -3,17 +3,14 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 {#- Built from every page with a `sitemap:` block in its front matter.
-    lastmod comes from that block; blog posts fall back to their publish date,
-    and the blog index uses the newest post's date. -#}
+    lastmod is automatic (see the `lastmod` filter in eleventy.config.js):
+    the last git change to the page, or to the data in its `sitemap.tracks`. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in collections.sitemapPages %}
-  {%- if p.data.sitemap.latestPost %}{% set lastmod = collections.posts[0].date | isoDate %}
-  {%- elif p.data.sitemap.lastmod %}{% set lastmod = p.data.sitemap.lastmod %}
-  {%- else %}{% set lastmod = p.date | isoDate %}{% endif %}
   <url>
     <loc>{{ site.url }}{{ p.url | replace("/index.html", "/") }}</loc>
-    <lastmod>{{ lastmod }}</lastmod>
+    <lastmod>{{ p | lastmod(collections.posts) }}</lastmod>
     <changefreq>{{ p.data.sitemap.changefreq }}</changefreq>
     <priority>{{ p.data.sitemap.priority }}</priority>
   </url>
