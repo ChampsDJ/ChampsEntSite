@@ -120,18 +120,44 @@ setup hid failed submissions). Details:
   owner set at $250/day). The two lighting
   packages are "Quoted per event" because they list no specific
   fixtures.
+- **CSS rewritten mobile-first** (Dec 2026): tokens for spacing, radius,
+  widths; global `border-box`; no `!important`; no global `a`/`img`/
+  `button`/`form` leaks; one menu panel for phones and tablets. Checked
+  element by element against the old CSS: same layout except the fixed
+  bugs (sections 36px wider than the screen, FAQ 20px button-margin gap,
+  Highlights paragraph indent, letterboxed YouTube embeds, form wider
+  than its card on phones). No horizontal overflow at 320–1600px.
+- **Homepage rebuilt around booking:** hero with "Check your date" /
+  "See packages" buttons → trust strip → services with starting prices →
+  reviews → "More than a playlist" (condensed from the old homepage copy;
+  celebrity quotes dropped) → photos → how booking works → FAQ teaser →
+  booking CTA. Homepage voice is now "we".
+- **Consolidated:** the Reviews page folded into the homepage
+  (`/reviews.html` redirects to `/#reviews`, nav and footer point there).
+  The "Why choose / We are booking" blocks repeated on 4 service pages
+  became one shared `partials/booking-cta.njk` (Recordings and Rentals
+  show only the insurance line, since the travel and retainer terms are
+  the wedding/event contract). Reviews live in `_data/reviews.json`, FAQ
+  in `_data/faq.js` (FAQ page, homepage teaser and FAQPage schema).
+- FAQ genre answer now leads with Top 40, throwbacks, Motown and soul,
+  hip-hop/R&B, rock and country (owner confirmed he plays all of these).
+  New FAQ entries: how far ahead to book (ASAP, dates lock early) and
+  ceremony-only coverage (yes). VegFair: played 2025 and 2026.
+- Highlights: Fake Wedding first, coffee-shop sets last, new Pittsburgh
+  VegFair entry (photos), all YouTube embeds are click-to-load
+  (`{% youtube %}` shortcode). Weddings page shows the wedding review.
+- Weddings and Recordings "how to book" copy corrected: the date is
+  locked once the contract is signed **and** the retainer clears.
+
 
 ## Backlog
 
 ### High: content and SEO (biggest impact on bookings)
 
-- [ ] **The homepage doesn't sell.** It's about 600 words of prose with
-      four celebrity DJ quotes, one photo, no reviews, no packages or
-      pricing, and no CTA button in the hero. Target structure: hero with
-      a "Check your date" CTA → packages snapshot → reviews → real event
-      photos → how booking works → FAQ teaser → CTA. Voice switches
-      between "I" / "we" / "my company"; pick one (probably "we" with a
-      personal About page).
+- [ ] **Real wedding photos and video.** The homepage photo grid has one
+      wedding photo; the rest are The Clement, VegFair and gear. The hero
+      video is still club footage with a heatsignal "hs" watermark
+      (shelved until real wedding footage exists, see README).
 - [ ] **Pricing tiers overlap or leave gaps** (weddings): Party Starter
       $1,200–2,000, People's Choice $2,000–2,800, then a gap before Total
       Package at $3,000+.
@@ -139,77 +165,47 @@ setup hid failed submissions). Details:
   owner at $250/day, an exception to the 10%-of-MSRP rule. The lighting
   packages stay "Quoted per event" on purpose: no fixtures are owned yet.
   Don't change that wording.
-- [ ] **Brand positioning:** 1 of the 2 live posts is a rave recap
+- [ ] **Brand positioning:** 1 of the 5 posts is a rave recap
       (FURNACE), and the About hero photo is a rave crowd. Consider moving
       rave and club content to champsdj.com.
-- [ ] **The Highlights page (`gallery.html`)** is still mostly coffee-shop
-      and melodic-techno sets, not weddings, corporate or community
-      events. Its 7 YouTube iframes would be better as
-      click-to-load facades.
-- [ ] **FAQ:** the genre answer leads with house, trance, techno, dubstep
-      and D&B. Lead with Top 40, throwbacks, Motown and country for wedding
-      clients. Still missing: how far ahead to book, ceremony coverage.
-      (Retainer, travel and cancellation were added Dec 2026.)
+- [ ] **Highlights** still has no actual wedding entry (Fake Wedding is a
+      mixer). Add one once there's footage.
 - [ ] **Reviews:** only 3, only 1 from a wedding, name formats
-      inconsistent. Get more and show them on the homepage and weddings
-      page too.
+      inconsistent. Get more; add them to `_data/reviews.json`.
 - [ ] **og:image** is the logo on every page. Use a real photo per page,
       and each post's hero image for blog posts.
-- [ ] `sitemap.xml` lastmod dates are stale (most still 2026-02-15).
+- [ ] `sitemap.xml` lastmod dates: pages changed in Dec 2026 are updated;
+      about, contact, gallery-era pages still say 2026-02-15.
 
 ### Medium: code health
 
-- [ ] **CSS:**
-  - `box-sizing: border-box` only applies at ≤768px, so desktop sections
-    overflow. `overflow-x: hidden` on `html, body` hides that and breaks
-    `position: sticky`.
-  - Global rules leak everywhere: `a` 20px with margins, `img`
-    max-width 90%, `button` grey hover, `form`/`input` styles.
-  - Mobile `.brand-logo` is set to 80px, then overridden to 200px in the
-    same block.
-  - At exactly 768px, the desktop and mobile queries both match.
-  - About 20 `!important`s.
-  - `.alt-dark` is a no-op class.
-  - `p` max-width + auto margins indent paragraphs inside
-    `.highlight-card`.
-- [ ] **README drift:** it documents spacing and radius "tokens" that
-      aren't CSS variables, and a type scale (18px body / 50px h1) that
-      doesn't match the CSS (20px / 60px).
-- [ ] Inline `style="margin-bottom: 0px;"` remains in the blog posts.
 - [ ] **Images:** photos saved as PNG (`champs_2026_headshot2.png` is
       566 KB); no WebP/AVIF, `srcset`, or width/height attributes, so
       pages shift as images load.
-- [ ] All of Font Awesome is loaded for about 10 icons (switch to inline
+- [ ] All of Font Awesome is loaded for about 20 icons (switch to inline
       SVGs).
 - [ ] **Unused files:** about 60 images (about 8 MB) and
       `videos/social_mixer1.mp4` (15 MB). Owner approval needed before
-      deleting. `.git` is about 217 MB from the video history.
+      deleting. `.git` is about 217 MB from the video history. New
+      web-sized copies are in `Images/home/`.
 - [ ] Nav labels are typed in capitals ("ABOUT") instead of using CSS
       `text-transform`. The Services link is `href="#"`. The top-right
       CONTACT button duplicates the nav item; make it a gold "Get a quote"
       CTA instead.
-- [ ] The homepage hero video has a heatsignal "hs" watermark. It's 30s
-      long and could be trimmed to 10–15s to roughly halve its size.
-      Shelved until real wedding footage exists (see README).
+- [ ] The homepage hero video is 30s long and could be trimmed to 10–15s
+      to roughly halve its size.
+- [ ] RSS feed (`@11ty/eleventy-plugin-rss`).
 
 ## Future state (agreed direction)
 
 Keep the visual identity (palette, Bricolage Grotesque + Public Sans,
-card system). Rebuild underneath:
+card system). Done so far:
 
-1. ~~Move to Eleventy (11ty)~~ **Done (Dec 2026)**:
-   - layouts and partials for the head, nav and footer
-   - a posts collection generates the blog index and the sitemap
-   - per-page front matter for title, description, og:image and canonical
-   - URLs (`*.html`) unchanged
-
-   Verified identical to the old site in content and pixels. Still to
-   add: an RSS feed (`@11ty/eleventy-plugin-rss`).
-2. **Rebuild the homepage** around booking (structure under High above).
-3. **Rewrite the CSS mobile-first** from the existing tokens: real
-   spacing and radius custom properties, global border-box, no global
-   element leaks, no `!important`.
-4. Then the content backlog: FAQ, reviews, Highlights, pricing clarity.
+1. ~~Move to Eleventy (11ty)~~ **Done (Dec 2026)**.
+2. ~~Rebuild the homepage around booking~~ **Done (Dec 2026)**.
+3. ~~Rewrite the CSS mobile-first~~ **Done (Dec 2026)**.
+4. Content backlog: real wedding photos/video, more reviews, pricing
+   clarity, og:images (see Backlog).
 
 ## Open questions for the owner
 

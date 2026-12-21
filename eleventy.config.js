@@ -18,6 +18,14 @@ export default function (eleventyConfig) {
 	eleventyConfig.addFilter("year", () => String(new Date().getFullYear()));
 	eleventyConfig.addFilter("merge", (a, b) => ({ ...a, ...b }));
 
+	// {% youtube "VIDEO_ID", "Descriptive title" %}: a thumbnail that loads the
+	// real YouTube player only when clicked (see js/site.js), so pages with
+	// several videos don't download several players up front.
+	eleventyConfig.addShortcode("youtube", (id, title) => {
+		const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+		return `<div class="youtube-container"><button type="button" class="yt-facade" data-yt="${esc(id)}" data-title="${esc(title)}" aria-label="Play video: ${esc(title)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>`;
+	});
+
 	// Blog posts, newest first
 	eleventyConfig.addCollection("posts", (api) =>
 		api.getFilteredByGlob("src/blog/*.html").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date));

@@ -1,0 +1,13 @@
+{#- Review cards. Set `reviewItems` (entries from _data/reviews.json) before including. -#}
+<div class="review-grid{% if reviewItems.length == 1 %} review-grid-single{% endif %}">
+	{%- for r in reviewItems %}
+	<figure class="review-card">
+		<div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+		<blockquote class="review-card-quote">"{{ r.quote }}"</blockquote>
+		<figcaption>
+			<span class="review-card-name">{{ r.name }}</span>
+			<span class="review-card-context">{{ r.context }}</span>
+		</figcaption>
+	</figure>
+	{%- endfor %}
+</div>

@@ -29,6 +29,20 @@
 		});
 	});
 
+	// YouTube thumbnails (built by the `youtube` shortcode): swap in the real player on click
+	document.querySelectorAll('.yt-facade').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var iframe = document.createElement('iframe');
+			iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.yt) + '?autoplay=1&rel=0';
+			iframe.title = btn.dataset.title || 'YouTube video';
+			iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+			iframe.allowFullscreen = true;
+			btn.replaceWith(iframe);
+			iframe.focus();
+		});
+	});
+
 	// Respect "reduce motion": stop background hero videos and show the poster frame
 	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		document.querySelectorAll('video.hero-video').forEach(function (v) {

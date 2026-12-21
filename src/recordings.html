@@ -11,7 +11,7 @@ hero:
 heroTitle: "Recording & livestreaming"
 sitemap:
   order: 5
-  lastmod: "2026-02-15"
+  lastmod: "2026-12-20"
   changefreq: "monthly"
   priority: "0.7"
 ---
@@ -20,13 +20,13 @@ sitemap:
 		<p>At Champs Entertainment, we offer a range of livestreaming and recording services tailored to your event's needs.</p>
 	</div>
 	
-	<section class="alt-section alt-dark">
+	<section class="alt-section">
 		<div class="container">
 			<h2>Standalone video & audio recording packages</h2>
 			<div class="pricing-grid pricing-grid-2">
 
 				<div class="pricing-card">
-					<h3 class="pricing-card-name">Video Event Livestream/Recording</h3>
+					<h3 class="pricing-card-name">Video Event Livestream/<wbr>Recording</h3>
 					<div class="pricing-card-price">Starting at $395/hr</div>
 					<p class="pricing-card-desc">For events that need to be livestreamed or recorded on video.</p>
 					<ul class="pricing-card-features">
@@ -55,27 +55,12 @@ sitemap:
 		</div>
 	</section>
 	
-	<section class="alt-section alt-dark">	
+	<section class="alt-section">	
 		<div class="container">
 			<h2>How to book & next steps</h2>
-			<p>Booking is easy. Review our packages above, then fill out our <a href="contact.html">contact form</a> with your event details, including which audio sources need recording and what camera angles matter to you. We'll follow up with a custom quote and a quick consultation call to confirm we're the right fit. Once we are, we'll send over a service contract, and signing it locks in your date.</p>
+			<p>Booking is easy. Review our packages above, then fill out our <a href="contact.html">contact form</a> with your event details, including which audio sources need recording and what camera angles matter to you. We'll follow up with a custom quote and a quick consultation call to confirm we're the right fit. Once we are, we'll send over a service contract. Your date is locked in once it's signed and your 50% retainer clears.</p>
 		</div>
 	</section>
 
-	<div class="container">
-		<h2>Why choose Champs Entertainment?</h2>
-		
-		<p><strong><i class="fas fa-circle-check text-gold"></i> Professional Expertise:</strong> We bring years of experience, with a deep passion for capturing the perfect vibes & atmosphere for your event.</p>
-		<p><strong><i class="fas fa-circle-check text-gold"></i> Customizable Services:</strong> Our rates and equipment can be tailored to fit your specific needs and preferences.</p>
-		<p><strong><i class="fas fa-circle-check text-gold"></i> State-of-the-Art Equipment:</strong> We only use high-quality, reliable equipment to ensure your event runs smoothly.</p>
-		<p><strong><i class="fas fa-circle-check text-gold"></i> Flexibility:</strong> We’re happy to accommodate any special requests.</p>
-		
-		
-		<h2>We are booking 2027 & 2028 dates now!</h2>
-		
-		<p>Don’t wait, popular dates fill up fast!</p>
-		<p>Reserve yours with us today!</p>
-	</div>
-	
-	
-	
+	{%- set ctaInsuredOnly = true %}
+	{% include "partials/booking-cta.njk" %}

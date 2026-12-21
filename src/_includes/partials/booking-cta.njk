@@ -1,0 +1,21 @@
+{#- Closing call to action on the homepage and every service page.
+    Booking years live in site.json (bookingYears). Set `ctaInsuredOnly = true`
+    before including to drop the travel and retainer lines (those are the
+    wedding/event booking terms). -#}
+<section class="alt-section booking-cta">
+	<div class="container">
+		<h2>We're booking {{ site.bookingYears }} dates now</h2>
+		<p class="section-lead">Popular dates fill up fast. Tell us about your event and we'll get back to you with availability and a custom quote.</p>
+		<div class="btn-row">
+			<a class="btn btn-primary" href="/contact.html">Check your date</a>
+			<a class="btn btn-outline" href="{{ site.phoneHref }}"><i class="fas fa-phone" aria-hidden="true"></i> Call or text {{ site.phone }}</a>
+		</div>
+		<ul class="trust-list">
+			<li><i class="fas fa-shield-halved" aria-hidden="true"></i> Fully insured</li>
+			{%- if not ctaInsuredOnly %}
+			<li><i class="fas fa-route" aria-hidden="true"></i> Travel included within 20 miles of downtown Pittsburgh</li>
+			<li><i class="fas fa-file-signature" aria-hidden="true"></i> Your date is locked in with a signed contract and 50% retainer</li>
+			{%- endif %}
+		</ul>
+	</div>
+</section>

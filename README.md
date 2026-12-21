@@ -22,15 +22,21 @@ npm run build    # production build → _site/
 ```
 /
 ├── src/                       Everything that gets rendered
-│   ├── _data/site.json          Business info (name, phone, email, address),
-│   │                              nav + footer links, social links
+│   ├── _data/
+│   │   ├── site.json             Business info (name, phone, email, address),
+│   │   │                           booking years, nav + footer + social links
+│   │   ├── reviews.json          Client reviews (homepage, weddings page)
+│   │   └── faq.js                FAQ entries (FAQ page, homepage teaser,
+│   │                               FAQPage schema)
 │   ├── _includes/
 │   │   ├── layouts/base.njk      Page shell: <head>, hero, nav, footer
 │   │   ├── layouts/post.njk      Blog post: base + Article schema + date line
-│   │   └── partials/             topbar (nav), footer, LocalBusiness schema
+│   │   └── partials/             topbar (nav), footer, LocalBusiness schema,
+│   │                               booking-cta (closing section on the homepage
+│   │                               and service pages), review-grid, faq-list
 │   ├── index.html, about.html, weddings.html, events.html, recordings.html,
-│   │   rentals.html, gallery.html (Event Highlights), reviews.html,
-│   │   faq.html, contact.html, thankyou.html, 404.html
+│   │   rentals.html, gallery.html (Event Highlights), faq.html,
+│   │   contact.html, thankyou.html, 404.html
 │   │                            Each is front matter + the page's own content
 │   ├── blog/
 │   │   ├── index.njk             Blog landing page, generated from the posts
@@ -38,13 +44,16 @@ npm run build    # production build → _site/
 │   ├── sitemap.njk             Generates sitemap.xml
 │   └── static/                 Copied to the site root untouched: CNAME,
 │                                 robots.txt, and redirect stubs for old URLs
-│                                 (media, music, parties, presskit, services)
+│                                 (media, music, parties, presskit, reviews,
+│                                 services)
 ├── css/styles.css             Single site-wide stylesheet (see below)
 ├── js/site.js                 Shared behavior: nav menu, submenu, FAQ
-│                                accordion, reduced-motion, footer year
+│                                accordion, click-to-load YouTube,
+│                                reduced-motion, footer year
 ├── Images/  videos/  files/   Assets, copied to the site as-is
 ├── eleventy.config.js         Build config (passthrough copies, filters,
-│                                posts + sitemap collections)
+│                                `youtube` shortcode, posts + sitemap
+│                                collections)
 └── .github/workflows/deploy.yml
 ```
 
@@ -74,12 +83,21 @@ sitemap: { order: 3, lastmod: "2026-02-15", changefreq: "monthly", priority: "0.
 <div class="container"> …page content… </div>
 ```
 
-Other options: `noindex`, `canonical: false`, `ogImage`, `ogType`,
-`richSchema` (homepage only). See the comment at the top of
+Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
+`noindex`, `canonical: false`, `ogImage`, `ogType`, `richSchema`
+(homepage only). See the comment at the top of
 `src/_includes/layouts/base.njk`.
 
-- **Change the nav, footer, phone, email or social links:** edit
-  `src/_data/site.json` once and every page updates.
+- **Change the nav, footer, phone, email, social links or the booking
+  years** ("We're booking 2027 & 2028"): edit `src/_data/site.json` once
+  and every page updates.
+- **Add or edit a review:** `src/_data/reviews.json`. All reviews show on
+  the homepage; ones marked `"wedding": true` also show on the weddings
+  page.
+- **Add or edit a FAQ:** `src/_data/faq.js`. Entries marked `home: true`
+  also appear in the homepage's "Quick answers".
+- **Embed a YouTube video:** `{% youtube "VIDEO_ID", "Descriptive title" %}`.
+  It renders a thumbnail and loads the player only when clicked.
 - **Add a page:** copy the closest existing page in `src/`, change the
   front matter and content. Add a `sitemap:` block if it should be indexed.
 - Use root-relative paths (`/Images/…`) in layouts. Page content can keep
@@ -89,28 +107,22 @@ Other options: `noindex`, `canonical: false`, `ogImage`, `ogType`,
 
 ## CSS architecture (`css/styles.css`)
 
-One stylesheet, organized top to bottom as:
+One stylesheet, written **mobile-first**: the base rules are for phones,
+and wider screens add rules in `min-width` media queries kept right next
+to the component they change. Every element uses `border-box` sizing,
+nothing uses `!important`, and element selectors only set base type, so
+classes don't have to fight global `a`/`img`/`button` styles.
 
-1. CSS variables (`:root`) — `--gold` (#C8A700) and `--bg`
-2. Base/reset, typography (h1–h3, p, a)
-3. Utility classes (`.text-gold`, `.text-muted`, `.mb-10`, etc.) — small,
-   reusable one-off style helpers, used instead of inline `style=""`
-   attributes
-4. Layout (`.container`)
-5. Hero/top nav (`.hero`, `.topbar`, `.navbar`, `.brand-logo`, etc.)
-6. Content sections (`.alt-section` — the alternating-background content
-   blocks used on every page, `.after-hero`)
-7. Buttons (`.contact-btn`, `.review-btn`)
-8. Contact form styles
-9. Media embeds (YouTube/SoundCloud containers, used on gallery/music
-   pages)
-10. Press kit specific styles (carousel, tabs, booking buttons)
-11. Footer
-12. Blog landing page (`.blog-grid`, `.blog-card`)
-13. Responsive breakpoints at the bottom: desktop (`min-width: 768px`),
-    mobile (`max-width: 768px`), and a mid-range tablet breakpoint
-    (`769px`–`1100px`) that collapses the nav into a hamburger earlier
-    than a typical mobile breakpoint
+Breakpoints: `48.0625em` (769px, tablet and up) and `68.8125em` (1101px,
+full desktop nav; below it the nav is a hamburger menu). A few components
+switch columns at their own widths (noted in the file).
+
+Sections, top to bottom: 1 tokens (`:root`), 2 base, 3 utilities,
+4 layout, 5 header & nav, 6 buttons (`.btn`, `.btn-primary`,
+`.btn-outline`), 7 content blocks, 8 pricing cards, 9 reviews, 10 FAQ,
+11 blog, 12 contact form, 13 embeds & highlights (including the YouTube
+thumbnail), 14 footer, 15 homepage sections (services, photo grid,
+steps, booking CTA).
 
 The nav has a hamburger menu (`.menu-toggle`, a real `<button>`). All
 shared behavior (menu, Services submenu, FAQ accordion, pausing hero
@@ -208,7 +220,12 @@ See **Branding Kit** below for the resulting design reference, and
 
 In December 2026 the site moved from hand-copied HTML pages to Eleventy,
 with no visual or content changes (verified page by page against the old
-version). See **How pages are built**.
+version). See **How pages are built**. Later that month the stylesheet
+was rewritten mobile-first, the homepage was rebuilt around booking
+(services with starting prices, reviews, photos, how booking works, FAQ
+teaser), the Reviews page folded into the homepage (`/reviews.html`
+redirects to `/#reviews`), and the "Why choose / We are booking" blocks
+repeated on every service page became one shared closing section.
 
 ## Branding Kit
 
@@ -237,6 +254,7 @@ Single dark theme — this brand does not have a light mode.
 | `--ink` | `#f5f2e6` | Primary text — a soft off-white, not pure `#fff` |
 | `--ink-dim` | `#b8b39f` | Secondary/muted text — captions, review locations, form disclaimers |
 | `--line` | `#2a2a20` | Borders and section dividers |
+| `--danger` | `#c0392b` | Contact form error message |
 
 A note on why sections don't flash gold anymore: the original site
 alternated section backgrounds to solid gold on scroll. That's gone —
@@ -252,7 +270,7 @@ in the base layout's `<head>`):
 
 - **Bricolage Grotesque** (weights 600–800) — the display face. Used
   for `h1`, `h2`, `h3`, and short punchy UI moments (pricing card
-  names, quote-callout text).
+  names, service and feature card titles).
 - **Public Sans** (weights 400–600) — the body face. Used for
   paragraphs, list items, form fields, review quotes, FAQ answers —
   anything meant to be read rather than glanced at.
@@ -278,14 +296,15 @@ recognition).
 
 **Type scale:**
 
-| Style | Font | Size | Weight |
+| Style | Font | Size (phone → 769px+) | Weight |
 |---|---|---|---|
-| Hero headline (h1) | Bricolage Grotesque | 50px | 800 |
+| Hero headline (`.hero-title`) | Bricolage Grotesque | 32px → 60px | 700 → 800 |
+| Other h1 | Bricolage Grotesque | 40px → 50px | 700 → 800 |
 | Section headline (h2) | Bricolage Grotesque | 32px | 700 |
 | Subsection (h3) | Bricolage Grotesque | 24px | 700 |
-| Paragraph | Public Sans | 18px | 400 |
+| Paragraph (`--text-lead`) | Public Sans | 20px | 400 |
+| Card text, FAQ answers | Public Sans | 15–16px | 400 |
 | Small/caption | Public Sans | 14px | 400 |
-| Eyebrow label | Public Sans | 13px | 600 |
 
 ### Alignment
 
@@ -294,7 +313,7 @@ centered.**
 
 - Left-align: paragraphs of prose (About page narrative, service
   descriptions), FAQ answers, review quotes, list items.
-- Stay centered: hero taglines, the homepage's DJ quote-callouts,
+- Stay centered: hero taglines, section intro lines (`.section-lead`),
   short CTAs/buttons, card names inside a centered card grid.
 
 A consistent left edge is what your eye anchors to across multiple
@@ -306,20 +325,25 @@ than a default applied out of habit everywhere.
 
 ### Spacing & radius
 
-A small, deliberate scale rather than one-off pixel values:
+Custom properties in `:root`, so use the variable rather than a raw
+pixel value:
 
 | Token | Value | Usage |
 |---|---|---|
-| `space-1` | 8px | Tight internal gaps (icon-to-text, list item padding) |
-| `space-2` | 16px | Component-internal spacing (card gaps, form field gaps) |
-| `space-3` | 24px | Card padding, grid gaps between cards |
-| `space-4` | 40px | Spacing between related content blocks within a section |
-| `space-5` | 56px | Section padding (top/bottom) — the rhythm between major page sections |
+| `--space-1` | 8px | Tight internal gaps (icon-to-text, list item padding) |
+| `--space-2` | 16px | Component-internal spacing (card gaps, form field gaps) |
+| `--space-3` | 24px | Grid gaps between cards |
+| `--space-4` | 40px | Spacing between related content blocks within a section |
+| `--space-5` | 56px | Section padding (top/bottom) — the rhythm between major page sections |
+| `--gutter` | 12px | Side padding on phones |
+| `--measure` | 700px | Max line length for paragraphs |
+| `--content` | 900px | Container width |
 
 | Token | Value | Usage |
 |---|---|---|
-| `radius-sm` | 8px | Buttons, FAQ accordion items |
-| `radius-md` | 12px | Cards: pricing cards, review cards, blog cards, highlight cards, contact form card |
+| `--radius-sm` | 8px | Buttons, FAQ accordion items |
+| `--radius-md` | 12px | Cards: pricing cards, review cards, blog cards, highlight cards, contact form card |
+| `--radius-img` | 10px | Photos and video embeds |
 
 ### Component patterns
 
@@ -330,14 +354,23 @@ All defined in `css/styles.css`, all built on the tokens above:
   border + "Most Popular" badge) and a `.premium` variant (glowing
   `--gold-bright` border + "Deluxe" badge, for the highest-priced tier),
   plus a `.pricing-grid-2` variant for 2-item layouts.
+- **Buttons** (`.btn` + `.btn-primary` solid gold or `.btn-outline`,
+  grouped in a `.btn-row`) — the main calls to action ("Check your
+  date"). `.pricing-card-cta`, `.review-btn` and the top-bar
+  `.contact-btn` are older, component-specific buttons.
+- **Service card** (`.service-card` / `.service-grid`) — homepage
+  services with icon, starting price and link.
+- **Steps** (`.steps`) — numbered "How booking works" list.
+- **Photo grid** (`.photo-grid`, `.photo-grid-2`) — cropped 4:3 event
+  photos with captions. Web-sized copies live in `Images/home/`.
+- **Trust list** (`.trust-list`, `.trust-strip`) — short facts with gold
+  icons (under the homepage hero and in the booking CTA).
 - **Review card** (`.review-card` / `.review-grid`) — large gold star
   rating, name, location, quote with a gold left-border accent.
 - **FAQ accordion** (`.faq-item` / `.faq-question` / `.faq-answer`) —
   gold-bordered, question background flips to solid gold with black
   text when expanded, answer stays in the card's normal dark coloring,
   chevron rotates 180° on open/close.
-- **Quote callout** (`.quote-callout`) — bordered top/bottom divider
-  for the homepage's DJ quotes.
 - **Blog card** (`.blog-card` / `.blog-grid`) — the blog landing
   page's post cards.
 - **Check list** (`.check-list`) — plain checkmark list, replacing

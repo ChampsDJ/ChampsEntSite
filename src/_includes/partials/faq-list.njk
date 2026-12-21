@@ -1,0 +1,16 @@
+{#- FAQ accordion. Set `faqItems` (entries from _data/faq.js) before including. -#}
+<div class="faq-list">
+	{%- for item in faqItems %}
+	<div class="faq-item">
+		<button type="button" class="faq-question" aria-expanded="false">
+			<span>{{ item.q }}</span>
+			<i class="fas fa-chevron-down faq-caret" aria-hidden="true"></i>
+		</button>
+		<div class="faq-answer">
+			<div class="faq-answer-inner">
+				{{ item.a | safe }}
+			</div>
+		</div>
+	</div>
+	{%- endfor %}
+</div>

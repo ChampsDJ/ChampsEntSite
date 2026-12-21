@@ -10,6 +10,9 @@
   "logo": "/Images/Champs_Ent_Logo_Gold_social2_transparent.png",
   "favicon": "/Images/Champs_Ent_Logo_White_pfp_gold.png",
   "defaultOgImage": "/Images/Champs_Ent_Logo_White_social_gold.png",
+  "bookingYears": "2027 & 2028",
+  "googleReviewUrl": "https://g.page/r/CWeUxbcwyS5oEBM/review",
+  "googleProfileUrl": "https://g.page/r/CWeUxbcwyS5oEBM",
   "address": {
     "locality": "Pittsburgh",
     "region": "PA",
@@ -24,7 +27,7 @@
       { "key": "recordings", "label": "RECORDINGS", "url": "/recordings.html" },
       { "key": "rentals", "label": "RENTALS", "url": "/rentals.html" }
     ]},
-    { "key": "reviews", "label": "REVIEWS", "url": "/reviews.html" },
+    { "key": "reviews", "label": "REVIEWS", "url": "/#reviews" },
     { "key": "highlights", "label": "HIGHLIGHTS", "url": "/gallery.html" },
     { "key": "faq", "label": "FAQ", "url": "/faq.html" },
     { "key": "blog", "label": "BLOG", "url": "/blog/" },
@@ -32,7 +35,7 @@
   ],
   "footerLinks": [
     { "label": "ABOUT", "url": "/about.html" },
-    { "label": "REVIEWS", "url": "/reviews.html" },
+    { "label": "REVIEWS", "url": "/#reviews" },
     { "label": "HIGHLIGHTS", "url": "/gallery.html" },
     { "label": "FAQ", "url": "/faq.html" },
     { "label": "BLOG", "url": "/blog/" },
