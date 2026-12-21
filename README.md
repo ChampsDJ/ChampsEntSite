@@ -107,6 +107,12 @@ Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
   `ffmpeg -i in.jpg -c:v libwebp -quality 78 Images/web/name.webp`) and
   use that in pages. Don't add width/height: the build reads each local
   image and adds its real dimensions so pages don't jump while loading.
+- **Hero photo:** use a WebP in `Images/web/`. For phones, also save a
+  square center crop next to it named `name-phone.webp`
+  (`-vf "crop='min(iw,ih)':'min(iw,ih)'"`); the layout picks it up
+  automatically.
+- **Blog feed:** `/blog/feed.xml` is generated from the posts collection
+  (`src/blog/feed.njk`); nothing to update when you add a post.
 - **Share image:** set `ogImage: "/Images/og/name.jpg"` in the front
   matter, a 1200×630 JPG (`-vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630"`).
   Pages without one fall back to the logo.
@@ -161,7 +167,9 @@ backend or Google Apps Script involved.
 Background videos are muted loops, so they're encoded without audio at
 720p/30fps (H.264, `-crf 28`–`32`, `+faststart`), with a poster frame in
 `Images/<name>_poster.jpg`. Keep new ones in the same range (a few MB at
-most). With the full ffmpeg build:
+most) and short: 10–15 seconds is plenty for a loop (add `-t 13`). The
+homepage video is the first 13s of the original 1080p60 file, which is
+still in git history (commit 47032c9). With the full ffmpeg build:
 
 ```
 ffmpeg -i in.mp4 -an -vf "scale=-2:720,fps=30" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart videos/out.mp4
@@ -184,8 +192,8 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
   - `card` (title, excerpt, thumb, thumbAlt for the landing page)
   - a `sitemap:` block
 
-  That's it: the landing page, the sitemap and the schema all update on
-  the next build.
+  That's it: the landing page, the sitemap, the schema and the feed
+  (`/blog/feed.xml`) all update on the next build.
 - To keep a post written but unpublished, add `draft: true` to its front
   matter.
 

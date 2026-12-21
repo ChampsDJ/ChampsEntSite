@@ -2,16 +2,20 @@
 // Templates live in src/; static assets stay at the repo root and are copied as-is.
 // Build: `npm run build` → _site/   Preview: `npm start` → http://localhost:8080
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { imageSize } from "image-size";
+import rssPlugin from "@11ty/eleventy-plugin-rss";
 
 const require = createRequire(import.meta.url);
 const faDir = require.resolve("@fortawesome/fontawesome-free/package.json").replace(/package\.json$/, "svgs/");
 const iconCache = new Map();
 
 export default function (eleventyConfig) {
+	// Filters for the blog feed (src/blog/feed.njk): absoluteUrl, dateToRfc3339, htmlToAbsoluteUrls...
+	eleventyConfig.addPlugin(rssPlugin);
+
 	// Static assets, copied untouched
 	for (const dir of ["css", "js", "Images", "videos", "files"]) {
 		eleventyConfig.addPassthroughCopy({ [dir]: dir });
@@ -70,6 +74,13 @@ export default function (eleventyConfig) {
 			const dim = sizeCache.get(urlPath);
 			return dim ? tag.replace(/^<img\b/, `<img width="${dim.width}" height="${dim.height}"`) : tag;
 		});
+	});
+
+	// Hero photos: "/Images/web/name.webp" -> "/Images/web/name-phone.webp" if
+	// that square center crop exists, else "". Used for the phone <source>.
+	eleventyConfig.addFilter("phoneHero", (src) => {
+		const phone = String(src || "").replace(/\.webp$/, "-phone.webp");
+		return phone !== src && existsSync("." + phone) ? phone : "";
 	});
 
 	// Blog posts, newest first

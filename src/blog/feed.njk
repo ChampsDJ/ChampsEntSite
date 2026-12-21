@@ -1,0 +1,32 @@
+---
+permalink: "/blog/feed.xml"
+eleventyExcludeFromCollections: true
+---
+{#- Atom feed of every published post (newest first), full text with absolute links.
+    Feed readers and services like Feedly or IFTTT can subscribe to /blog/feed.xml. -#}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+	<title>{{ site.name }} Blog</title>
+	<subtitle>Pricing guides, venue breakdowns, and behind-the-scenes stories from {{ site.name }}, Pittsburgh's wedding and event DJ.</subtitle>
+	<link href="{{ (site.url + permalink) }}" rel="self" type="application/atom+xml"/>
+	<link href="{{ site.url }}/blog/" rel="alternate" type="text/html"/>
+	<updated>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+	<id>{{ site.url }}/blog/</id>
+	<author>
+		<name>{{ site.name }}</name>
+		<uri>{{ site.url }}/</uri>
+	</author>
+	<icon>{{ site.url }}{{ site.favicon }}</icon>
+	{%- for post in collections.posts %}
+	{%- set postUrl = post.url | absoluteUrl(site.url) %}
+	<entry>
+		<title>{{ post.data.card.title }}</title>
+		<link href="{{ postUrl }}" rel="alternate" type="text/html"/>
+		<id>{{ postUrl }}</id>
+		<published>{{ post.date | dateToRfc3339 }}</published>
+		<updated>{{ post.date | dateToRfc3339 }}</updated>
+		<summary>{{ post.data.card.excerpt }}</summary>
+		<content type="html">{{ ('<p><img src="' + post.data.card.thumb + '" alt="' + post.data.card.thumbAlt + '"></p>' + post.content) | htmlToAbsoluteUrls(postUrl) }}</content>
+	</entry>
+	{%- endfor %}
+</feed>

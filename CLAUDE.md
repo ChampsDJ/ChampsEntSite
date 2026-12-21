@@ -156,6 +156,12 @@ setup hid failed submissions). Details:
 - Speed: photos served as WebP from `Images/web/` (2.9 MB → 1.0 MB; the
   originals are untouched); the build adds width/height to every local
   image; Font Awesome CDN replaced by inline SVGs (`{% icon %}`).
+- Blog Atom feed at `/blog/feed.xml` (full text, built by
+  `src/blog/feed.njk` with `@11ty/eleventy-plugin-rss`; every page links it).
+- Phone hero photos: square center crops (`Images/web/*-phone.webp`, about
+  45% smaller) served via `<picture>` on screens narrower than 7:10.
+- Homepage hero video trimmed to the first 13s, re-encoded from the
+  original 1080p60 source (4.5 MB → 2.5 MB), new poster.
 - Nav: labels stored in normal case and uppercased by CSS; Services links
   to `/#services` (tap still opens the submenu on phones/tablets); the
   top-right button is a gold "Get a quote".
@@ -185,15 +191,10 @@ setup hid failed submissions). Details:
 
 ### Medium: code health
 
-- [ ] Images: no `srcset` yet (phones download the same 1200px heroes
-      as desktops). Video posters are still JPG.
 - [ ] **Unused files:** about 60 images (about 8 MB) and
       `videos/social_mixer1.mp4` (15 MB). Owner approval needed before
       deleting. `.git` is about 217 MB from the video history. New
       web-sized copies are in `Images/home/`.
-- [ ] The homepage hero video is 30s long and could be trimmed to 10–15s
-      to roughly halve its size.
-- [ ] RSS feed (`@11ty/eleventy-plugin-rss`).
 
 ## Future state (agreed direction)
 

@@ -52,6 +52,7 @@
 	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 	{%- if canonical !== false %}
 	<link rel="canonical" href="{{ canonicalUrl }}">
+	<link rel="alternate" type="application/atom+xml" title="{{ site.name }} Blog" href="/blog/feed.xml">
 	{%- endif %}
 	<link rel="stylesheet" href="/css/styles.css">
 </head>
@@ -63,7 +64,19 @@
 			<source src="{{ hero.src }}" type="video/mp4">
 		</video>
 		{%- else %}
+		{%- set heroPhone = hero.src | phoneHero %}
+		{%- if heroPhone %}
+		{#- Tall, narrow screens show only the middle of the photo, so they get a
+		    square center crop (Images/web/*-phone.webp). Below 7:10 the hero
+		    (at least 70vh tall) is never wider than square, so nothing visible
+		    is lost. -#}
+		<picture>
+			<source media="(max-aspect-ratio: 7/10)" srcset="{{ heroPhone }}">
+			<img class="hero-video" src="{{ hero.src }}" alt="{{ hero.alt }}">
+		</picture>
+		{%- else %}
 		<img class="hero-video" src="{{ hero.src }}" alt="{{ hero.alt }}">
+		{%- endif %}
 		{%- endif %}
 
 		<div class="hero-overlay">
