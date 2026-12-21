@@ -167,6 +167,13 @@ setup hid failed submissions). Details:
   images, `social_mixer1.mp4`, leftover copies). Kept on purpose: originals
   of photos the site uses (sources for `Images/web/` and `Images/og/`)
   and all logo files (some are used off-site).
+- SEO pass (Dec 2026): every title is 60 characters or less and every
+  description 160 or less; the homepage title leads with "Pittsburgh
+  Wedding & Event DJ". The old-site redirect pages (services, parties,
+  media, music, presskit) have a title, an absolute canonical and
+  noindex. Search Console's "not indexed" list (Dec 20) is all expected:
+  http/non-www and /index.html redirects, the old Cloudflare
+  `/cdn-cgi/l/email-protection` 404, and presskit.html. Don't re-flag.
 - Sitemap `lastmod` is automatic from git history (`lastmod` filter in
   `eleventy.config.js`, `sitemap.tracks` for shared data); no hand-typed
   dates. Review names made consistent (first name + last initial).
