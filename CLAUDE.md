@@ -148,6 +148,17 @@ setup hid failed submissions). Details:
   (`{% youtube %}` shortcode). Weddings page shows the wedding review.
 - Weddings and Recordings "how to book" copy corrected: the date is
   locked once the contract is signed **and** the retainer clears.
+- Wedding pricing gap closed: People's Choice is now $2,000–$3,000
+  (weddings page and cost-guide post), meeting Total Package at $3,000.
+- Share images: every page has its own 1200×630 `Images/og/*.jpg`
+  (homepage and weddings use the wedding reception photo; About uses the
+  private-party shot instead of the rave crowd). 404/thank-you keep the logo.
+- Speed: photos served as WebP from `Images/web/` (2.9 MB → 1.0 MB; the
+  originals are untouched); the build adds width/height to every local
+  image; Font Awesome CDN replaced by inline SVGs (`{% icon %}`).
+- Nav: labels stored in normal case and uppercased by CSS; Services links
+  to `/#services` (tap still opens the submenu on phones/tablets); the
+  top-right button is a gold "Get a quote".
 
 
 ## Backlog
@@ -158,40 +169,28 @@ setup hid failed submissions). Details:
       wedding photo; the rest are The Clement, VegFair and gear. The hero
       video is still club footage with a heatsignal "hs" watermark
       (shelved until real wedding footage exists, see README).
-- [ ] **Pricing tiers overlap or leave gaps** (weddings): Party Starter
-      $1,200–2,000, People's Choice $2,000–2,800, then a gap before Total
-      Package at $3,000+.
 - Rentals notes: the mixer is a Harbinger LV8. The XDJ-AZ is set by the
   owner at $250/day, an exception to the 10%-of-MSRP rule. The lighting
   packages stay "Quoted per event" on purpose: no fixtures are owned yet.
   Don't change that wording.
-- [ ] **Brand positioning:** 1 of the 5 posts is a rave recap
-      (FURNACE), and the About hero photo is a rave crowd. Consider moving
-      rave and club content to champsdj.com.
+- **Brand positioning (decided Dec 2026):** keep the FURNACE post and the
+  About rave-crowd hero for now. The owner prefers them to having less
+  content. Revisit once there are wedding photos.
 - [ ] **Highlights** still has no actual wedding entry (Fake Wedding is a
       mixer). Add one once there's footage.
 - [ ] **Reviews:** only 3, only 1 from a wedding, name formats
       inconsistent. Get more; add them to `_data/reviews.json`.
-- [ ] **og:image** is the logo on every page. Use a real photo per page,
-      and each post's hero image for blog posts.
 - [ ] `sitemap.xml` lastmod dates: pages changed in Dec 2026 are updated;
       about, contact, gallery-era pages still say 2026-02-15.
 
 ### Medium: code health
 
-- [ ] **Images:** photos saved as PNG (`champs_2026_headshot2.png` is
-      566 KB); no WebP/AVIF, `srcset`, or width/height attributes, so
-      pages shift as images load.
-- [ ] All of Font Awesome is loaded for about 20 icons (switch to inline
-      SVGs).
+- [ ] Images: no `srcset` yet (phones download the same 1200px heroes
+      as desktops). Video posters are still JPG.
 - [ ] **Unused files:** about 60 images (about 8 MB) and
       `videos/social_mixer1.mp4` (15 MB). Owner approval needed before
       deleting. `.git` is about 217 MB from the video history. New
       web-sized copies are in `Images/home/`.
-- [ ] Nav labels are typed in capitals ("ABOUT") instead of using CSS
-      `text-transform`. The Services link is `href="#"`. The top-right
-      CONTACT button duplicates the nav item; make it a gold "Get a quote"
-      CTA instead.
 - [ ] The homepage hero video is 30s long and could be trimmed to 10–15s
       to roughly halve its size.
 - [ ] RSS feed (`@11ty/eleventy-plugin-rss`).
@@ -204,10 +203,9 @@ card system). Done so far:
 1. ~~Move to Eleventy (11ty)~~ **Done (Dec 2026)**.
 2. ~~Rebuild the homepage around booking~~ **Done (Dec 2026)**.
 3. ~~Rewrite the CSS mobile-first~~ **Done (Dec 2026)**.
-4. Content backlog: real wedding photos/video, more reviews, pricing
-   clarity, og:images (see Backlog).
+4. Content backlog: real wedding photos/video, more reviews (see
+   Backlog).
 
 ## Open questions for the owner
 
 - Which unused images and videos are safe to delete?
-- Move the FURNACE post and rave content to champsdj.com?

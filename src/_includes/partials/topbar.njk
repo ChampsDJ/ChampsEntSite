@@ -6,7 +6,7 @@
 						{%- for item in site.nav %}
 						{%- if item.children %}
 						<div class="nav-item has-submenu">
-							<a href="#" class="services-link" role="button" aria-haspopup="true" aria-expanded="false">{{ item.label }}</a>
+							<a href="{{ item.url }}" class="services-link">{{ item.label }}</a>
 							<div class="submenu">
 								{%- for child in item.children %}
 								<a href="{{ child.url }}"{% if navActive == child.key %} class="active"{% endif %}>{{ child.label }}</a>
@@ -27,6 +27,6 @@
 				</div>
 
 				<div class="topbar-right">
-					<a class="contact-btn" href="/contact.html">CONTACT</a>
+					<a class="contact-btn" href="/contact.html">Get a quote</a>
 				</div>
 			</div>

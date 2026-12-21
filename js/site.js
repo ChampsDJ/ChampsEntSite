@@ -11,9 +11,12 @@
 		});
 	}
 
-	// Services submenu (tap/click to open on mobile + tablet; hover/focus handles desktop)
+	// Services submenu: on phones and tablets (while the menu button is showing)
+	// a tap opens the submenu; on desktop, hover/focus opens it and a click
+	// follows the link to the homepage's services section.
 	document.querySelectorAll('.services-link').forEach(function (link) {
 		link.addEventListener('click', function (e) {
+			if (!toggle || getComputedStyle(toggle).display === 'none') return;
 			e.preventDefault();
 			var parent = link.closest('.has-submenu');
 			var open = parent.classList.toggle('open');

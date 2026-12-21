@@ -2,6 +2,15 @@
 // Templates live in src/; static assets stay at the repo root and are copied as-is.
 // Build: `npm run build` → _site/   Preview: `npm start` → http://localhost:8080
 
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { imageSize } from "image-size";
+
+const require = createRequire(import.meta.url);
+const faDir = require.resolve("@fortawesome/fontawesome-free/package.json").replace(/package\.json$/, "svgs/");
+const iconCache = new Map();
+
 export default function (eleventyConfig) {
 	// Static assets, copied untouched
 	for (const dir of ["css", "js", "Images", "videos", "files"]) {
@@ -18,12 +27,49 @@ export default function (eleventyConfig) {
 	eleventyConfig.addFilter("year", () => String(new Date().getFullYear()));
 	eleventyConfig.addFilter("merge", (a, b) => ({ ...a, ...b }));
 
+	// {% icon "star" %} / {% icon "instagram", "brands" %} / {% icon "star", "solid", "extra-class" %}
+	// Inlines one Font Awesome Free SVG (CC BY 4.0, license comment kept in
+	// the SVG) so pages don't load the whole Font Awesome stylesheet and font.
+	// Icon names are Font Awesome 6 names without the "fa-" prefix.
+	eleventyConfig.addShortcode("icon", (name, set = "solid", cls = "") => {
+		const key = `${set}/${name}`;
+		if (!iconCache.has(key)) {
+			const svg = readFileSync(`${faDir}${key}.svg`, "utf8").trim(); // throws (fails the build) on a typo
+			iconCache.set(key, svg);
+		}
+		return iconCache.get(key).replace("<svg ", `<svg class="icon${cls ? " " + cls : ""}" aria-hidden="true" focusable="false" `);
+	});
+
 	// {% youtube "VIDEO_ID", "Descriptive title" %}: a thumbnail that loads the
 	// real YouTube player only when clicked (see js/site.js), so pages with
 	// several videos don't download several players up front.
 	eleventyConfig.addShortcode("youtube", (id, title) => {
 		const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 		return `<div class="youtube-container"><button type="button" class="yt-facade" data-yt="${esc(id)}" data-title="${esc(title)}" aria-label="Play video: ${esc(title)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>`;
+	});
+
+	// Give every local <img> its real width/height (read from the file) so the
+	// browser reserves the space and the page doesn't jump while images load.
+	// CSS still controls the displayed size (height: auto keeps the ratio).
+	const sizeCache = new Map();
+	eleventyConfig.addTransform("img-dimensions", function (html) {
+		if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) return html;
+		const pageDir = path.posix.dirname(this.page.url.endsWith("/") ? this.page.url + "index.html" : this.page.url);
+		return html.replace(/<img\b[^>]*>/g, (tag) => {
+			if (/\swidth=/.test(tag)) return tag;
+			const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+			if (!src || /^(https?:)?\/\//.test(src) || src.startsWith("data:")) return tag;
+			const urlPath = path.posix.resolve(pageDir, src.split(/[?#]/)[0]);
+			if (!sizeCache.has(urlPath)) {
+				try {
+					sizeCache.set(urlPath, imageSize(readFileSync("." + decodeURI(urlPath))));
+				} catch {
+					sizeCache.set(urlPath, null);
+				}
+			}
+			const dim = sizeCache.get(urlPath);
+			return dim ? tag.replace(/^<img\b/, `<img width="${dim.width}" height="${dim.height}"`) : tag;
+		});
 	});
 
 	// Blog posts, newest first

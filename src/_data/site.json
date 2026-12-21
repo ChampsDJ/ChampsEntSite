@@ -20,32 +20,32 @@
     "country": "US"
   },
   "nav": [
-    { "key": "about", "label": "ABOUT", "url": "/about.html" },
-    { "key": "services", "label": "SERVICES", "children": [
-      { "key": "weddings", "label": "WEDDINGS", "url": "/weddings.html" },
-      { "key": "events", "label": "EVENTS", "url": "/events.html" },
-      { "key": "recordings", "label": "RECORDINGS", "url": "/recordings.html" },
-      { "key": "rentals", "label": "RENTALS", "url": "/rentals.html" }
+    { "key": "about", "label": "About", "url": "/about.html" },
+    { "key": "services", "label": "Services", "url": "/#services", "children": [
+      { "key": "weddings", "label": "Weddings", "url": "/weddings.html" },
+      { "key": "events", "label": "Events", "url": "/events.html" },
+      { "key": "recordings", "label": "Recordings", "url": "/recordings.html" },
+      { "key": "rentals", "label": "Rentals", "url": "/rentals.html" }
     ]},
-    { "key": "reviews", "label": "REVIEWS", "url": "/#reviews" },
-    { "key": "highlights", "label": "HIGHLIGHTS", "url": "/gallery.html" },
+    { "key": "reviews", "label": "Reviews", "url": "/#reviews" },
+    { "key": "highlights", "label": "Highlights", "url": "/gallery.html" },
     { "key": "faq", "label": "FAQ", "url": "/faq.html" },
-    { "key": "blog", "label": "BLOG", "url": "/blog/" },
-    { "key": "contact", "label": "CONTACT", "url": "/contact.html" }
+    { "key": "blog", "label": "Blog", "url": "/blog/" },
+    { "key": "contact", "label": "Contact", "url": "/contact.html" }
   ],
   "footerLinks": [
-    { "label": "ABOUT", "url": "/about.html" },
-    { "label": "REVIEWS", "url": "/#reviews" },
-    { "label": "HIGHLIGHTS", "url": "/gallery.html" },
+    { "label": "About", "url": "/about.html" },
+    { "label": "Reviews", "url": "/#reviews" },
+    { "label": "Highlights", "url": "/gallery.html" },
     { "label": "FAQ", "url": "/faq.html" },
-    { "label": "BLOG", "url": "/blog/" },
-    { "label": "CONTACT", "url": "/contact.html" }
+    { "label": "Blog", "url": "/blog/" },
+    { "label": "Contact", "url": "/contact.html" }
   ],
   "social": [
-    { "name": "Instagram", "url": "https://instagram.com/champsdj_", "icon": "fab fa-instagram" },
-    { "name": "TikTok", "url": "https://tiktok.com/@champsdj", "icon": "fab fa-tiktok" },
-    { "name": "Facebook", "url": "https://facebook.com/champsdeejay/", "icon": "fab fa-facebook-f" },
-    { "name": "YouTube", "url": "https://youtube.com/@champsdj", "icon": "fab fa-youtube" }
+    { "name": "Instagram", "url": "https://instagram.com/champsdj_", "icon": "instagram" },
+    { "name": "TikTok", "url": "https://tiktok.com/@champsdj", "icon": "tiktok" },
+    { "name": "Facebook", "url": "https://facebook.com/champsdeejay/", "icon": "facebook-f" },
+    { "name": "YouTube", "url": "https://youtube.com/@champsdj", "icon": "youtube" }
   ],
   "sameAs": [
     "https://instagram.com/champsdj_",

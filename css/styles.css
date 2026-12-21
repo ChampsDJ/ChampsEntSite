@@ -133,6 +133,17 @@ a:hover {
 	text-decoration: underline;
 }
 
+/* inline Font Awesome SVGs from the `icon` shortcode: sized by font-size,
+   colored by the text color, like the icon font they replace */
+.icon {
+	display: inline-block;
+	height: 1em;
+	width: auto;
+	vertical-align: -0.125em;
+	fill: currentColor;
+	overflow: visible;
+}
+
 :focus-visible {
 	outline: 2px solid var(--gold);
 	outline-offset: 2px;
@@ -322,19 +333,22 @@ a:hover {
 		drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
 }
 
+/* top-right "Get a quote" button */
 .contact-btn {
 	display: inline-block;
 	padding: 8px 10px;
-	border: 1px solid #fff;
+	background: var(--gold);
+	border: 1px solid var(--gold);
 	border-radius: 10px;
+	color: #000;
 	font-weight: 700;
 	font-size: 14px;
+	text-transform: uppercase;
 }
 
 .contact-btn:hover {
-	background: var(--gold);
-	border-color: var(--gold);
-	color: #000;
+	background: var(--gold-bright);
+	border-color: var(--gold-bright);
 	text-decoration: none;
 }
 
@@ -382,6 +396,7 @@ a:hover {
 	display: block;
 	padding: 10px;
 	font-size: 20px;
+	text-transform: uppercase;
 	white-space: nowrap;
 }
 
@@ -1325,6 +1340,7 @@ main > .highlight-card:first-child {
 }
 
 .footer-links {
+	text-transform: uppercase;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	column-gap: 26px;
@@ -1391,7 +1407,7 @@ main > .highlight-card:first-child {
 	color: var(--ink-dim);
 }
 
-.trust-list i {
+.trust-list .icon {
 	margin-right: 6px;
 	color: var(--gold);
 }

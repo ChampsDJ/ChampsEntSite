@@ -98,6 +98,18 @@ Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
   also appear in the homepage's "Quick answers".
 - **Embed a YouTube video:** `{% youtube "VIDEO_ID", "Descriptive title" %}`.
   It renders a thumbnail and loads the player only when clicked.
+- **Add an icon:** `{% icon "star" %}`, `{% icon "instagram", "brands" %}`
+  or `{% icon "star", "solid", "extra-class" %}`. It inlines that one
+  Font Awesome Free 6 SVG from `node_modules` (names without the `fa-`
+  prefix; a typo fails the build). There is no Font Awesome stylesheet,
+  so `<i class="fas …">` tags won't render.
+- **Add a photo:** save a WebP copy in `Images/web/` (e.g.
+  `ffmpeg -i in.jpg -c:v libwebp -quality 78 Images/web/name.webp`) and
+  use that in pages. Don't add width/height: the build reads each local
+  image and adds its real dimensions so pages don't jump while loading.
+- **Share image:** set `ogImage: "/Images/og/name.jpg"` in the front
+  matter, a 1200×630 JPG (`-vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630"`).
+  Pages without one fall back to the logo.
 - **Add a page:** copy the closest existing page in `src/`, change the
   front matter and content. Add a `sitemap:` block if it should be indexed.
 - Use root-relative paths (`/Images/…`) in layouts. Page content can keep
@@ -387,10 +399,10 @@ separate asset library exists yet — this is the single source.
 
 ### Icons
 
-Font Awesome, loaded via CDN — not a custom/owned icon set. Decided:
-staying with Font Awesome. It's the standard, low-cost choice for a
-business at this scale; commissioning custom icons would add real
-cost and complexity for very little practical benefit here.
+Font Awesome Free 6 (CC BY 4.0), inlined as SVGs at build time by the
+`icon` shortcode, so only the icons in use are sent and no icon font
+or CDN stylesheet loads. Decided: staying with Font Awesome rather
+than commissioning custom icons.
 
 ## Website Redesign Project (planning as of September 2026)
 

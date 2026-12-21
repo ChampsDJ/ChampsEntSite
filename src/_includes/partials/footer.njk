@@ -18,7 +18,7 @@
 
 			<div class="footer-social">
 				{%- for s in site.social %}
-				<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="{{ s.name }}" aria-label="Champs on {{ s.name }}"><i class="{{ s.icon }}" aria-hidden="true"></i></a>
+				<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="{{ s.name }}" aria-label="Champs on {{ s.name }}">{% icon s.icon, "brands" %}</a>
 				{%- endfor %}
 			</div>
 		</div>

@@ -2,6 +2,7 @@
 layout: "layouts/base.njk"
 title: "Champs Entertainment | Pittsburgh, PA DJ, Wedding & Event Services"
 description: "The gold standard for live event DJing in the Pittsburgh, PA area. We also offer recording, streaming & audio mastering services for your big day."
+ogImage: "/Images/og/home.jpg"
 permalink: "/index.html"
 hero:
   type: "video"
@@ -23,10 +24,10 @@ sitemap:
   priority: "1.0"
 ---
 	<ul class="trust-list trust-strip">
-		<li><i class="fas fa-calendar-check" aria-hidden="true"></i> Booking {{ site.bookingYears }}</li>
-		<li><i class="fas fa-star" aria-hidden="true"></i> 5-star client reviews</li>
-		<li><i class="fas fa-shield-halved" aria-hidden="true"></i> Fully insured</li>
-		<li><i class="fas fa-location-dot" aria-hidden="true"></i> Pittsburgh-based, coast-to-coast</li>
+		<li>{% icon "calendar-check" %} Booking {{ site.bookingYears }}</li>
+		<li>{% icon "star" %} 5-star client reviews</li>
+		<li>{% icon "shield-halved" %} Fully insured</li>
+		<li>{% icon "location-dot" %} Pittsburgh-based, coast-to-coast</li>
 	</ul>
 
 	<section class="alt-section" id="services">
@@ -36,28 +37,28 @@ sitemap:
 
 			<div class="service-grid">
 				<a class="service-card" href="/weddings.html">
-					<i class="fas fa-champagne-glasses service-card-icon" aria-hidden="true"></i>
+					{% icon "champagne-glasses", "solid", "service-card-icon" %}
 					<h3>Weddings</h3>
 					<div class="service-card-price">From $1,200</div>
 					<p class="service-card-desc">Three packages, from dinner and dancing essentials to ceremony audio, uplighting and a recorded final dance set.</p>
 					<span class="service-card-link">See wedding packages →</span>
 				</a>
 				<a class="service-card" href="/events.html">
-					<i class="fas fa-people-group service-card-icon" aria-hidden="true"></i>
+					{% icon "people-group", "solid", "service-card-icon" %}
 					<h3>Events</h3>
 					<div class="service-card-price">From $600</div>
 					<p class="service-card-desc">School dances, milestone birthdays, corporate parties, festivals, fundraisers and pop-ups.</p>
 					<span class="service-card-link">See event pricing →</span>
 				</a>
 				<a class="service-card" href="/recordings.html">
-					<i class="fas fa-video service-card-icon" aria-hidden="true"></i>
+					{% icon "video", "solid", "service-card-icon" %}
 					<h3>Recordings</h3>
 					<div class="service-card-price">From $195/hr</div>
 					<p class="service-card-desc">Multi-camera livestreams and video recording, or audio-only recording of your event.</p>
 					<span class="service-card-link">See recording packages →</span>
 				</a>
 				<a class="service-card" href="/rentals.html">
-					<i class="fas fa-sliders service-card-icon" aria-hidden="true"></i>
+					{% icon "sliders", "solid", "service-card-icon" %}
 					<h3>Rentals</h3>
 					<div class="service-card-price">From $10/day</div>
 					<p class="service-card-desc">Speakers, DJ gear, mixers and recorders, rented by the day.</p>
@@ -75,7 +76,7 @@ sitemap:
 
 			<div class="google-review-cta">
 				<a href="{{ site.googleReviewUrl }}" target="_blank" rel="noopener noreferrer" class="review-btn secondary">
-					<i class="fas fa-pen" aria-hidden="true"></i> Leave us a Google Review
+					{% icon "pen" %} Leave us a Google Review
 				</a>
 				<a href="{{ site.googleProfileUrl }}" target="_blank" rel="noopener noreferrer" class="review-btn primary">
 					View all reviews on Google
@@ -116,27 +117,27 @@ sitemap:
 
 			<div class="photo-grid">
 				<figure>
-					<img loading="lazy" src="/Images/home/wedding-reception.jpg" alt="Guests mingling at a wedding reception cocktail hour under purple and blue uplighting">
+					<img loading="lazy" src="/Images/web/home-wedding-reception.webp" alt="Guests mingling at a wedding reception cocktail hour under purple and blue uplighting">
 					<figcaption>Wedding cocktail hour</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/home/clement-booth.jpg" alt="Champs Entertainment DJ booth set up in the main room at The Clement">
+					<img loading="lazy" src="/Images/web/home-clement-booth.webp" alt="Champs Entertainment DJ booth set up in the main room at The Clement">
 					<figcaption>Set up at The Clement</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" class="photo-top" src="/Images/home/clement-decks.jpg" alt="Champs mixing on a Pioneer DJ controller">
+					<img loading="lazy" class="photo-top" src="/Images/web/home-clement-decks.webp" alt="Champs mixing on a Pioneer DJ controller">
 					<figcaption>On the decks at The Clement</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/home/vegfair-setup.jpg" alt="Champs Entertainment booth and speakers set up at Pittsburgh VegFair">
+					<img loading="lazy" src="/Images/web/home-vegfair-setup.webp" alt="Champs Entertainment booth and speakers set up at Pittsburgh VegFair">
 					<figcaption>Pittsburgh VegFair setup</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/home/vegfair-crowd.jpg" alt="The crowd at Pittsburgh VegFair, seen from behind the DJ booth">
+					<img loading="lazy" src="/Images/web/home-vegfair-crowd.webp" alt="The crowd at Pittsburgh VegFair, seen from behind the DJ booth">
 					<figcaption>The view from the booth at VegFair</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/home/pioneer-gear.jpg" alt="Pioneer DJ and AlphaTheta equipment used by Champs Entertainment">
+					<img loading="lazy" src="/Images/web/home-pioneer-gear.webp" alt="Pioneer DJ and AlphaTheta equipment used by Champs Entertainment">
 					<figcaption>Industry-standard Pioneer DJ gear</figcaption>
 				</figure>
 			</div>
