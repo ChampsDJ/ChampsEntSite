@@ -6,8 +6,9 @@ timeline, and the DJ turns those answers into track lists and a full
 run-of-show. Update this file as decisions are made; add a line to the
 **Iteration log** at the bottom each time.
 
-**Status:** mockup. Decided to build it ourselves; a clickable mockup
-exists (sample data, nothing saved). Current iteration: 4.
+**Status:** building the working prototype (see **Build plan and
+progress**). The clickable mockup is the design spec for every screen.
+Current iteration: 5.
 
 **Privacy rule for this file:** this repository is public. Never put
 client names, contact details or anything from a real wedding in here;
@@ -301,11 +302,66 @@ what row-level security uses to keep each couple to their own event.
   **cue list** of every special-moment song in running order with its
   play instructions. Formats for rekordbox and Spotify to be confirmed.
 
+## Build plan and progress (iteration 5)
+
+**The spec:** this document (decisions, data model) plus the clickable
+mockup (https://claude.ai/artifact/1WS4dk6jeMEhH3SxtuYQna) for every
+screen, its sections, wording and look. Build to them; when the build
+needs to differ, record why here first.
+
+**Where things live:**
+- App code: private repo ChampsDJ/champs-planner, at F:\Apps\champs-planner.
+  React + Vite (decided iteration 5: most common, best Supabase guides,
+  builds to plain files that free hosts serve).
+- Database and logins: Supabase project "Champs Planner", East US
+  (us-east-1), free tier. Data API on; new tables are **not** exposed to
+  the app automatically (each migration grants access explicitly); row-
+  level security is on for every new table automatically.
+- The app's URL and publishable key are public by design (in
+  `.env.example`); secrets never go in the repo or the chat.
+- Planned address: plan.champsentertainment.com.
+
+**Steps** (✅ done, ⬜ to do):
+1. ✅ Private repo; Supabase project created (owner).
+2. ✅ App skeleton (React + Vite, Champs colors and fonts, logo favicon);
+   Supabase CLI linked; connection confirmed end to end with a throwaway
+   `todos` table (the app reads it; writes are refused), then dropped.
+3. ⬜ Build the database from the **Draft data
+   model**, with row-level security so each couple sees only their own
+   event and the DJ sees all.
+4. ⬜ Logins: magic link for couples, an account for the DJ.
+5. ⬜ DJ's "New event" screen, entering what's known from booking
+   (names, date, venue, times), so the couple's portal opens pre-filled.
+   Champs pre-filled as the first vendor.
+6. ⬜ Couple's portal, per the mockup: welcome/progress, your people,
+   your vendors, big moments, music lists, dance floor, review and send.
+   Answers save as they type.
+7. ⬜ DJ view, per the mockup: events list, timetable, track lists and
+   cue list, details and vendors, notes.
+8. ⬜ Song search (Spotify, through an Edge Function so its secret stays
+   server-side); exports: printable timetable and track list files
+   (rekordbox format checked against the owner's setup).
+9. ⬜ Hosting plus one DNS record for plan.champsentertainment.com
+   (owner); a weekly ping so the free project doesn't pause; a nightly
+   backup export to Google Drive.
+10. ⬜ Test with a fake wedding end to end; fix what feels off.
+11. ⬜ First real couple: Jack and Keighley (wedding July 3, 2027), in
+   their hands by spring 2027.
+
+**Working rules for database changes:**
+- Every change is a migration file in `supabase/migrations/`, committed
+  to the repo.
+- Check the file's contents before previewing (a preview lists files by
+  name only; an empty file once went through this way, see iteration 5).
+- Preview with `npx supabase db push --remote --dry-run`, describe the
+  change to the owner in plain terms, and push only after his OK.
+- Without `--remote`, CLI commands target a local database (none exists
+  here).
+
 ## Open questions
 
 - What does the other DJ company use for timelines, and what did the
   owner like about it?
-- Supabase confirmed as the database? (Proposed in iteration 2.)
 - One combined questionnaire, or music and timeline as two sections the
   couple can do at different times?
 - Should the Champs timetable keep the model's look closely, or be
@@ -351,3 +407,13 @@ what row-level security uses to keep each couple to their own event.
   vendor** on every event (DJ & MC, business phone), so couples never
   type it in. **Contact names are real full names only** (no nicknames
   or stage names), including the owner's own.
+- **Iteration 5 (Dec 2026):** building started. Working name Champs
+  Planner; private repo ChampsDJ/champs-planner; Supabase project (East
+  US, free tier; Data API on, explicit grants, RLS on by default); React +
+  Vite chosen; CLI linked; connection confirmed (read works, writes
+  refused). One mistake: the first migration was pushed empty (the
+  command creating it stalled before the SQL was written); it changed
+  nothing, is labeled in the repo, and the rule "check the file before
+  previewing" was added. Owner asked that this doc and the mockup be
+  followed as the spec and kept current: added **Build plan and
+  progress**. Next: drop the test table, then the real database.

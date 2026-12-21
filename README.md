@@ -65,7 +65,8 @@ npm run build    # production build → _site/
 ```
 
 Also at the root: `CLAUDE.md` (status, decisions, backlog) and
-`PORTAL.md` (design doc for the planned client planning portal).
+`PORTAL.md` (design doc for Champs Planner, the client planning portal;
+see below).
 
 `_site/` (build output) and `node_modules/` are git-ignored. Build
 dependencies (all dev-only): Eleventy, `@11ty/eleventy-plugin-rss`,
@@ -176,6 +177,26 @@ backend or Google Apps Script involved.
 - The script reads Web3Forms' JSON response. Only a confirmed success
   redirects to `thankyou.html`; anything else shows an error with the
   phone number and email as a fallback, so a failed send is never hidden.
+
+## Champs Planner (client planning portal, in progress)
+
+A separate app that works alongside this site: couples who book log in
+to fill in their people, vendors, big moments, music lists and
+dance-floor brief, and the DJ turns that into a Wedding Timetable and
+track lists. It replaces the Google Forms.
+
+- **Address (planned):** https://plan.champsentertainment.com, a
+  subdomain of this site's domain (one DNS record when it launches).
+- **Code:** private repo ChampsDJ/champs-planner (local copy
+  F:\Apps\champs-planner). React + Vite, with Supabase for the database
+  and logins.
+- **Design doc and progress:** `PORTAL.md` in this repo. It's public, so
+  it holds structure and decisions only, never client data.
+- **How the two connect:** the website is where couples find and book
+  Champs (contact form → contract); the planner is where booked couples
+  plan the day. The planner uses the same brand (colors, fonts, logo).
+  Once it launches, a "Client login" link can go in this site's footer;
+  that hasn't been added yet.
 
 ## Hero videos
 
