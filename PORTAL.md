@@ -7,7 +7,11 @@ run-of-show. Update this file as decisions are made; add a line to the
 **Iteration log** at the bottom each time.
 
 **Status:** discovery. Decided to build it ourselves. Nothing is built
-yet. Current iteration: 2.
+yet. Current iteration: 3.
+
+**Privacy rule for this file:** this repository is public. Never put
+client names, contact details or anything from a real wedding in here;
+describe structure only, with made-up examples.
 
 ## Why
 
@@ -46,7 +50,7 @@ different things.
 | What's hard about it | Matching typed song names to real tracks ("that Shania song" has to become a specific song) | Times depend on each other: if the ceremony starts late, everything after it shifts |
 | What the DJ gets out | Track lists for the DJ software (rekordbox, for the Pioneer gear), plus a Spotify playlist for the couple | A run-of-show to print or share with the venue, planner and photographer |
 
-### Music: first ideas
+### Music: first ideas (iteration 1; see Discovery findings)
 
 - Song search against a real catalog (e.g. Spotify) so every entry is a
   specific track, not free text. Free text stays available as a
@@ -59,7 +63,7 @@ different things.
 - Exports: a list the DJ can load into rekordbox, a Spotify playlist,
   and a printable list.
 
-### Timeline: first ideas
+### Timeline: first ideas (iteration 1; see Discovery findings)
 
 - Start from a template of a typical wedding day (ceremony, cocktail
   hour, grand entrance, dinner, toasts, first dance, parent dances, cake
@@ -159,24 +163,151 @@ for real tracks. Exact frontend tools to be decided.
   the wedding.
 - Exact stack: Supabase proposed (above); frontend to be decided.
 
-## Inputs needed (next step)
+## Discovery findings (iteration 3)
 
-1. **The current Google Forms** (music and timeline). Easiest: in each
-   form, three-dot menu → **Print** → save as PDF. Screenshots work too.
-2. **A finished timeline from a past wedding**, in whatever form it was
-   given to the couple or venue.
-3. **Anything from the other DJ's process** that worked well: the tool's
-   name, a sample timeline, screenshots.
+Inputs reviewed (kept off the repo; they contain client data): the
+owner's **Reception Music Selections** Google Form, **8 "Wedding
+Timetable" PDFs** from the DJ company he worked with in fall 2026 (the
+model he wants to match), and **his own timeline** for one wedding
+(written last minute).
 
-With those: map every question and every output, define how timeline
-times shift, then mock up the couple's view and the DJ's view before
-building anything.
+### The model output: "Wedding Timetable"
+
+- **Header block:** couple's names, day and date, venue (and state), the
+  couple's colors.
+- **One table:** Time | Activity | Comments. Only main blocks have a
+  time; smaller moments sit beneath them in order with no time.
+- **The "DJ Set Up" row doubles as the logistics card:** vendor contacts
+  (venue coordinator, planner, photographer, videographer, photobooth,
+  officiant), guest count, uplight color, where the DJ sets up, and where
+  the speech mic/speaker goes.
+- **Other vendors' times are included** (photographer arrives/leaves,
+  first look, portraits), so the DJ knows the whole day, not just the
+  reception.
+- **Sections seen across the 8:** vendor arrivals and getting-ready;
+  ceremony (seating music, processionals for family / wedding party /
+  partner entrance, officiant remarks, recessional with an exact start
+  point); cocktail hour (location, music vibe); invite guests to sit /
+  line up the wedding party; intros (parents, including divorced parents
+  introduced separately with escorts; flower girls / ring bearers;
+  wedding party as a group, individually or in pairs, each group with
+  its own song; maid/matron of honor and best man; the grand entrance
+  with a song, where in the song to enter, and the exact announcement
+  wording); first dance; cake cutting; toasts and speeches (ordered
+  speakers with role and pronunciation; a blessing); dinner (plated,
+  buffet or stations; music vibe; table release; rounds); announcements
+  (cookie table, guest book, centerpieces, late-night snacks,
+  afterparty); group photos and the "epic photo"; parent dances (any
+  pairing, including surprise and sung dances); anniversary dance;
+  dollar dance (songs, who holds the money/line); bouquet toss; running
+  of the rounds; the dance-floor brief; last song (and how, e.g. "big
+  circle"); private last dance; DJ tear down.
+- **Pronunciation next to every announced name,** e.g. "Smith (SMITH)".
+- **Play instructions on every song:** whole song, fade at 3:35, start
+  at 0:49, end at 1:23, enter at the 2nd chorus, instrumental/clean/
+  specific version or remix, a mashup ("song A into song B").
+- **The dance-floor brief:** vibes (free text), genres (a checklist:
+  oldies, Motown, MTV 80s, 90s, 2000s, 2010s, disco, funk/soul, Latin,
+  clean hip-hop, R&B…), share of guests over 55, line dances yes/no and
+  which, do-not-plays, guest requests yes/no, dedications (e.g. a song in
+  memory of someone).
+- **Open items are marked in place** ("Song?"), so the DJ can see what's
+  still missing.
+
+### The owner's current Google Form (16 questions)
+
+1. Cocktail hour and dinner vibe (genres, artists, playlist links, tracks)
+2. Shout-outs before the wedding party intros (names and relations)
+3. Bridesmaids intro: songs, names, group/individual/paired
+4. Groomsmen intro: same
+5. Grand entrance song (required)
+6. First dance song (required)
+7. Bride's parent dance: song, name, relation
+8. Groom's parent dance: same
+9. Speech givers' names (mic at the head table)
+10. Other special moments and songs (bouquet, garter, anniversary, money dance)
+11. Must play, 10–15 (playlist link recommended)
+12. Play if possible, 100–150 (playlist link recommended)
+13. Do not play: genres, artists, tracks
+14. Private last dance song
+15. Children present? (clean versions / originals anyway / no)
+16. Guest requests? (with the policy: never play the do-not-play list)
+
+**Keep from the form** (strong, and partly missing from the model):
+the cocktail/dinner vibe, the must-play and play-if-possible lists with
+limits, the private last dance, the clean-versions question, and the
+requests policy wording.
+
+**Missing from the form** (present in the model): vendor contacts, guest
+count, colors and uplighting, pronunciations, song play instructions,
+the age mix, line dances, a genre checklist, dinner style, an
+announcements list, a ceremony section, the last song, and the
+divorced-parents and escort details. It also assumes a bride and a
+groom with one parent dance each.
+
+**The owner's own timeline:** the right skeleton (times, moments,
+speakers, parent dances, notes) but no vendor/logistics block, no
+pronunciations, no play instructions and no dance-floor brief.
+
+### Design decisions from discovery
+
+- **The main output copies the timetable format:** header, then Time |
+  Activity | Comments, branded for Champs.
+- **People are entered once** (name, pronunciation, role, relation) and
+  reused in intros, dances, speeches and photos: fix a pronunciation
+  once, it's fixed everywhere.
+- **Inclusive by default:** each partner picks their own title and
+  announcement wording; parent and special dances are any pairing of
+  people, not fixed "father-daughter / mother-son" slots.
+- **Songs carry play instructions** (start/fade/end times, version,
+  whole song) and can be marked "still deciding", which shows as an open
+  item.
+- **Times are anchors, not math:** main blocks get a time and moments
+  are ordered beneath them, as in the model. (This replaces the
+  iteration 1 idea of auto-shifting durations; that can come later if
+  it's wanted.)
+- **Start from a template:** a new event is pre-filled with the usual
+  sections in the usual order; the couple fills in and reorders.
+- **Who fills in what (owner confirmed):** the DJ owns the vendor/
+  logistics block, setup times and the final times; the couple owns the
+  people, songs and the dance-floor brief. Both can edit anything, and
+  the DJ has the final say.
+
+## Draft data model (iteration 3)
+
+A first sketch in SQL terms (it would be PostgreSQL on Supabase; types
+simplified). Every table except `songs` has an `event_id`, which is
+what row-level security uses to keep each couple to their own event.
+
+| Table | What it holds | Key columns |
+|---|---|---|
+| `events` | One wedding/event | date, venue name/address, start/end, guest count, colors, uplight color, DJ setup location, mic notes, status |
+| `event_users` | Who can log in to the event | user, event, role (`couple`, `dj`, later `planner` view-only) |
+| `people` | Everyone named anywhere | name, pronunciation, role label (e.g. "Maid of Honor"), relation, group (couple / family / wedding party / other) |
+| `vendors` | Other vendors | type (venue, planner, photo, video, photobooth, officiant…), company, contact name, phone, email, arrival/departure |
+| `songs` | Track catalog (shared) | title, artist, Spotify ID, explicit flag |
+| `moments` | Each timetable row | sort order, time (optional = sub-item), kind (logistics, ceremony, intro, dance, speech, dinner, announcement, photo, custom), title, notes, song, play instructions (whole / start at / fade at / end at / version), status (done / still deciding), DJ-only note |
+| `moment_people` | Who's in each moment | moment, person, order, pairing (for intros in pairs) |
+| `song_lists` | Must play / play if possible / do not play | list type, song **or** free text (an artist, genre or playlist link), note |
+| `preferences` | The dance-floor brief and policies | cocktail vibe, dinner vibe, dance vibes, genres, share over 55, line dances OK + which, children present / clean versions, guest requests |
+| `notes` | DJ's running notes | author, text, private (yes/no) |
+
+**Outputs from this model:**
+- **Wedding Timetable** (PDF/print): header + all `moments` in order
+  with their people (and pronunciations), songs and play instructions.
+- **Track lists:** must play, play if possible, do not play, and a
+  **cue list** of every special-moment song in running order with its
+  play instructions. Formats for rekordbox and Spotify to be confirmed.
 
 ## Open questions
 
 - What does the other DJ company use for timelines, and what did the
   owner like about it?
 - Supabase confirmed as the database? (Proposed in iteration 2.)
+- One combined questionnaire, or music and timeline as two sections the
+  couple can do at different times?
+- Should the Champs timetable keep the model's look closely, or be
+  restyled in the Champs brand (dark/gold on screen, clean on paper)?
 - Which DJ software receives the track lists (rekordbox, something
   else)? In what format?
 - Does the couple fill in one form, or several over time (e.g. music
@@ -198,3 +329,11 @@ building anything.
   security). Proposed Supabase (hosted PostgreSQL + auth + row-level
   security); Google Drive for PDFs/backups only. Still waiting on the
   forms and a sample timeline.
+- **Iteration 3 (Dec 2026):** discovery. Reviewed the owner's music Google
+  Form, 8 model timetables from the DJ company he worked with, and his
+  own timeline. Recorded the timetable structure, what the form has and
+  lacks, design decisions (people entered once, inclusive roles, songs
+  with play instructions, time anchors instead of auto-shifting) and a
+  draft data model. Owner confirmed who fills in what (DJ: logistics and
+  final times; couple: people, songs, brief; DJ has the final say).
+  Next: mock up the couple's questionnaire and the DJ's view.
