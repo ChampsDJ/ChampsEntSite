@@ -6,8 +6,8 @@ timeline, and the DJ turns those answers into track lists and a full
 run-of-show. Update this file as decisions are made; add a line to the
 **Iteration log** at the bottom each time.
 
-**Status:** discovery. Decided to build it ourselves. Nothing is built
-yet. Current iteration: 3.
+**Status:** mockup. Decided to build it ourselves; a clickable mockup
+exists (sample data, nothing saved). Current iteration: 4.
 
 **Privacy rule for this file:** this repository is public. Never put
 client names, contact details or anything from a real wedding in here;
@@ -268,10 +268,12 @@ pronunciations, no play instructions and no dance-floor brief.
   it's wanted.)
 - **Start from a template:** a new event is pre-filled with the usual
   sections in the usual order; the couple fills in and reorders.
-- **Who fills in what (owner confirmed):** the DJ owns the vendor/
-  logistics block, setup times and the final times; the couple owns the
-  people, songs and the dance-floor brief. Both can edit anything, and
-  the DJ has the final say.
+- **Who fills in what (owner confirmed):** the DJ owns the event details
+  (setup and tear-down times, uplighting, where the DJ sets up, mic
+  placement) and the final times; the couple owns the people, songs, the
+  dance-floor brief and **the vendor list** (iteration 4: they know every
+  vendor's name and number, the DJ often doesn't). Both can edit
+  anything, and the DJ has the final say.
 
 ## Draft data model (iteration 3)
 
@@ -337,3 +339,15 @@ what row-level security uses to keep each couple to their own event.
   draft data model. Owner confirmed who fills in what (DJ: logistics and
   final times; couple: people, songs, brief; DJ has the final say).
   Next: mock up the couple's questionnaire and the DJ's view.
+- **Iteration 4 (Dec 2026):** clickable mockup made (a private design
+  canvas: https://claude.ai/artifact/1WS4dk6jeMEhH3SxtuYQna). Couple's
+  portal: welcome/progress, your people (with pronunciations), your
+  vendors, big moments (song search, play instructions, still deciding),
+  music lists, dance floor, review and send. DJ view: events list,
+  timetable in the model format (private notes toggle), track lists and
+  cue list, event details and vendors, notes. Owner feedback: loves it;
+  the **couple fills in vendors** and the DJ can edit them; the **real
+  logo** goes top left (added). Champs is **pre-filled as the first
+  vendor** on every event (DJ & MC, business phone), so couples never
+  type it in. **Contact names are real full names only** (no nicknames
+  or stage names), including the owner's own.
