@@ -64,9 +64,8 @@ npm run build    # production build → _site/
 └── .github/workflows/deploy.yml
 ```
 
-Also at the root: `CLAUDE.md` (status, decisions, backlog). The design
-doc for Champs Planner, the client planning portal, lives in the app's
-own repo (see below).
+The design doc for Champs Planner, the client planning portal, lives in
+the app's own repo (see below).
 
 `_site/` (build output) and `node_modules/` are git-ignored. Build
 dependencies (all dev-only): Eleventy, `@11ty/eleventy-plugin-rss`,
