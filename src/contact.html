@@ -21,9 +21,9 @@ sitemap:
 	</div>
 
 	<div class="container contact-card">
-		<form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-			<!-- Web3Forms: the access key is public by design; it only lets this form send to the inbox it was created for. -->
-			<input type="hidden" name="access_key" value="e4de4e9e-3a93-459b-b4fa-9e4bb80fd93c">
+		<form id="contact-form" class="contact-form" method="POST">
+			<!-- Sent to Web3Forms by the script below, which adds the address and access key at submit time so bots can't copy them from this markup. -->
+			<noscript><p class="form-status">This form needs JavaScript. Please call or text <a href="tel:+14122193134">412-219-3134</a> or email <a href="mailto:champs@champsentertainment.com">champs@champsentertainment.com</a>.</p></noscript>
 			<input type="hidden" name="subject" value="New inquiry from champsentertainment.com">
 			<input type="hidden" name="from_name" value="Champs Entertainment website">
 			<!-- Honeypot: real visitors never see or fill this; bots do, and Web3Forms drops those submissions. -->
@@ -80,6 +80,33 @@ sitemap:
 			var button = document.getElementById("submit-button");
 			var status = document.getElementById("form-status");
 
+			// Public by design, but kept in pieces so bots scanning the page source don't find a ready-made key.
+			var endpoint = ["https://api", "web3forms", "com/submit"].join(".");
+			var accessKey = ["e4de4e9e", "3a93", "459b", "b4fa", "9e4bb80fd93c"].join("-");
+
+			// Today in the visitor's own timezone, as YYYY-MM-DD
+			function today() {
+				var now = new Date();
+				return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+					.map(function (n) { return String(n).padStart(2, "0"); }).join("-");
+			}
+
+			// Grays out past days in the date picker
+			form.elements["event_date"].min = today();
+
+			// Spam checks: returns the field to fix and what to tell the visitor, or null if all is well.
+			function findProblem() {
+				var date = form.elements["event_date"];
+				var message = form.elements["message"];
+				if (date.value < today()) {
+					return { field: date, text: "That event date has already passed. Please check the date and try again." };
+				}
+				if (/https?:\/\/|\bwww\./i.test(message.value)) {
+					return { field: message, text: "Please remove any web links from your message and try again. You can send them to us once we reply." };
+				}
+				return null;
+			}
+
 			// Build a scannable email subject, e.g. "Wedding inquiry – Jane Doe – Jun 12, 2027".
 			// Rentals and recording requests are labeled by service instead of event type.
 			function buildSubject() {
@@ -108,16 +135,27 @@ sitemap:
 
 			form.addEventListener("submit", async function (e) {
 				e.preventDefault();
+
+				var problem = findProblem();
+				if (problem) {
+					status.textContent = problem.text;
+					status.hidden = false;
+					problem.field.focus();
+					return;
+				}
+
 				button.disabled = true;
 				button.textContent = "Sending…";
 				status.hidden = true;
 				form.elements["subject"].value = buildSubject();
 
 				try {
-					var response = await fetch(form.action, {
+					var data = new FormData(form);
+					data.append("access_key", accessKey);
+					var response = await fetch(endpoint, {
 						method: "POST",
 						headers: { "Accept": "application/json" },
-						body: new FormData(form)
+						body: data
 					});
 					var result = await response.json().catch(function () { return {}; });
 					if (!response.ok || !result.success) {

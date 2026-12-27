@@ -169,10 +169,12 @@ videos for reduced-motion users, the footer copyright year) lives in
 each inquiry straight to the inbox the access key was created for. No
 backend or Google Apps Script involved.
 
-- The access key lives in the hidden `access_key` input. It is public by
-  design (it can only send to that one inbox), so it's fine in the repo.
+- The access key is in the page's script, split into pieces and added at
+  submit time so simple bots can't copy it from the markup. It is public
+  by design (it can only send to that one inbox), so it's fine in the repo.
 - Spam protection is a hidden `botcheck` honeypot checkbox; Web3Forms
-  drops any submission where it's ticked.
+  drops any submission where it's ticked. The script also rejects past
+  event dates and web links in the message, and tells the visitor why.
 - The script reads Web3Forms' JSON response. Only a confirmed success
   redirects to `thankyou.html`; anything else shows an error with the
   phone number and email as a fallback, so a failed send is never hidden.
