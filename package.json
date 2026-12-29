@@ -5,12 +5,18 @@
   "description": "champsentertainment.com, built with Eleventy",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve --port=8080"
+    "start": "eleventy --serve --port=8080",
+    "clean": "node -e \"fs.rmSync('_site', { recursive: true, force: true })\"",
+    "test": "npm run clean && npm run build && npm run test:site && npm run test:browser",
+    "test:site": "node --test tests/site.test.js",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "image-size": "^2.4.0"
+    "@playwright/test": "^1.66.1",
+    "image-size": "^2.4.0",
+    "node-html-parser": "^9.0.24"
   }
 }

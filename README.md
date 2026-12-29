@@ -15,6 +15,7 @@ builds the site on every push to `main` and deploys it to GitHub Pages
 npm install      # once
 npm start        # local preview with live reload → http://localhost:8080
 npm run build    # production build → _site/
+npm test         # build, then check the whole site (see Tests)
 ```
 
 ## Project structure
@@ -61,6 +62,8 @@ npm run build    # production build → _site/
 │                                width/height step, sitemap `lastmod`,
 │                                phone hero lookup, posts + sitemap
 │                                collections, RSS plugin
+├── tests/                     Site checks and browser tests (see Tests)
+├── playwright.config.js       Browser test settings
 └── .github/workflows/deploy.yml
 ```
 
@@ -69,7 +72,35 @@ the app's own repo (see below).
 
 `_site/` (build output) and `node_modules/` are git-ignored. Build
 dependencies (all dev-only): Eleventy, `@11ty/eleventy-plugin-rss`,
-`@fortawesome/fontawesome-free` (icon SVGs) and `image-size`.
+`@fortawesome/fontawesome-free` (icon SVGs) and `image-size`, plus
+`@playwright/test` and `node-html-parser` for the tests.
+
+## Tests
+
+`npm test` makes a clean build and checks it. It also runs before every
+deploy: if anything fails, nothing is published and the live site stays on
+the previous version. The failed run in the repo's Actions tab says what
+broke and on which page.
+
+- **Site checks** (`tests/site.test.js`, under a second): every internal
+  link, `#anchor`, image, video, CSS and JS file exists (with the exact
+  upper/lower case GitHub Pages needs); titles, descriptions, share images,
+  canonicals and the single `<h1>` follow the SEO conventions below;
+  structured data is valid; redirects, the sitemap and the feed point at
+  real pages.
+- **Browser tests** (`tests/browser/`, Playwright): every page at phone and
+  desktop widths has no JavaScript errors and no sideways scrolling; the
+  menu, Services submenu and FAQ work; the contact form handles success,
+  failures, past dates, links and empty fields.
+
+The browser tests use the installed Google Chrome and block all other
+websites. Web3Forms is faked, so no test ever sends an email. That also
+means they can't tell whether Web3Forms itself is delivering, and links to
+other websites aren't checked.
+
+New pages are picked up automatically. To run one part against the current
+`_site/`: `npm run test:site` or `npm run test:browser`. `npm test` deletes
+and rebuilds `_site/`, so stop `npm start` first.
 
 ## How pages are built
 
