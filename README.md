@@ -3,7 +3,7 @@
 Website for Champs Entertainment LLC, a Pittsburgh, PA DJ and event
 entertainment business. Live at https://www.champsentertainment.com
 
-## Tech stack
+## Tech Stack
 
 Static site built with [Eleventy (11ty)](https://www.11ty.dev/) v3: plain
 HTML, CSS and vanilla JS, with templates so the shared header, nav, footer
@@ -18,7 +18,7 @@ npm run build    # production build → _site/
 npm test         # build, then check the whole site (see Tests)
 ```
 
-## Project structure
+## Project Structure
 
 ```
 /
@@ -85,7 +85,7 @@ broke and on which page.
 - **Site checks** (`tests/site.test.js`, under a second): every internal
   link, `#anchor`, image, video, CSS and JS file exists (with the exact
   upper/lower case GitHub Pages needs); titles, descriptions, share images,
-  canonicals and the single `<h1>` follow the SEO conventions below;
+  canonicals and the single `<h1>` follow the SEO Conventions below;
   structured data is valid; redirects, the sitemap and the feed point at
   real pages.
 - **Browser tests** (`tests/browser/`, Playwright): every page at phone and
@@ -102,7 +102,7 @@ New pages are picked up automatically. To run one part against the current
 `_site/`: `npm run test:site` or `npm run test:browser`. `npm test` deletes
 and rebuilds `_site/`, so stop `npm start` first.
 
-## How pages are built
+## How Pages Are Built
 
 Every page in `src/` is **front matter + content**. The layout supplies
 the rest: the `<head>` (meta, Open Graph, canonical, schema), the hero
@@ -141,7 +141,7 @@ Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
   the homepage; ones marked `"wedding": true` also show on the weddings
   page.
 - **Add or edit a FAQ:** `src/_data/faq.js`. Entries marked `home: true`
-  also appear in the homepage's "Quick answers".
+  also appear in the homepage's "Quick Answers".
 - **Embed a YouTube video:** `{% youtube "VIDEO_ID", "Descriptive title" %}`.
   It renders a thumbnail and loads the player only when clicked.
 - **Add an icon:** `{% icon "star" %}`, `{% icon "instagram", "brands" %}`
@@ -169,7 +169,7 @@ Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
 - All shared styling lives in `css/styles.css`. Don't add `<style>` blocks
   or inline `style=""` attributes.
 
-## CSS architecture (`css/styles.css`)
+## CSS Architecture (`css/styles.css`)
 
 One stylesheet, written **mobile-first**: the base rules are for phones,
 and wider screens add rules in `min-width` media queries kept right next
@@ -188,13 +188,13 @@ Sections, top to bottom: 1 tokens (`:root`), 2 base, 3 utilities,
 thumbnail), 14 footer, 15 homepage sections (services, photo grid,
 steps, booking CTA).
 
-The nav has a hamburger menu (`.menu-toggle`, a real `<button>`). All
+The nav has a hamburger menu (`.menu-toggle`, a `<button>`). All
 shared behavior (menu, Services submenu, FAQ accordion, pausing hero
 videos for reduced-motion users, the footer copyright year) lives in
 `js/site.js`, loaded with `defer` on every page. Don't paste inline
 `<script>` copies back into pages.
 
-## Contact form
+## Contact Form
 
 `contact.html` posts to [Web3Forms](https://web3forms.com), which emails
 each inquiry straight to the inbox the access key was created for. No
@@ -210,7 +210,7 @@ backend or Google Apps Script involved.
   redirects to `thankyou.html`; anything else shows an error with the
   phone number and email as a fallback, so a failed send is never hidden.
 
-## Champs Planner (client planning portal, in progress)
+## Champs Planner (Client Planning Portal, in Progress)
 
 A separate app that works alongside this site: couples who book log in
 to fill in their people, vendors, big moments, music lists and
@@ -231,7 +231,7 @@ track lists. It replaces the Google Forms.
   Once it launches, a "Client login" link can go in this site's footer;
   that hasn't been added yet.
 
-## Hero videos
+## Hero Videos
 
 Background videos are muted loops, so they're encoded without audio at
 720p/30fps (H.264, `-crf 28`–`32`, `+faststart`), with a poster frame in
@@ -245,11 +245,11 @@ ffmpeg -i in.mp4 -an -vf "scale=-2:720,fps=30" -c:v libx264 -preset slow -crf 28
 ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 ```
 
-## The blog
+## The Blog
 
 - `src/blog/index.njk` builds the landing page from every post, newest
   first. Each card is one big link (thumbnail, date, title, excerpt, and a
-  "Read More →" cue).
+  "Read more →" cue).
 - Each post is a file in `src/blog/` using `layout: "layouts/post.njk"`,
   which adds the `Article` schema and the "Published {date} · {n} min read"
   line.
@@ -266,7 +266,7 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 - To keep a post written but unpublished, add `draft: true` to its front
   matter.
 
-## SEO conventions
+## SEO Conventions
 
 - Every page has a unique `title` (60 characters or less, so Google
   doesn't cut it off; lead with what people search, e.g. "Pittsburgh
@@ -296,7 +296,7 @@ ffmpeg -i in.mp4 -vframes 1 -vf "scale=-2:720" -q:v 4 Images/out_poster.jpg
 - `robots.txt` (in `src/static/`) allows all crawling and points to the
   sitemap.
 
-## Image assets
+## Image Assets
 
 - `Images/` holds the full-quality originals and the logos. Pages don't
   use the originals directly; keep them as sources for new web copies.
@@ -323,15 +323,15 @@ In September 2026, the site went through a full content and visual
 redesign: champsentertainment.com was split from champsdj.com into a
 dedicated business-facing brand, several pages were cut, renamed, or
 reframed around booking rather than the DJ persona, and the visual
-design was overhauled — a real component system replaced ad-hoc
-emoji-bulleted text, the color/type/spacing system was formalized, and
-the site moved from all-caps everywhere to a deliberate casing rule.
+design was overhauled. A component system replaced ad-hoc emoji-bulleted
+text, the color/type/spacing system was written down, and the site moved
+away from all-caps everywhere.
 See **Branding Kit** below for the resulting design reference, and
 **Website Redesign Project** for what's still open.
 
 In December 2026 the site moved from hand-copied HTML pages to Eleventy,
 with no visual or content changes (verified page by page against the old
-version). See **How pages are built**. Later that month the stylesheet
+version). See **How Pages Are Built**. Later that month the stylesheet
 was rewritten mobile-first, the homepage was rebuilt around booking
 (services with starting prices, reviews, photos, how booking works, FAQ
 teaser), the Reviews page folded into the homepage (`/reviews.html`
@@ -345,72 +345,65 @@ homepage video trimmed to 13 seconds; sitemap dates generated from git;
 56 unused images and videos removed (owner-approved); and an SEO pass on
 titles, descriptions and the old redirect pages.
 
+At the end of December 2026 all of the copy was rewritten to sound more
+personal, and headings moved from sentence case to title case. See
+**Writing Style**.
+
 ## Branding Kit
 
-A reference for colors, type, spacing, and component patterns — built
-directly from `css/styles.css`. Use this instead of re-deriving design
-decisions from scratch each time. **This documents champsentertainment.com
-only.** champsdj.com is being deliberately left alone for now — that
-site gets its own pass once the business-site work here is finished.
+A reference for colors, type, spacing, and component patterns, taken
+from `css/styles.css`. Check here before making new design decisions.
+**This documents champsentertainment.com
+only.** champsdj.com is being left alone for now and gets its own pass
+once the business-site work here is finished.
 
 **Sister brand:** champsdj.com is Champs' separate artist-facing site
-(mixes, releases, live sets). The two intentionally share design DNA
-(dark backgrounds, a gold accent, a real card system, deliberate type
-pairing) without being visually identical — champsdj.com is more
-energetic and nightlife-coded; this brand is calmer and more premium.
+(mixes, releases, live sets). The two look related (dark
+backgrounds, a gold accent, cards, a display and body font pairing) but
+they aren't identical. champsdj.com is more energetic and nightlife-coded,
+and this brand is calmer and more premium.
 
 ### Color
 
-Single dark theme — this brand does not have a light mode.
+There is one dark theme and no light mode.
 
 | Token | Value | Usage |
 |---|---|---|
 | `--bg` | `#0a0a08` | Page background |
 | `--bg-raised` | `#131310` | Card/panel background (pricing cards, review cards, FAQ items, contact form, highlight cards) |
-| `--gold` | `#C8A700` | Primary accent — headlines, links, active nav, button borders, card borders. **This exact value matches the logo image assets.** Do not substitute champsdj.com's gold (`#d8bb1b`) — they're deliberately different. |
-| `--gold-bright` | `#e8c400` | The "premium tier" glow — used on the `.pricing-card.premium` variant (currently the Total Package tier on weddings.html) to make the highest-priced option visually stand out with a glow effect and a "Deluxe" badge, distinct from the plain gold `.featured` badge used for "Most Popular." |
-| `--ink` | `#f5f2e6` | Primary text — a soft off-white, not pure `#fff` |
-| `--ink-dim` | `#b8b39f` | Secondary/muted text — captions, review locations, form disclaimers |
+| `--gold` | `#C8A700` | Primary accent: headlines, links, active nav, button borders, card borders. **This exact value matches the logo image assets.** Do not substitute champsdj.com's gold (`#d8bb1b`), which is different on purpose. |
+| `--gold-bright` | `#e8c400` | The "premium tier" glow, used on the `.pricing-card.premium` variant (currently the Total Package tier on weddings.html) to make the highest-priced option stand out with a glow and a "Deluxe" badge. The "Most Popular" tier uses the plain gold `.featured` badge. |
+| `--ink` | `#f5f2e6` | Primary text, a soft off-white (don't use pure `#fff`) |
+| `--ink-dim` | `#b8b39f` | Secondary/muted text: captions, review locations, form disclaimers |
 | `--line` | `#2a2a20` | Borders and section dividers |
 | `--danger` | `#c0392b` | Contact form error message |
 
-A note on why sections don't flash gold anymore: the original site
-alternated section backgrounds to solid gold on scroll. That's gone —
-sections now use a single consistent `--bg`, separated by a subtle
-`--line`-colored top border. If a color accent between sections is
-ever wanted again, use `--bg-raised` for a raised-panel feel instead
-of a jarring color swap.
+The original site switched section backgrounds to solid gold on scroll.
+That's gone. Every section now uses `--bg` with a thin `--line`-colored
+top border. If you want a color accent between sections again, use
+`--bg-raised`, which is much less jarring.
 
 ### Typography
 
 Two typefaces, both loaded from Google Fonts (see the single `<link>`
 in the base layout's `<head>`):
 
-- **Bricolage Grotesque** (weights 600–800) — the display face. Used
-  for `h1`, `h2`, `h3`, and short punchy UI moments (pricing card
-  names, service and feature card titles).
-- **Public Sans** (weights 400–600) — the body face. Used for
-  paragraphs, list items, form fields, review quotes, FAQ answers —
-  anything meant to be read rather than glanced at.
+- **Bricolage Grotesque** (weights 600–800): the display face, used
+  for `h1`, `h2`, `h3`, and short UI text (pricing card names, service
+  and feature card titles).
+- **Public Sans** (weights 400–600): the body face, used for
+  paragraphs, list items, form fields, review quotes, and FAQ answers.
 
-Why this pairing: Bricolage Grotesque has real character and
-confidence without being playful (unlike the old Nunito, which read
-soft and bubbly at large bold sizes — close enough to Comic Sans MS
-that it undermined the "premium wedding business" positioning). Public
-Sans is clean and highly legible at paragraph size without being a
-generic default. Together they lean toward the same confident-modern
-register as champsdj.com's Archivo Black/Oswald pairing, using
-entirely different actual typefaces — the two sites read as siblings,
-not clones.
+Why this pairing: Bricolage Grotesque has some character but still looks
+grown-up. The old font, Nunito, looked soft and bubbly at large bold
+sizes, close enough to Comic Sans MS to hurt a premium wedding business.
+Public Sans is clean and easy to read at paragraph size. The pair has a
+similar feel to champsdj.com's Archivo Black/Oswald, so the two sites
+look related even though the fonts are different.
 
-**Casing:** headlines are sentence case, not ALL CAPS — "Wedding
-packages," not "WEDDING PACKAGES." All-caps is reserved for small
-structural UI text where it adds crispness without hurting legibility:
-nav links, buttons, eyebrow/label text (e.g. a pricing card's "MOST
-POPULAR" badge). At headline size, all-caps just shouts and is
-measurably slower to read (capital letters remove the
-ascender/descender shape cues your brain uses for fast word
-recognition).
+**Casing:** see **Writing Style** below. All caps is only for small UI
+text such as nav links and the top-bar button, and CSS does the
+uppercasing. Never use it for headings.
 
 **Type scale:**
 
@@ -424,6 +417,28 @@ recognition).
 | Card text, FAQ answers | Public Sans | 15–16px | 400 |
 | Small/caption | Public Sans | 14px | 400 |
 
+### Writing Style
+
+- **Title case for headings:** hero titles, `h2`/`h3`, card and package
+  names, page and post titles, and video titles. "More Than a Playlist,"
+  "How to Book & Next Steps." Small words (a, an, the, and, or, of, in,
+  on, to, for, from, with, vs.) stay lowercase unless they come first or
+  last.
+- **Sentence case for everything else:** buttons, links, list items, form
+  labels, photo captions, and FAQ questions.
+- **Voice:** "we" on the homepage, service pages, and FAQ. "I" on the
+  About page and wherever Champs is telling his own story or giving his
+  own opinion in the blog. Write the way he'd say it to a client.
+- **No em dashes.** Use a period, comma, colon, or parentheses. En dashes
+  are fine for ranges ($400–$900, 21–50 miles).
+- **Skip the AI phrasing:** "it's not X, it's Y," "more than just," stacked
+  sentence fragments, and filler like "seamless," "elevate," "tailored,"
+  "unforgettable," or "actually." The "More Than a Playlist" and "More
+  Than Just Music" headings stay.
+- **Spelling:** dance floor, glow sticks, livestream, upfront, nu-disco.
+  On the site, use the Oxford comma.
+- Never edit the wording of a client review.
+
 ### Alignment
 
 The rule: **content-heavy text is left-aligned; short copy stays
@@ -435,13 +450,11 @@ centered.**
   short CTAs/buttons, card names inside a centered card grid.
 
 A consistent left edge is what your eye anchors to across multiple
-lines — centered paragraphs make your eye hunt for the start of each
-new line, which gets fatiguing past a sentence or two. Short, punchy
-text (a headline, a button, a pull-quote) doesn't have that problem,
-and centering it is a legitimate way to create visual focus rather
-than a default applied out of habit everywhere.
+lines. Centered paragraphs make your eye hunt for the start of each new
+line, which gets tiring after a sentence or two. Headlines, buttons, and
+pull quotes are short enough that centering them works fine.
 
-### Spacing & radius
+### Spacing & Radius
 
 Custom properties in `:root`, so use the variable rather than a raw
 pixel value:
@@ -452,7 +465,7 @@ pixel value:
 | `--space-2` | 16px | Component-internal spacing (card gaps, form field gaps) |
 | `--space-3` | 24px | Grid gaps between cards |
 | `--space-4` | 40px | Spacing between related content blocks within a section |
-| `--space-5` | 56px | Section padding (top/bottom) — the rhythm between major page sections |
+| `--space-5` | 56px | Section padding (top/bottom) |
 | `--gutter` | 12px | Side padding on phones |
 | `--measure` | 700px | Max line length for paragraphs |
 | `--content` | 900px | Container width |
@@ -463,81 +476,78 @@ pixel value:
 | `--radius-md` | 12px | Cards: pricing cards, review cards, blog cards, highlight cards, contact form card |
 | `--radius-img` | 10px | Photos and video embeds |
 
-### Component patterns
+### Component Patterns
 
 All defined in `css/styles.css`, all built on the tokens above:
 
-- **Pricing card** (`.pricing-card` / `.pricing-grid`) — name, price,
+- **Pricing card** (`.pricing-card` / `.pricing-grid`): name, price,
   feature checklist, CTA. Supports a `.featured` variant (plain gold
   border + "Most Popular" badge) and a `.premium` variant (glowing
   `--gold-bright` border + "Deluxe" badge, for the highest-priced tier),
   plus a `.pricing-grid-2` variant for 2-item layouts.
 - **Buttons** (`.btn` + `.btn-primary` solid gold or `.btn-outline`,
-  grouped in a `.btn-row`) — the main calls to action ("Check your
+  grouped in a `.btn-row`): the main calls to action ("Check your
   date"). `.pricing-card-cta`, `.review-btn` and the top-bar
   `.contact-btn` are older, component-specific buttons.
-- **Service card** (`.service-card` / `.service-grid`) — homepage
+- **Service card** (`.service-card` / `.service-grid`): homepage
   services with icon, starting price and link.
-- **Steps** (`.steps`) — numbered "How booking works" list.
-- **Photo grid** (`.photo-grid`, `.photo-grid-2`) — cropped 4:3 event
+- **Steps** (`.steps`): numbered "How Booking Works" list.
+- **Photo grid** (`.photo-grid`, `.photo-grid-2`): cropped 4:3 event
   photos with captions. Web-sized copies live in `Images/web/` (`home-*.webp`).
-- **Trust list** (`.trust-list`, `.trust-strip`) — short facts with gold
+- **Trust list** (`.trust-list`, `.trust-strip`): short facts with gold
   icons (under the homepage hero and in the booking CTA).
-- **Review card** (`.review-card` / `.review-grid`) — large gold star
+- **Review card** (`.review-card` / `.review-grid`): large gold star
   rating, name, location, quote with a gold left-border accent.
-- **FAQ accordion** (`.faq-item` / `.faq-question` / `.faq-answer`) —
+- **FAQ accordion** (`.faq-item` / `.faq-question` / `.faq-answer`):
   gold-bordered, question background flips to solid gold with black
   text when expanded, answer stays in the card's normal dark coloring,
   chevron rotates 180° on open/close.
-- **Blog card** (`.blog-card` / `.blog-grid`) — the blog landing
+- **Blog card** (`.blog-card` / `.blog-grid`): the blog landing
   page's post cards.
-- **Check list** (`.check-list`) — plain checkmark list, replacing
+- **Check list** (`.check-list`): plain checkmark list, replacing
   emoji ✅ bullets.
-- **Highlight card** (`.highlight-card`) — wraps each Event Highlights
+- **Highlight card** (`.highlight-card`): wraps each Event Highlights
   entry.
-- **Contact card** (`.contact-card`) — wraps the contact form.
+- **Contact card** (`.contact-card`): wraps the contact form.
 
 ### Assets
 
 Logo images live in `Images/` in this repo
-(`Champs_Ent_Logo_Gold_social2_transparent.png` and variants). No
-separate asset library exists yet — this is the single source.
+(`Champs_Ent_Logo_Gold_social2_transparent.png` and variants). There's no
+separate asset library, so this is the only copy.
 
 ### Icons
 
 Font Awesome Free 6 (CC BY 4.0), inlined as SVGs at build time by the
 `icon` shortcode, so only the icons in use are sent and no icon font
-or CDN stylesheet loads. Decided: staying with Font Awesome rather
-than commissioning custom icons.
+or CDN stylesheet loads. The owner decided to stay with Font
+Awesome and not commission custom icons.
 
-## Website Redesign Project (planning as of September 2026)
+## Website Redesign Project (Planning as of September 2026)
 
 Everything below is what's still open. Settled work is summarized in
 **History** above and reflected in **Branding Kit**; this list only
 shows unfinished checklist items, unresolved questions, and anything
 still undecided.
 
-### champsentertainment.com — content changes
+### champsentertainment.com: Content Changes
 
-- [ ] **Hero video swap (wedding footage instead of club footage) —
-      SHELVED for now**, pending real photo/video being available from an
-      actual wedding he's played. **Next source:** Zach and Edie's wedding
-      videos, once the owner has edited them (an active dance floor). Few
-      still photos were taken there, so pull stills from the video frames
-      for the homepage photo grid and a Highlights wedding entry, and cut
-      a 10–15s muted loop for the hero (see Hero videos). Decision made: keep current club
-      footage as placeholder in the meantime rather than substitute
-      generic stock wedding footage — recognizable stock footage risks
-      undercutting the "this is a real professional" trust the rest of
-      the site is building. A single strong real photo (not necessarily
-      video) is an acceptable lower-effort placeholder once available.
+- [ ] **Swap the club hero video for wedding footage. Shelved for now**
+      until there's photo or video from a wedding Champs has played.
+      **Next source:** the videos from a recent wedding, once the owner
+      has edited them. The dance floor was busy, but few still photos were
+      taken. Pull stills from the video for the homepage photo grid and a
+      Highlights wedding entry, and cut a 10–15s muted loop for the hero
+      (see Hero Videos). Until then, keep the club footage. Don't use
+      stock wedding footage: people recognize it, and it would hurt the
+      trust the rest of the site is building. One strong photo from a
+      wedding would also work as a placeholder.
 
-### Remaining order of operations
+### Remaining Order of Operations
 
-1. Hero video/photo swap — whenever real wedding footage/photos are
-   available
+1. Hero video/photo swap, once wedding footage or photos are available
 
-### Outstanding notes and open questions
+### Outstanding Notes and Open Questions
 
 - **2027 reminder:** when a new press kit PDF is generated,
   `src/static/presskit.html`'s redirect target and canonical (and the

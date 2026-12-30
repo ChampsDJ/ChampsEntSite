@@ -4,58 +4,58 @@
 export default [
 	{
 		q: "What genres of music do you play?",
-		a: `<p>Whatever gets your crowd moving. For weddings and private events that usually means Top 40 and today's hits, throwbacks from the '70s through the 2000s, Motown and soul, hip-hop and R&amp;B, rock, and country. We also have deep roots in house, disco and electronic music for when the dance floor is ready to go.</p>
-		<p>We program each event around your guests and adjust in real time to keep the floor full.</p>`,
+		a: `<p>Whatever gets your crowd moving. For weddings and private events that usually means Top 40, throwbacks from the '70s through the 2000s, Motown and soul, hip-hop and R&amp;B, rock, and country. We also play a lot of house, disco, and electronic music, so if your crowd wants to go there, we're ready.</p>
+		<p>We plan the music around your guests and change it up during the night if the dance floor needs it.</p>`,
 	},
 	{
 		q: "Can we give you songs we want played?",
-		a: `<p>Of course. Share your must-plays, favorites, and do-not-play list. We'll build them into a set that feels natural and keeps the momentum up.</p>`,
+		a: `<p>Of course. Send us your must-plays, your favorites, and your do-not-play list, and we'll plan the night around them.</p>`,
 		home: true,
 	},
 	{
 		q: "Do you take requests from guests?",
-		a: `<p>Yes, unless you prefer otherwise. We filter requests through your vision for the night and the energy on the floor.</p>`,
+		a: `<p>Yes, unless you'd rather we didn't. We'll check requests against what you've told us you want, and play them when they fit the mood on the dance floor.</p>`,
 	},
 	{
 		q: "Can you mix different styles for a diverse crowd?",
-		a: `<p>Yes. Blending generations and genres smoothly is a core part of what we do.</p>`,
+		a: `<p>Yes. Most weddings have a few generations on the same dance floor, so mixing genres and decades is a big part of the job.</p>`,
 	},
 	{
 		q: "Do you provide sound and lighting?",
-		a: `<p>We arrive with professional-grade audio and can design lighting to match the size and style of your venue.</p>`,
+		a: `<p>We bring professional sound, and we can add lighting to suit the size and style of your venue.</p>`,
 	},
 	{
 		q: "How do you handle announcements and event flow?",
-		a: `<p>We provide polished MC support when needed and can be as visible or as minimal on the microphone as you prefer. Wireless microphones are available for toasts and speeches.</p>`,
+		a: `<p>We can MC the whole event or keep announcements to a minimum, whichever you prefer. We also have wireless microphones for toasts and speeches.</p>`,
 	},
 	{
-		q: "Do you cover wedding ceremonies only?",
-		a: `<p>Yes. We can provide ceremony-only coverage: clear sound for your officiant and vows with wireless and lapel microphones, plus music for your processional and recessional. Ceremony audio is also included in our People's Choice wedding package. <a href="/contact.html">Contact us</a> for a quote.</p>`,
+		q: "Can we book you for just the ceremony?",
+		a: `<p>Yes. We'll bring wireless and lapel microphones so everyone can hear your officiant and your vows, and we'll play the music for your processional and recessional. Ceremony audio is also included in our People's Choice wedding package. <a href="/contact.html">Contact us</a> for a quote.</p>`,
 	},
 	{
 		q: "How early do you arrive?",
-		a: `<p>Typically 2 to 3 hours before guest arrival. This allows time for setup, testing, and coordination with planners and venue staff.</p>`,
+		a: `<p>Usually 2 to 3 hours before your guests do. That gives us time to set up, test everything, and check in with your planner and the venue staff.</p>`,
 	},
 	{
 		q: "What happens if equipment fails?",
-		a: `<p>We bring backup systems and test everything before the event begins, ensuring continuous music.</p>`,
+		a: `<p>We test everything before the event starts, and we bring backup equipment so we can keep the music going if something fails.</p>`,
 	},
 	{
 		q: "Can you stay longer if the party is going strong?",
-		a: `<p>If the venue allows it, we can extend for an additional fee. You can decide ahead of time or during the event. If you decide during the event, payment must be made before extra time begins.</p>`,
+		a: `<p>Yes, for an additional fee, as long as the venue allows it. You can decide ahead of time or during the event. If you decide during the event, we'll need payment before the extra time starts.</p>`,
 	},
 	{
 		q: "What do you wear?",
-		a: `<p>We dress to match the occasion. Formal for weddings and corporate events, refined and stylish for parties. Specific requests are always welcome. If you have a dress code, we'll follow it.</p>`,
+		a: `<p>We dress for the occasion: formal for weddings and corporate events, stylish but less formal for parties. If you have a dress code or a specific request, let us know and we'll follow it.</p>`,
 	},
 	{
 		q: "Are you insured?",
-		a: `<p>Yes. Champs Entertainment carries liability insurance, and we can provide proof of coverage to your venue on request. Many Pittsburgh venues require it, so just let us know if yours does.</p>`,
+		a: `<p>Yes. Champs Entertainment carries liability insurance, and we can provide proof of coverage to your venue on request. Many Pittsburgh venues require it, so let us know if yours does.</p>`,
 		home: true,
 	},
 	{
 		q: "How far ahead should we book?",
-		a: `<p>As soon as you know your date. Popular dates lock in early, and we're already booking 2027 and 2028, so reach out as soon as you have your date and venue.</p>`,
+		a: `<p>As soon as you have your date and venue. Popular dates go early, and we're already booking 2027 and 2028.</p>`,
 	},
 	{
 		q: "What secures our date?",
@@ -82,7 +82,7 @@ export default [
 			<li><strong>Less than 30 days before:</strong> the full balance is due.</li>
 		</ul>
 		<p>Need to reschedule instead? Payments you've made can be applied to a new date, subject to availability (we can't hold or guarantee alternate dates).</p>
-		<p>If an emergency ever kept us from performing, we'd make every reasonable effort to secure a replacement DJ of equal or greater quality. If no replacement can be found, you'd receive a full refund, including the retainer.</p>
+		<p>If an emergency ever kept us from performing, we'd make every reasonable effort to find a replacement DJ of equal or greater quality. If we couldn't find one, you'd get a full refund, including the retainer.</p>
 		<p>Full terms are in your service contract.</p>`,
 	},
 ];
