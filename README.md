@@ -116,11 +116,12 @@ description: "…"                 # meta + og + twitter description, 160 max
 ogImage: "/Images/og/weddings.jpg"   # share image (falls back to the logo)
 permalink: "/weddings.html"      # URLs keep their .html names
 navActive: "weddings"            # key from site.json nav to highlight
+header: "split"                  # title left, photo right; "plain" = no photo; leave out for the full-width hero
 hero:
-  type: "image"                  # or "video" (src + poster)
-  src: "/Images/web/wedding_reception_cocktail_hour.webp"
+  type: "image"                  # or "video" (src + poster, full-width hero only)
+  src: "/Images/web/wedding-couple-arriving.webp"
   alt: "…"
-heroTitle: "Weddings"
+heroTitle: "Pittsburgh Wedding DJ"
 heroSubtitle: "…"                # optional
 sitemap:                         # include to list the page in sitemap.xml
   order: 3
@@ -139,7 +140,8 @@ Other options: `heroCtas` (buttons under the hero text), `faqSchema`,
   and every page updates.
 - **Add or edit a review:** `src/_data/reviews.json`. All reviews show on
   the homepage; ones marked `"wedding": true` also show on the weddings
-  page.
+  page, and the one marked `"event": true` shows on the events page. Both
+  need a `"pull"`: the line shown big, copied word for word from the quote.
 - **Add or edit a FAQ:** `src/_data/faq.js`. Entries marked `home: true`
   also appear in the homepage's "Quick Answers".
 - **Embed a YouTube video:** `{% youtube "VIDEO_ID", "Descriptive title" %}`.
@@ -237,7 +239,8 @@ Background videos are muted loops, so they're encoded without audio at
 720p/30fps (H.264, `-crf 28`–`32`, `+faststart`), with a poster frame in
 `Images/<name>_poster.jpg`. Keep new ones in the same range (a few MB at
 most) and short: 10–15 seconds is plenty for a loop (add `-t 13`). The
-homepage video is the first 13s of the original 1080p60 file, which is
+homepage video is `weddingloop1.mp4`, a 12s wedding loop. The older club
+loop, `livevideoset1.mp4`, is the first 13s of a 1080p60 file that is
 still in git history (commit 47032c9). With the full ffmpeg build:
 
 ```

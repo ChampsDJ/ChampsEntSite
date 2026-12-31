@@ -6,8 +6,10 @@ ogImage: "/Images/og/home.jpg"
 permalink: "/index.html"
 hero:
   type: "video"
-  src: "/videos/livevideoset1.mp4"
-  poster: "/Images/livevideoset1_poster.jpg"
+  src: "/videos/weddingloop1.mp4"
+  poster: "/Images/weddingloop1_poster.jpg"
+newLook: true
+heroClass: "hero-home"
 heroTitle: "The Gold Standard for Wedding & Event Entertainment"
 heroSubtitle: "Born in Pittsburgh, PA, the City of Champions. We've played weddings, produced events, and packed dance floors from coast to coast."
 heroCtas:
@@ -30,35 +32,35 @@ sitemap:
 		<li>{% icon "location-dot" %} Pittsburgh-based, coast to coast</li>
 	</ul>
 
-	<section class="alt-section" id="services">
-		<div class="container">
+	<section class="band" id="services">
+		<div class="wide">
 			<h2>What We Do</h2>
-			<p class="section-lead">We list our starting prices so you know what to expect. Tell us about your event and we'll send you a custom quote.</p>
+			<p class="band-intro">We list our starting prices so you know what to expect. Tell us about your event and we'll send you a custom quote.</p>
 
 			<div class="service-grid">
 				<a class="service-card" href="/weddings.html">
-					{% icon "champagne-glasses", "solid", "service-card-icon" %}
+					<img class="service-card-photo" loading="lazy" src="/Images/web/wedding-couple-arriving.webp" alt="A bride and groom holding hands as they look out over their reception">
 					<h3>Weddings</h3>
 					<div class="service-card-price">From $1,200</div>
 					<p class="service-card-desc">Three packages. Keep it simple with dinner and dancing, or add ceremony audio, uplighting, and a recording of your final dance set.</p>
 					<span class="service-card-link">See wedding packages →</span>
 				</a>
 				<a class="service-card" href="/events.html">
-					{% icon "people-group", "solid", "service-card-icon" %}
+					<img class="service-card-photo" loading="lazy" src="/Images/web/events-climbing-gym.webp" alt="The view over our DJ decks at a climbing gym party">
 					<h3>Events</h3>
 					<div class="service-card-price">From $600</div>
 					<p class="service-card-desc">School dances, milestone birthdays, corporate parties, festivals, fundraisers, and pop-ups.</p>
 					<span class="service-card-link">See event pricing →</span>
 				</a>
 				<a class="service-card" href="/recordings.html">
-					{% icon "video", "solid", "service-card-icon" %}
+					<img class="service-card-photo" loading="lazy" src="/Images/web/recordings-livestream.webp" alt="OBS on our laptop, with the DJ booth on camera">
 					<h3>Recordings</h3>
 					<div class="service-card-price">From $195/hr</div>
 					<p class="service-card-desc">Multi-camera livestreams and video, or just the audio if that's all you need.</p>
 					<span class="service-card-link">See recording packages →</span>
 				</a>
 				<a class="service-card" href="/rentals.html">
-					{% icon "sliders", "solid", "service-card-icon" %}
+					<img class="service-card-photo" loading="lazy" src="/Images/web/home-pioneer-gear.webp" alt="Champs mixing on Pioneer DJ gear">
 					<h3>Rentals</h3>
 					<div class="service-card-price">From $10/day</div>
 					<p class="service-card-desc">Speakers, DJ gear, mixers, and recorders, rented by the day.</p>
@@ -68,42 +70,58 @@ sitemap:
 		</div>
 	</section>
 
-	<section class="alt-section" id="reviews">
-		<div class="container">
+	<section class="band band-cream" id="reviews">
+		<div class="wide">
 			<h2>What Clients Are Saying</h2>
-			{%- set reviewItems = reviews %}
-			{% include "partials/review-grid.njk" %}
-
-			<div class="google-review-cta">
-				<a href="{{ site.googleReviewUrl }}" target="_blank" rel="noopener noreferrer" class="review-btn secondary">
-					{% icon "pen" %} Leave us a Google review
-				</a>
-				<a href="{{ site.googleProfileUrl }}" target="_blank" rel="noopener noreferrer" class="review-btn primary">
-					View all reviews on Google
-				</a>
+			{#- The first review with a `pull` is shown big, the rest go in a row below. #}
+			{%- set lead = reviews | selectattr("pull") | first %}
+			<figure class="big-quote">
+				<div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+				<blockquote>
+					<p class="big-quote-pull">"{{ lead.pull }}"</p>
+					<p class="big-quote-full">"{{ lead.quote }}"</p>
+				</blockquote>
+				<figcaption><strong>{{ lead.name }}</strong> {{ lead.context }}</figcaption>
+			</figure>
+			<div class="quote-row">
+				{%- for r in reviews %}
+				{%- if r.name != lead.name %}
+				<figure>
+					<div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+					<blockquote>"{{ r.quote }}"</blockquote>
+					<figcaption><strong>{{ r.name }}</strong> {{ r.context }}</figcaption>
+				</figure>
+				{%- endif %}
+				{%- endfor %}
+			</div>
+			<div class="btn-row btn-row-left">
+				<a class="btn btn-dark" href="{{ site.googleProfileUrl }}" target="_blank" rel="noopener noreferrer">View all reviews on Google</a>
+				<a class="btn btn-dark-outline" href="{{ site.googleReviewUrl }}" target="_blank" rel="noopener noreferrer">{% icon "pen" %} Leave us a Google review</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="alt-section">
-		<div class="container">
-			<h2>More Than a Playlist</h2>
-			<p>Playing songs is the easy part. We also help you plan the night, run the mic, keep things on schedule, and look after the sound, so you can enjoy your own party.</p>
+	<section class="band">
+		<div class="wide split">
+			<div>
+				<h2>More Than a Playlist</h2>
+				<p>Playing songs is the easy part. We also help you plan the night, run the mic, keep things on schedule, and look after the sound, so you can enjoy your own party.</p>
+			</div>
 
-			<div class="feature-grid">
-				<div class="feature-card">
+			<div class="point-grid">
+				<div class="point">
 					<h3>We Read the Room</h3>
 					<p>We watch the dance floor and change the music to suit it. We'll mix decades and genres so your grandparents and your college friends both hear something they love.</p>
 				</div>
-				<div class="feature-card">
+				<div class="point">
 					<h3>A Laid-Back MC</h3>
 					<p>We keep announcements short and friendly, and we keep the night on schedule without rushing anybody.</p>
 				</div>
-				<div class="feature-card">
+				<div class="point">
 					<h3>We Plan It with You</h3>
 					<p>Before the day, we'll talk about the atmosphere you want, the moments that matter most to you, and anything you'd like to avoid. On the day, we'll make sure your other vendors know the plan too.</p>
 				</div>
-				<div class="feature-card">
+				<div class="point">
 					<h3>Good Gear, Fully Insured</h3>
 					<p>We use professional Pioneer DJ gear and make sure everyone can hear your vows and speeches. We also carry liability insurance and can send your venue proof of coverage.</p>
 				</div>
@@ -111,51 +129,55 @@ sitemap:
 		</div>
 	</section>
 
-	<section class="alt-section">
-		<div class="container">
+	<figure class="photo-band">
+		<img loading="lazy" src="/Images/web/wedding-cocktail-hour-wide.webp" alt="Guests mingling at a wedding reception cocktail hour under purple and blue uplighting">
+	</figure>
+
+	<section class="band">
+		<div class="wide">
 			<h2>From the Booth</h2>
 
 			<div class="photo-grid">
 				<figure>
-					<img loading="lazy" src="/Images/web/home-wedding-reception.webp" alt="Guests mingling at a wedding reception cocktail hour under purple and blue uplighting">
-					<figcaption>Wedding cocktail hour</figcaption>
+					<img loading="lazy" src="/Images/web/wedding-first-dance.webp" alt="Champs at the DJ booth while a bride and groom share their first dance">
+					<figcaption>First dance, seen from the booth</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/web/home-clement-booth.webp" alt="Champs Entertainment DJ booth set up in the main room at The Clement">
-					<figcaption>Set up at The Clement</figcaption>
+					<img loading="lazy" src="/Images/web/wedding-fan-dance.webp" alt="A bride dancing with a fan under red lights">
+					<figcaption>Out on the dance floor</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" class="photo-top" src="/Images/web/home-clement-decks.webp" alt="Champs mixing on a Pioneer DJ controller">
-					<figcaption>On the decks at The Clement</figcaption>
+					<img loading="lazy" src="/Images/web/home-arms-wide.webp" alt="Champs behind the decks with both arms out, lit up in purple">
+					<figcaption>Champs behind the decks</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/web/home-vegfair-setup.webp" alt="Champs Entertainment booth and speakers set up at Pittsburgh VegFair">
-					<figcaption>Pittsburgh VegFair setup</figcaption>
+					<img loading="lazy" src="/Images/web/wedding-conga-line.webp" alt="A bride and two guests laughing in a conga line with glow sticks">
+					<figcaption>A conga line nobody planned</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/web/home-vegfair-crowd.webp" alt="The crowd at Pittsburgh VegFair, seen from behind the DJ booth">
-					<figcaption>The view from the booth at VegFair</figcaption>
+					<img loading="lazy" src="/Images/web/home-booth-lights.webp" alt="Champs Entertainment DJ booth with column speakers and red and blue lights on both sides">
+					<figcaption>Our booth, speakers and lights</figcaption>
 				</figure>
 				<figure>
-					<img loading="lazy" src="/Images/web/home-pioneer-gear.webp" alt="Pioneer DJ and AlphaTheta equipment used by Champs Entertainment">
-					<figcaption>Industry-standard Pioneer DJ gear</figcaption>
+					<img loading="lazy" src="/Images/web/home-booth-crowd.webp" alt="Champs at a flower-covered DJ booth, facing a crowd at Squirrel Hill Sports Bar">
+					<figcaption>The crowd at Squirrel Hill Sports Bar</figcaption>
 				</figure>
 			</div>
 
-			<div class="btn-row">
+			<div class="btn-row btn-row-left">
 				<a class="btn btn-outline" href="/gallery.html">Watch event highlights</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="alt-section">
-		<div class="container">
+	<section class="band band-raised">
+		<div class="wide">
 			<h2>How Booking Works</h2>
 
 			<ol class="steps">
 				<li>
 					<h3>Check Your Date</h3>
-					<p>Send us your date, venue, and event details through our <a href="/contact.html">contact form</a>. We'll reply with availability and a custom quote.</p>
+					<p>Send us your date, venue, and event details through our <a class="text-link" href="/contact.html">contact form</a>. We'll reply with availability and a custom quote.</p>
 				</li>
 				<li>
 					<h3>Talk It Through</h3>
@@ -173,14 +195,16 @@ sitemap:
 		</div>
 	</section>
 
-	<section class="alt-section">
-		<div class="container">
-			<h2>Quick Answers</h2>
+	<section class="band">
+		<div class="wide split">
+			<div>
+				<h2>Quick Answers</h2>
+				<div class="btn-row btn-row-left">
+					<a class="btn btn-outline" href="/faq.html">See all FAQs</a>
+				</div>
+			</div>
 			{%- set faqItems = faq | selectattr("home") %}
 			{% include "partials/faq-list.njk" %}
-			<div class="btn-row">
-				<a class="btn btn-outline" href="/faq.html">See all FAQs</a>
-			</div>
 		</div>
 	</section>
 

@@ -5,24 +5,26 @@ description: "Professional event recording and livestreaming in Pittsburgh, PA. 
 ogImage: "/Images/og/recordings.jpg"
 permalink: "/recordings.html"
 navActive: "recordings"
+header: "split"
 hero:
-  type: "video"
-  src: "/videos/recordings1.mp4"
-  poster: "/Images/recordings1_poster.jpg"
+  type: "image"
+  src: "/Images/web/recordings-livestream.webp"
+  alt: "OBS on our laptop, with the DJ booth on camera, stream chat, audio levels and stream controls"
+  keepTop: true
 heroTitle: "Recording & Livestreaming"
+heroSubtitle: "We can livestream your event, record it on video, or just capture the audio. You can book us for recording even if we're not your DJ."
+heroCtas:
+  - { label: "Check your date", url: "/contact.html", style: "primary" }
+  - { label: "See packages", url: "#packages", style: "outline" }
 sitemap:
   order: 5
   changefreq: "monthly"
   priority: "0.7"
 ---
-    
-	<div class="container page-intro">
-		<p>We can livestream your event, record it on video, or just capture the audio. You can book us for recording even if we're not your DJ.</p>
-	</div>
-	
-	<section class="alt-section">
-		<div class="container">
+	<section class="band" id="packages">
+		<div class="wide">
 			<h2>Standalone Video & Audio Recording Packages</h2>
+			<p class="band-intro">These are our starting prices. Tell us what you need recorded and we'll send you a custom quote.</p>
 			<div class="pricing-grid pricing-grid-2">
 
 				<div class="pricing-card">
@@ -36,7 +38,7 @@ sitemap:
 						<li>Streaming to the Champs Entertainment YouTube channel</li>
 						<li>Raw recording only (no editing)</li>
 					</ul>
-					<a class="pricing-card-cta" href="contact.html">Contact us for a custom quote</a>
+					<a class="pricing-card-cta" href="/contact.html">Get a custom quote</a>
 				</div>
 
 				<div class="pricing-card">
@@ -48,17 +50,41 @@ sitemap:
 						<li>Wireless microphone for speeches & announcements</li>
 						<li>Professional audio editing, delivered 2–4 weeks after your event</li>
 					</ul>
-					<a class="pricing-card-cta" href="contact.html">Contact us for a custom quote</a>
+					<a class="pricing-card-cta" href="/contact.html">Get a custom quote</a>
 				</div>
 
 			</div>
 		</div>
 	</section>
-	
-	<section class="alt-section">	
-		<div class="container">
-			<h2>How to Book & Next Steps</h2>
-			<p>Have a look at the packages above, then fill out our <a href="contact.html">contact form</a> with your event details, including which audio sources you need recorded and which camera angles matter to you. We'll send you a custom quote and set up a quick call to make sure we're the right fit. If we are, we'll send over a service contract. Your date is locked in once the contract is signed and your 50% retainer clears.</p>
+
+	<section class="band band-raised">
+		<div class="wide split split-center">
+			<div>
+				<h2>See One We Made</h2>
+				<p>In February 2025, we took care of the livestream and the video and audio recording for the Pittsburgh Against Apartheid fundraiser.</p>
+				<p>It's a good example of what our livestreams and recordings look like. There are more on our <a class="text-link" href="/gallery.html">Highlights</a> page.</p>
+			</div>
+			{% youtube "dFddwResAZY", "Pittsburgh Against Apartheid Fundraiser: Disco Set" %}
+		</div>
+	</section>
+
+	<section class="band band-cream">
+		<div class="wide">
+			<h2>How to Book</h2>
+			<ol class="steps steps-3">
+				<li>
+					<h3>Tell Us About Your Event</h3>
+					<p>Fill out our <a class="text-link" href="/contact.html">contact form</a> with your event details, including which audio sources you need recorded and which camera angles matter to you.</p>
+				</li>
+				<li>
+					<h3>Get a Quote and a Call</h3>
+					<p>We'll send you a custom quote and set up a quick call to make sure we're the right fit.</p>
+				</li>
+				<li>
+					<h3>Lock In Your Date</h3>
+					<p>If we are, we'll send over a service contract. Your date is locked in once it's signed and your 50% retainer clears.</p>
+				</li>
+			</ol>
 		</div>
 	</section>
 

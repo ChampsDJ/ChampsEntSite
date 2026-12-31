@@ -5,33 +5,27 @@ description: "DJ and event services for Pittsburgh school dances, birthdays, cor
 ogImage: "/Images/og/events.jpg"
 permalink: "/events.html"
 navActive: "events"
+header: "split"
 hero:
-  type: "video"
-  src: "/videos/dancefloor2.mp4"
-  poster: "/Images/dancefloor2_poster.jpg"
-heroTitle: "Events"
+  type: "image"
+  src: "/Images/web/Champs_mixing_club.webp"
+  alt: "Champs mixing on Pioneer DJ gear under blue lights"
+  keepTop: true
+heroTitle: "Pittsburgh Event DJ"
+heroSubtitle: "We DJ school dances, birthdays, corporate parties, festivals, and even coffee shops. We can bring the sound, the lighting, and an MC."
+heroCtas:
+  - { label: "Check your date", url: "/contact.html", style: "primary" }
+  - { label: "See prices", url: "#prices", style: "outline" }
 sitemap:
+  tracks: ["src/_data/reviews.json"]
   order: 4
   changefreq: "monthly"
   priority: "0.8"
 ---
-    
-	<div class="container page-intro">
-		<p>We DJ school dances, birthdays, corporate parties, festivals, and even coffee shops. Whatever the size of your event, we can bring the sound, the lighting, and an MC.</p>
-	</div>
-
-	<section class="alt-section">
-		<div class="container">
-			<h2>Events of Every Kind</h2>
-			
-			<p>We've played food fairs, fundraisers, and Pittsburgh VegFair. We've also set up right outside a coffee shop for something more low-key.</p>
-			<p>No two events are alike, so if you don't see yours below, please reach out anyway! Tell us what you have in mind and we'll get you a quote.</p>
-		</div>
-	</section>
-	
-	<section class="alt-section">
-		<div class="container">
+	<section class="band" id="prices">
+		<div class="wide">
 			<h2>Our Event Types</h2>
+			<p class="band-intro">These are our usual price ranges. Tell us what you have in mind and we'll get you a quote.</p>
 			<div class="pricing-grid">
 
 				<div class="pricing-card">
@@ -45,7 +39,7 @@ sitemap:
 						<li>Anniversaries</li>
 						<li>Graduation parties</li>
 					</ul>
-					<a class="pricing-card-cta" href="contact.html">Contact us for a custom quote</a>
+					<a class="pricing-card-cta" href="/contact.html">Get a custom quote</a>
 				</div>
 
 				<div class="pricing-card">
@@ -59,7 +53,7 @@ sitemap:
 						<li>Conferences & mixers</li>
 						<li>Team celebrations</li>
 					</ul>
-					<a class="pricing-card-cta" href="contact.html">Contact us for a custom quote</a>
+					<a class="pricing-card-cta" href="/contact.html">Get a custom quote</a>
 				</div>
 
 				<div class="pricing-card">
@@ -73,18 +67,43 @@ sitemap:
 						<li>Pride & community celebrations</li>
 						<li>Pop-up & small-scale events</li>
 					</ul>
-					<a class="pricing-card-cta" href="contact.html">Contact us for a custom quote</a>
+					<a class="pricing-card-cta" href="/contact.html">Get a custom quote</a>
 				</div>
 
 			</div>
 		</div>
 	</section>
-	
-	<section class="alt-section">	
-		<div class="container">	
-			<h2>Enhancements</h2>
-			<p>We're happy to work with you on a custom estimate if you'd like more than what's in our packages. Here's what you can add:</p>
-			<ul class="check-list">
+
+	{%- for r in reviews | selectattr("event") %}
+	{%- if loop.first %}
+	{% include "partials/big-quote.njk" %}
+	{%- endif %}
+	{%- endfor %}
+
+	<figure class="photo-band">
+		<img class="photo-bottom" loading="lazy" src="/Images/web/events-climbing-gym.webp" alt="The view over our DJ decks and speakers at a climbing gym, with colorful climbing walls behind them">
+	</figure>
+
+	<section class="band">
+		<div class="wide split split-center">
+			<div>
+				<h2>Events of Every Kind</h2>
+				<p>We've played food fairs, fundraisers, and Pittsburgh VegFair. We've also set up right outside a coffee shop for something more low-key.</p>
+				<p>No two events are alike, so if you don't see yours above, please <a class="text-link" href="/contact.html">reach out</a> anyway!</p>
+			</div>
+			<img class="split-photo" loading="lazy" src="/Images/web/home-booth-lights.webp" alt="Champs Entertainment DJ booth with column speakers and red and blue lights on both sides">
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wide split">
+			<div>
+				<h2>Enhancements</h2>
+				<p>We're happy to work with you on a custom estimate if you'd like to add something extra.</p>
+				<p><strong>Most add-ons cost <span class="text-gold">$80–$500+</span>, depending on your event and the equipment involved.</strong></p>
+				<p class="text-muted"><strong>Travel:</strong> included within 20 miles of downtown Pittsburgh; $75 flat for 21–50 miles, $150 flat for 51–100 miles, and a custom quote beyond 100 miles. See our <a class="text-link" href="/faq.html">FAQ</a> for details.</p>
+			</div>
+			<ul class="check-list check-list-ruled">
 				<li>Foam LED glow sticks</li>
 				<li>Extended sets</li>
 				<li>Livestreaming & recording</li>
@@ -94,9 +113,6 @@ sitemap:
 				<li>Dance floor lighting</li>
 				<li>Uplighting & wash lights</li>
 			</ul>
-			<p><strong>Most add-ons cost $80–$500+, depending on your event and the equipment involved.
-			<br><br><a href="contact.html">Contact us for a custom quote.</a></strong></p>
-			<p class="text-muted"><strong>Travel:</strong> included within 20 miles of downtown Pittsburgh; $75 flat for 21–50 miles, $150 flat for 51–100 miles, and a custom quote beyond 100 miles. See our <a href="faq.html">FAQ</a> for details.</p>
 		</div>
 	</section>
 

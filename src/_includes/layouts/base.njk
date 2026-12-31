@@ -4,8 +4,13 @@
     title, description          required
     permalink                   the page's URL (e.g. /about.html)
     navActive                   key from site.nav to highlight (about, weddings, blog...)
+    header                      new-look pages: "split" (title left, photo right) or "plain"
+                                (no photo). Leave out for the full-width hero.
+    newLook                     true for the new look under a full-width hero (the homepage)
     hero.type                   "image" or "video"
     hero.src / hero.alt         image path, or video path (+ hero.poster)
+    hero.keepTop                split header: true to never crop the top of the photo
+    heroClass                   optional extra class on the full-width hero
     heroTitle / heroSubtitle    hero text (HTML allowed)
     heroCtas                    optional buttons under the hero text: [{ label, url, style: primary|outline }]
     faqSchema                   true to add FAQPage structured data built from _data/faq.js
@@ -56,9 +61,34 @@
 	{%- endif %}
 	<link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body{% if header or newLook %} class="new-look"{% endif %}>
 	<a class="skip-link" href="#main">Skip to content</a>
-	<header class="hero">
+	{%- if header %}
+	<header class="page-header page-header-{{ header }}">
+		<div class="page-header-bar">
+			{% include "partials/topbar.njk" %}
+		</div>
+		{%- if header == "split" %}
+		<div class="page-header-grid">
+			<div class="page-header-text">
+				<h1>{{ heroTitle | safe }}</h1>
+				{%- if heroSubtitle %}
+				<p>{{ heroSubtitle | safe }}</p>
+				{%- endif %}
+				{%- if heroCtas %}
+				<div class="btn-row">
+					{%- for cta in heroCtas %}
+					<a class="btn btn-{{ cta.style or 'primary' }}" href="{{ cta.url }}">{{ cta.label }}</a>
+					{%- endfor %}
+				</div>
+				{%- endif %}
+			</div>
+			<img class="page-header-photo{% if hero.keepTop %} photo-top{% endif %}" src="{{ hero.src }}" alt="{{ hero.alt }}">
+		</div>
+		{%- endif %}
+	</header>
+	{%- else %}
+	<header class="hero{% if heroClass %} {{ heroClass }}{% endif %}">
 		{%- if hero.type == "video" %}
 		<video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="{{ hero.poster }}" aria-hidden="true">
 			<source src="{{ hero.src }}" type="video/mp4">
@@ -97,6 +127,7 @@
 			</div>
 		</div>
 	</header>
+	{%- endif %}
 
 	<main id="main">
 {% block main %}{{ content | safe }}{% endblock %}

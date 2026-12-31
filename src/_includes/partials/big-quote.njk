@@ -1,0 +1,13 @@
+{#- One huge review on a cream band. Set `r` to a review from _data/reviews.json
+    that has a `pull` (the line shown big, copied word for word from the quote). -#}
+<section class="band band-cream">
+	<figure class="wide big-quote">
+		<div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+		<blockquote>
+			<p class="big-quote-pull">"{{ r.pull }}"</p>
+			<p class="big-quote-full">"{{ r.quote }}"</p>
+		</blockquote>
+		<figcaption><strong>{{ r.name }}</strong> {{ r.context }}</figcaption>
+		<a class="text-link" href="/#reviews">Read more reviews</a>
+	</figure>
+</section>
