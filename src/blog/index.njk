@@ -5,10 +5,12 @@ description: "Tips, pricing guides, and venue breakdowns from Champs Entertainme
 ogImage: "/Images/og/blog.jpg"
 permalink: "/blog/index.html"
 navActive: "blog"
+header: "split"
 hero:
   type: "image"
-  src: "/Images/web/champs_pioneer_gear.webp"
-  alt: "Champs Entertainment DJ equipment"
+  src: "/Images/web/blog-mixing.webp"
+  alt: "Champs mixing at a wedding reception"
+  keepTop: true
 heroTitle: "The Blog"
 heroSubtitle: "Pricing guides, venue breakdowns, and behind-the-scenes stories from Champs Entertainment."
 sitemap:
@@ -17,11 +19,11 @@ sitemap:
   priority: "0.7"
   latestPost: true
 ---
-{#- Cards are generated from every post in src/blog/ (newest first). To publish a post, add the file; to hide one, set `draft: true`. -#}
-	<div class="container">
-		<div class="blog-grid">
+{#- Cards are generated from every post in src/blog/ (newest first, and the newest one is shown large). To publish a post, add the file; to hide one, set `draft: true`. -#}
+	<section class="band">
+		<div class="wide blog-grid">
 {%- for post in collections.posts %}
-			<a class="blog-card" href="{{ post.url }}">
+			<a class="blog-card{% if loop.first %} blog-card-first{% endif %}" href="{{ post.url }}">
 				<img class="blog-card-thumb" loading="lazy" src="{{ post.data.card.thumb }}" alt="{{ post.data.card.thumbAlt }}">
 				<div class="blog-card-body">
 					<span class="blog-card-date">{{ post.date | readableDate }}</span>
@@ -32,4 +34,6 @@ sitemap:
 			</a>
 {%- endfor %}
 		</div>
-	</div>
+	</section>
+
+	{% include "partials/booking-cta.njk" %}

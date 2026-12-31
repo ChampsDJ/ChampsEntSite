@@ -1,3 +1,6 @@
+---
+header: "split"
+---
 {#-
   Blog post layout. Extra front matter (see src/blog/*.html):
     date        publish date (YYYY-MM-DD), drives the "Published" line, schema and sort order
@@ -20,8 +23,22 @@
 {%- endblock %}
 
 {% block main %}
-	<div class="after-hero">
-		<p>Published {{ page.date | readableDate }} · {{ readTime }} min read</p>
-	</div>
+	<div class="wide post">
+		<article class="post-body">
+			<p class="post-date">Published {{ page.date | readableDate }} · <span class="nowrap">{{ readTime }} min read</span></p>
 {{ content | safe }}
+		</article>
+		<aside class="post-more">
+			<h2>Keep Reading</h2>
+			<ul>
+				{%- for post in collections.posts %}
+				{%- if post.url != page.url %}
+				<li><a href="{{ post.url }}">{{ post.data.card.title }}</a></li>
+				{%- endif %}
+				{%- endfor %}
+			</ul>
+		</aside>
+	</div>
+
+	{% include "partials/booking-cta.njk" %}
 {%- endblock %}
