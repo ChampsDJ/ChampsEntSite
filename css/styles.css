@@ -2196,6 +2196,35 @@ main > .highlight-card:first-child {
 	color: var(--ink-dim);
 }
 
+/* --- About page --- */
+.new-look .h2-big {
+	font-size: clamp(40px, 5vw, 64px);  /* same as the page title */
+}
+
+.portrait {
+	max-width: 400px;
+	margin: 0;
+}
+
+.portrait img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: 12px;
+}
+
+.portrait figcaption {
+	margin-top: 10px;
+	font-size: 16px;
+	color: var(--ink-dim);
+}
+
+.split + .point-grid {
+	margin-top: 64px;
+}
+
 .new-look .photo-grid {
 	margin-top: 36px;
 }
@@ -2329,6 +2358,7 @@ main > .highlight-card:first-child {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
+	.point-grid-3,
 	.fee-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
