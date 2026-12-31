@@ -373,18 +373,19 @@ There is one dark theme and no light mode.
 | Token | Value | Usage |
 |---|---|---|
 | `--bg` | `#0a0a08` | Page background |
-| `--bg-raised` | `#131310` | Card/panel background (pricing cards, review cards, FAQ items, contact form, highlight cards) |
-| `--gold` | `#C8A700` | Primary accent: headlines, links, active nav, button borders, card borders. **This exact value matches the logo image assets.** Do not substitute champsdj.com's gold (`#d8bb1b`), which is different on purpose. |
-| `--gold-bright` | `#e8c400` | The "premium tier" glow, used on the `.pricing-card.premium` variant (currently the Total Package tier on weddings.html) to make the highest-priced option stand out with a glow and a "Deluxe" badge. The "Most Popular" tier uses the plain gold `.featured` badge. |
-| `--ink` | `#f5f2e6` | Primary text, a soft off-white (don't use pure `#fff`) |
+| `--bg-raised` | `#131310` | Card/panel background (alternating page bands, pricing cards, blog cards, contact form) |
+| `--gold` | `#C8A700` | Accent for **buttons and prices** (plus the active nav link and focus outlines). Headings are never gold. **This exact value matches the logo image assets.** Do not substitute champsdj.com's gold (`#d8bb1b`), which is different on purpose. |
+| `--gold-bright` | `#e8c400` | Hover color for gold buttons |
+| `--ink` | `#f5f2e6` | Headings and body text, a soft off-white (don't use pure `#fff`) |
 | `--ink-dim` | `#b8b39f` | Secondary/muted text: captions, review locations, form disclaimers |
 | `--line` | `#2a2a20` | Borders and section dividers |
 | `--danger` | `#c0392b` | Contact form error message |
 
 The original site switched section backgrounds to solid gold on scroll.
-That's gone. Every section now uses `--bg` with a thin `--line`-colored
-top border. If you want a color accent between sections again, use
-`--bg-raised`, which is much less jarring.
+That's gone. Pages are built from full-width bands that alternate between
+`--bg` and `--bg-raised`, with one light cream band (`.band-cream`,
+`#f3ecd9` with `#17160f` text) where a page needs a break, such as the
+reviews.
 
 ### Typography
 
@@ -412,13 +413,18 @@ uppercasing. Never use it for headings.
 
 | Style | Font | Size (phone → 769px+) | Weight |
 |---|---|---|---|
-| Hero headline (`.hero-title`) | Bricolage Grotesque | 32px → 60px | 700 → 800 |
-| Other h1 | Bricolage Grotesque | 40px → 50px | 700 → 800 |
-| Section headline (h2) | Bricolage Grotesque | 32px | 700 |
+| Hero headline (`.hero-title`, homepage) | Bricolage Grotesque | 32px → 60px | 700 → 800 |
+| Page title (h1) | Bricolage Grotesque | 40px → 64px | 800 |
+| Section headline (h2) | Bricolage Grotesque | 34px → 52px | 800 |
+| Package and price group names | Bricolage Grotesque | 28px | 700 |
 | Subsection (h3) | Bricolage Grotesque | 24px | 700 |
+| Big review quote | Bricolage Grotesque | 38px → 84px | 800 |
 | Paragraph (`--text-lead`) | Public Sans | 20px | 400 |
-| Card text, FAQ answers | Public Sans | 15–16px | 400 |
-| Small/caption | Public Sans | 14px | 400 |
+| Cards, lists, FAQ answers | Public Sans | 18px | 400 |
+| Notes and captions | Public Sans | 16px | 400 |
+
+Keep these sizes the same on every page. The service pages share one
+header height, one title size and a three-line intro.
 
 ### Writing Style
 
@@ -449,13 +455,14 @@ centered.**
 
 - Left-align: paragraphs of prose (About page narrative, service
   descriptions), FAQ answers, review quotes, list items.
-- Stay centered: hero taglines, section intro lines (`.section-lead`),
-  short CTAs/buttons, card names inside a centered card grid.
+- Left-align section headings and intros too, so they line up with what's
+  below them.
+- Stay centered: the homepage hero, the booking block at the bottom of the
+  page, and the footer.
 
 A consistent left edge is what your eye anchors to across multiple
 lines. Centered paragraphs make your eye hunt for the start of each new
-line, which gets tiring after a sentence or two. Headlines, buttons, and
-pull quotes are short enough that centering them works fine.
+line, which gets tiring after a sentence or two.
 
 ### Spacing & Radius
 
@@ -475,43 +482,45 @@ pixel value:
 
 | Token | Value | Usage |
 |---|---|---|
-| `--radius-sm` | 8px | Buttons, FAQ accordion items |
-| `--radius-md` | 12px | Cards: pricing cards, review cards, blog cards, highlight cards, contact form card |
+| `--radius-sm` | 8px | Buttons, form fields |
+| `--radius-md` | 12px | Cards: pricing, service and blog cards, contact form |
 | `--radius-img` | 10px | Photos and video embeds |
 
 ### Component Patterns
 
 All defined in `css/styles.css`, all built on the tokens above:
 
+- **Page header:** set `header: "split"` (title left, photo right) or
+  `header: "plain"` (no photo) in the front matter. Only the homepage
+  uses the full-width hero.
+- **Band** (`.band`, `.band-raised`, `.band-cream`): a full-width page
+  section with a `.wide` (1200px) wrapper inside. `.split` puts text beside
+  a photo or video, and `.photo-band` is a full-width photo.
 - **Pricing card** (`.pricing-card` / `.pricing-grid`): name, price,
-  feature checklist, CTA. Supports a `.featured` variant (plain gold
-  border + "Most Popular" badge) and a `.premium` variant (glowing
-  `--gold-bright` border + "Deluxe" badge, for the highest-priced tier),
-  plus a `.pricing-grid-2` variant for 2-item layouts.
+  feature checklist, CTA. Supports a `.featured` variant (gold
+  border and button, "Most Popular" badge) and a `.premium` variant
+  (off-white "Deluxe" badge, for the highest-priced tier), plus a `.pricing-grid-2` variant for 2-item layouts.
 - **Buttons** (`.btn` + `.btn-primary` solid gold or `.btn-outline`,
   grouped in a `.btn-row`): the main calls to action ("Check your
-  date"). `.pricing-card-cta`, `.review-btn` and the top-bar
-  `.contact-btn` are older, component-specific buttons.
+  date"). `.btn-dark` and `.btn-dark-outline` go on cream bands.
+  `.pricing-card-cta` and the top-bar `.contact-btn` are their own styles.
 - **Service card** (`.service-card` / `.service-grid`): homepage
-  services with icon, starting price and link.
+  services with photo, starting price and link.
 - **Steps** (`.steps`): numbered "How Booking Works" list.
-- **Photo grid** (`.photo-grid`, `.photo-grid-2`): cropped 4:3 event
-  photos with captions. Web-sized copies live in `Images/web/` (`home-*.webp`).
-- **Trust list** (`.trust-list`, `.trust-strip`): short facts with gold
+- **Photo grid** (`.photo-grid`, `.photo-grid-3`): cropped 4:3 event
+  photos. `.video-grid` puts two videos side by side. Web-sized copies live in `Images/web/` (`home-*.webp`).
+- **Trust list** (`.trust-list`, `.trust-strip`): short facts with
   icons (under the homepage hero and in the booking CTA).
-- **Review card** (`.review-card` / `.review-grid`): large gold star
-  rating, name, location, quote with a gold left-border accent.
+- **Reviews:** one huge pull quote (`.big-quote`) and shorter ones side by
+  side (`.quote-row`), on a cream band.
 - **FAQ accordion** (`.faq-item` / `.faq-question` / `.faq-answer`):
-  gold-bordered, question background flips to solid gold with black
-  text when expanded, answer stays in the card's normal dark coloring,
-  chevron rotates 180° on open/close.
+  a plain list with a thin line between questions, in groups
+  (`.faq-group`). The chevron rotates 180° on open and close.
 - **Blog card** (`.blog-card` / `.blog-grid`): the blog landing
-  page's post cards.
+  page's post cards. The newest post is large (`.blog-card-first`).
 - **Check list** (`.check-list`): plain checkmark list, replacing
   emoji ✅ bullets.
-- **Highlight card** (`.highlight-card`): wraps each Event Highlights
-  entry.
-- **Contact card** (`.contact-card`): wraps the contact form.
+- **Contact form** (`.contact-form`): the form card on the Contact page.
 
 ### Assets
 
@@ -532,23 +541,6 @@ Everything below is what's still open. Settled work is summarized in
 **History** above and reflected in **Branding Kit**; this list only
 shows unfinished checklist items, unresolved questions, and anything
 still undecided.
-
-### champsentertainment.com: Content Changes
-
-- [ ] **Swap the club hero video for wedding footage. Shelved for now**
-      until there's photo or video from a wedding Champs has played.
-      **Next source:** the videos from a recent wedding, once the owner
-      has edited them. The dance floor was busy, but few still photos were
-      taken. Pull stills from the video for the homepage photo grid and a
-      Highlights wedding entry, and cut a 10–15s muted loop for the hero
-      (see Hero Videos). Until then, keep the club footage. Don't use
-      stock wedding footage: people recognize it, and it would hurt the
-      trust the rest of the site is building. One strong photo from a
-      wedding would also work as a placeholder.
-
-### Remaining Order of Operations
-
-1. Hero video/photo swap, once wedding footage or photos are available
 
 ### Outstanding Notes and Open Questions
 

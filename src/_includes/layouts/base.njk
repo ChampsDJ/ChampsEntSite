@@ -4,9 +4,8 @@
     title, description          required
     permalink                   the page's URL (e.g. /about.html)
     navActive                   key from site.nav to highlight (about, weddings, blog...)
-    header                      new-look pages: "split" (title left, photo right) or "plain"
-                                (no photo). Leave out for the full-width hero.
-    newLook                     true for the new look under a full-width hero (the homepage)
+    header                      "split" (title left, photo right) or "plain"
+                                (no photo). Leave out for the full-width hero (homepage only).
     hero.type                   "image" or "video"
     hero.src / hero.alt         image path, or video path (+ hero.poster)
     hero.keepTop                split header: true to never crop the top of the photo
@@ -61,7 +60,7 @@
 	{%- endif %}
 	<link rel="stylesheet" href="/css/styles.css">
 </head>
-<body{% if header or newLook %} class="new-look"{% endif %}>
+<body>
 	<a class="skip-link" href="#main">Skip to content</a>
 	{%- if header %}
 	<header class="page-header page-header-{{ header }}">
