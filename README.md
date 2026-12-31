@@ -238,8 +238,9 @@ track lists. It replaces the Google Forms.
 Background videos are muted loops, so they're encoded without audio at
 720p/30fps (H.264, `-crf 28`–`32`, `+faststart`), with a poster frame in
 `Images/<name>_poster.jpg`. Keep new ones in the same range (a few MB at
-most) and short: 10–15 seconds is plenty for a loop (add `-t 13`). The
-homepage video is `weddingloop1.mp4`, a 12s wedding loop. The older club
+most) and short: 10–30 seconds. The homepage video is
+`weddingloop2.mp4`, a 27s wedding loop: the booth during the first dance,
+then all dance floor. `weddingloop1.mp4` is the earlier 12s cut. The older club
 loop, `livevideoset1.mp4`, is the first 13s of a 1080p60 file that is
 still in git history (commit 47032c9). With the full ffmpeg build:
 
